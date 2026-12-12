@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 (async()=>{
  const browser=await chromium.launch({...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {}),headless:true,args:['--no-sandbox']});
  const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const expected=[['mario-kart',107],['donkey-kong',107],['yoshi',92],['minion-ride',102],['minion-ice',92],['hippogriff',92],['jurassic-park',107],['jaws',null]];
  const base=process.env.TEST_BASE_URL || 'http://127.0.0.1:3000/';
  const noOverflow=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  for(const [width,height] of [[768,1024],[1024,768],[820,1180],[1180,820],[390,844],[320,568]]){
@@ -10,14 +11,31 @@ const assert=require('node:assert/strict');
   for(const id of ['rides','shows','events','food','shops','areas']){
    await page.locator(`a[href="#category/${id}"]`).click();await page.waitForURL('**/#category/'+id);await page.locator(id==='rides'?'.ride-grid':'.sample-card').waitFor();await noOverflow();
    if(id==='rides'){
-    assert.equal(await page.locator('.ride-card').count(),2);
+    assert.equal(await page.locator('.ride-card').count(),8);
     await page.waitForFunction(()=>[...document.querySelectorAll('.ride-image img')].every(i=>i.complete&&i.naturalWidth>0));
     assert.equal(await page.locator('.ride-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),width>600?2:1);
-    for(let i=0;i<2;i++){
+    for(let i=0;i<8;i++){
      await page.locator('.ride-card').nth(i).click();await page.locator('.ride-detail').waitFor();await noOverflow();
+     const [rideId,minimum]=expected[i];
+     assert.equal(new URL(page.url()).hash,'#attraction/'+rideId);
+     const facts=await page.locator('.ride-facts').innerText();
+     assert.ok(facts.includes(minimum===null?'最低身長の制限なし':minimum+'cm いじょう'));
+     assert.ok(facts.includes('122cm みまんは つきそいが ひつよう'));
+     assert.ok(facts.includes('122cm いじょうは つきそい不要'));
+     if(rideId==='hippogriff'){assert.ok(facts.includes('195cm いか'));assert.ok(facts.includes('やく 2ふん'));}
+     if(rideId==='yoshi')assert.ok(facts.includes('やく 5ふん'));
+     if(!['hippogriff','yoshi'].includes(rideId))assert.ok(!facts.includes('かかる じかん'));
+     if(rideId==='jaws')assert.ok(facts.includes('一人で座り、安定した姿勢を保てること'));
+     const official=page.locator('.official-link');
+     assert.equal(await official.getAttribute('target'),'_blank');
+     assert.ok((await official.getAttribute('rel')).includes('noopener'));
+     const url=await official.getAttribute('href');
+     assert.ok(url.startsWith('https://www.usj.co.jp/web/ja/jp/'));
+     const kind=['yoshi','hippogriff'].includes(rideId)?'アトラクション紹介':['mario-kart','minion-ride'].includes(rideId)?'利用基準':'身長制限一覧';
+     assert.ok((await official.innerText()).includes(kind));
      await page.getByRole('link',{name:'← のりものの いちらんへ'}).click();await page.locator('.ride-grid').waitFor();
     }
-    if(width===1024||width===390)await page.screenshot({path:`${process.env.TMPDIR || "/tmp"}/univa-v02-${width}.png`,fullPage:true});
+    if(width===1024||width===390)await page.screenshot({path:`${process.env.TMPDIR || "/tmp"}/univa-v03-${width}.png`,fullPage:true});
    }else assert.equal(await page.locator('.sample-card').count(),1);
    await page.locator('.back').click();await page.locator('.categories').waitFor();
   }
@@ -25,13 +43,13 @@ const assert=require('node:assert/strict');
    await page.locator(selector).click();await page.waitForURL('**/#'+hash);await page.locator('.pending').waitFor();await page.locator('.back').click();await page.locator('.categories').waitFor();
   }
   await page.locator('.search button').click();await page.waitForURL('**/#search');await page.locator('.pending').waitFor();
-  console.log(`${width}x${height}: layout / all categories / both details / existing entrances PASS`);
+  console.log(`${width}x${height}: layout / all categories / all 8 details / existing entrances PASS`);
  }
- await page.goto(base+'#attraction/sample-cloud-coaster');await page.locator('.ride-detail').waitFor();await page.reload();await page.locator('.ride-detail').waitFor();
+ await page.goto(base+'#attraction/mario-kart');await page.locator('.ride-detail').waitFor();await page.reload();await page.locator('.ride-detail').waitFor();
  await page.getByRole('link',{name:'← のりものの いちらんへ'}).click();await page.locator('.ride-grid').waitFor();await page.goBack();await page.locator('.ride-detail').waitFor();await page.goForward();await page.locator('.ride-grid').waitFor();
  await page.goto(base+'#attraction/not-found');await page.getByRole('heading',{name:'ページが みつからないよ'}).waitFor();
  await page.route('**/assets/*.svg',r=>r.abort());
- for(const hash of ['category/rides','attraction/sample-cloud-coaster']){
+ for(const hash of ['category/rides','attraction/mario-kart']){
   await page.goto(base+'#'+hash);await page.reload();await page.waitForFunction(()=>[...document.querySelectorAll('.ride-image img')].length>0&&[...document.querySelectorAll('.ride-image img')].every(i=>i.hidden));await noOverflow();
   assert.ok(await page.locator('.image-fallback:not([aria-hidden])').count());
  }

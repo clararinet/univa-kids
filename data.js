@@ -1,28 +1,5 @@
-/* 掲載データ。現時点は架空の動作確認用サンプルのみ。
- * 実在施設の登録時は isSample:false にし、公式資料で確認した値だけを設定する。
- * null = 未確認。0、条件なし、利用可能という意味ではない。
- * verification.fields に項目ごとの確認状況を記録する。
- */
-const unverifiedRideFields = () => ({
-  officialName: null,
-  area: null,
-  detailedDescription: null,
-  officialUrl: null,
-  minimumHeightCm: null,
-  unaccompaniedHeightCm: null,
-  accompanimentConditions: null,
-  ageConditions: null,
-  intensity: { darkness: null, sound: null, stimulation: null },
-  operatingPeriod: { start: null, end: null, notes: null },
-  suspension: { status: 'unverified', description: null },
-  informationCheckedAt: null,
-  sources: [],
-  verification: {
-    status: 'unverified',
-    fields: {},
-    note: '公式サイトへ接続できないため、実在施設の情報は未確認。'
-  }
-});
+/* null=未確認。最低身長の制限なしは minimumHeightStatus:"none" で区別する。
+ * 数値はcm・分。IDは今後も固定。出典と確認範囲は各施設のsources/verificationに保持。 */
 window.UNIVA_DATA = {
   categories: [
     { id: 'rides', name: 'のりもの', hint: 'ドキドキを みつけよう', icon: '🎢', color: 'blue' },
@@ -32,41 +9,752 @@ window.UNIVA_DATA = {
     { id: 'shops', name: 'おみせ', hint: 'たからものを さがそう', icon: '🎁', color: 'purple' },
     { id: 'areas', name: 'エリア', hint: 'どんな せかいが ある？', icon: '🏰', color: 'teal' }
   ],
-  // 画像パス・代替文・出典・利用条件は画像と一緒に差し替える。
   attractions: [
-    {
-      ...unverifiedRideFields(),
-      id: 'sample-cloud-coaster',
-      isSample: true,
-      childName: 'くもの コースター',
-      searchAliases: ['くものこーすたー', 'クモノコースター'],
-      category: 'rides',
-      shortDescription: 'くもの うえを はしったら、どんな きもち？',
-      image: {
-        path: './assets/cloud-coaster.svg',
-        alt: 'くもと レールを えがいた かりの イラスト',
-        isPlaceholder: true,
-        source: 'このプロジェクトで制作したSVG',
-        usageTerms: '本サイトの仮画像として制作・使用。公式画像・転載写真ではありません。'
-      }
+  {
+    "id": "mario-kart",
+    "isSample": false,
+    "officialName": "マリオカート ～クッパの挑戦状～",
+    "childName": "マリオカート ～クッパの挑戦状～",
+    "searchAliases": [
+      "マリオカート ～クッパの挑戦状～"
+    ],
+    "category": "rides",
+    "area": "スーパー・ニンテンドー・ワールド",
+    "shortDescription": "マリオたちと いっしょに レースに ちょうせん！",
+    "detailedDescription": null,
+    "image": {
+      "path": "./assets/mario-kart.svg",
+      "alt": "施設の特徴をイメージしたオリジナル仮イラスト（実際の外観ではありません）",
+      "isPlaceholder": true,
+      "source": "本プロジェクトで制作したオリジナルSVG",
+      "usageTerms": "本サイトの仮画像として制作・使用。公式ロゴ・キャラクター・転載写真は使用していません。"
     },
-    {
-      ...unverifiedRideFields(),
-      id: 'sample-star-boat',
-      isSample: true,
-      childName: 'ほしの ボート',
-      searchAliases: ['ほしのぼーと', 'ホシノボート'],
-      category: 'rides',
-      shortDescription: 'ほしの うみを すすむなら、なにを みつけたい？',
-      image: {
-        path: './assets/star-boat.svg',
-        alt: 'ほしと なみを えがいた かりの イラスト',
-        isPlaceholder: true,
-        source: 'このプロジェクトで制作したSVG',
-        usageTerms: '本サイトの仮画像として制作・使用。公式画像・転載写真ではありません。'
+    "officialUrl": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/mario-kart-koopa-challenge",
+    "officialLinkType": "safety",
+    "minimumHeightCm": 107,
+    "minimumHeightStatus": "restricted",
+    "maximumHeightCm": null,
+    "unaccompaniedHeightCm": 122,
+    "accompanimentConditions": {
+      "requiredBelowHeightCm": 122,
+      "additionalConditions": null
+    },
+    "otherConditions": null,
+    "ageConditions": null,
+    "durationMinutes": null,
+    "durationIsApproximate": null,
+    "motionFeatures": null,
+    "intensity": {
+      "darkness": null,
+      "sound": null,
+      "stimulation": null
+    },
+    "operatingPeriod": {
+      "start": null,
+      "end": null,
+      "notes": null
+    },
+    "suspension": {
+      "status": "unverified",
+      "description": null
+    },
+    "informationCheckedAt": "2026-12-12",
+    "sources": [
+      {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+        "title": "公式 身長制限一覧",
+        "checkedAt": "2026-12-12",
+        "fields": [
+          "officialName",
+          "area",
+          "minimumHeightCm",
+          "minimumHeightStatus",
+          "unaccompaniedHeightCm"
+        ]
+      },
+      {
+        "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/mario-kart-koopa-challenge",
+        "title": "公式 利用基準",
+        "checkedAt": "2026-12-12",
+        "fields": [
+          "heightConditions"
+        ]
       }
+    ],
+    "verification": {
+      "status": "partial",
+      "fields": {
+        "officialName": "verified",
+        "area": "verified",
+        "minimumHeightCm": "verified",
+        "minimumHeightStatus": "verified",
+        "unaccompaniedHeightCm": "verified",
+        "officialUrl": "verified",
+        "maximumHeightCm": "unverified",
+        "durationMinutes": "unverified",
+        "otherConditions": "unverified",
+        "motionFeatures": "unverified",
+        "ageConditions": "unverified",
+        "intensity": "unverified",
+        "operatingPeriod": "unverified",
+        "suspension": "unverified",
+        "detailedDescription": "unverified"
+      },
+      "method": "user-provided-official-review",
+      "note": "ユーザー提供：2026-12-12にChatGPTで公式サイトを確認した情報。本開発環境では再確認していない。紹介文はユーザー提供の編集文。"
     }
-  ],
+  },
+  {
+    "id": "donkey-kong",
+    "isSample": false,
+    "officialName": "ドンキーコングのクレイジー・トロッコ",
+    "childName": "ドンキーコングのクレイジー・トロッコ",
+    "searchAliases": [
+      "ドンキーコングのクレイジー・トロッコ"
+    ],
+    "category": "rides",
+    "area": "スーパー・ニンテンドー・ワールド",
+    "shortDescription": "トロッコに のって、ドンキーコングの せかいを ぼうけん！",
+    "detailedDescription": null,
+    "image": {
+      "path": "./assets/donkey-kong.svg",
+      "alt": "施設の特徴をイメージしたオリジナル仮イラスト（実際の外観ではありません）",
+      "isPlaceholder": true,
+      "source": "本プロジェクトで制作したオリジナルSVG",
+      "usageTerms": "本サイトの仮画像として制作・使用。公式ロゴ・キャラクター・転載写真は使用していません。"
+    },
+    "officialUrl": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+    "officialLinkType": "height",
+    "minimumHeightCm": 107,
+    "minimumHeightStatus": "restricted",
+    "maximumHeightCm": null,
+    "unaccompaniedHeightCm": 122,
+    "accompanimentConditions": {
+      "requiredBelowHeightCm": 122,
+      "additionalConditions": null
+    },
+    "otherConditions": null,
+    "ageConditions": null,
+    "durationMinutes": null,
+    "durationIsApproximate": null,
+    "motionFeatures": null,
+    "intensity": {
+      "darkness": null,
+      "sound": null,
+      "stimulation": null
+    },
+    "operatingPeriod": {
+      "start": null,
+      "end": null,
+      "notes": null
+    },
+    "suspension": {
+      "status": "unverified",
+      "description": null
+    },
+    "informationCheckedAt": "2026-12-12",
+    "sources": [
+      {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+        "title": "公式 身長制限一覧",
+        "checkedAt": "2026-12-12",
+        "fields": [
+          "officialName",
+          "area",
+          "minimumHeightCm",
+          "minimumHeightStatus",
+          "unaccompaniedHeightCm"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "partial",
+      "fields": {
+        "officialName": "verified",
+        "area": "verified",
+        "minimumHeightCm": "verified",
+        "minimumHeightStatus": "verified",
+        "unaccompaniedHeightCm": "verified",
+        "officialUrl": "verified",
+        "maximumHeightCm": "unverified",
+        "durationMinutes": "unverified",
+        "otherConditions": "unverified",
+        "motionFeatures": "unverified",
+        "ageConditions": "unverified",
+        "intensity": "unverified",
+        "operatingPeriod": "unverified",
+        "suspension": "unverified",
+        "detailedDescription": "unverified"
+      },
+      "method": "user-provided-official-review",
+      "note": "ユーザー提供：2026-12-12にChatGPTで公式サイトを確認した情報。本開発環境では再確認していない。紹介文はユーザー提供の編集文。"
+    }
+  },
+  {
+    "id": "yoshi",
+    "isSample": false,
+    "officialName": "ヨッシー・アドベンチャー",
+    "childName": "ヨッシー・アドベンチャー",
+    "searchAliases": [
+      "ヨッシー・アドベンチャー"
+    ],
+    "category": "rides",
+    "area": "スーパー・ニンテンドー・ワールド",
+    "shortDescription": "ヨッシーに のって、マリオの せかいを たんけんしよう！ ゆっくり すすむ のりものだよ。",
+    "detailedDescription": null,
+    "image": {
+      "path": "./assets/yoshi.svg",
+      "alt": "施設の特徴をイメージしたオリジナル仮イラスト（実際の外観ではありません）",
+      "isPlaceholder": true,
+      "source": "本プロジェクトで制作したオリジナルSVG",
+      "usageTerms": "本サイトの仮画像として制作・使用。公式ロゴ・キャラクター・転載写真は使用していません。"
+    },
+    "officialUrl": "https://www.usj.co.jp/web/ja/jp/attractions/yoshis-adventure",
+    "officialLinkType": "introduction",
+    "minimumHeightCm": 92,
+    "minimumHeightStatus": "restricted",
+    "maximumHeightCm": null,
+    "unaccompaniedHeightCm": 122,
+    "accompanimentConditions": {
+      "requiredBelowHeightCm": 122,
+      "additionalConditions": null
+    },
+    "otherConditions": null,
+    "ageConditions": null,
+    "durationMinutes": 5,
+    "durationIsApproximate": true,
+    "motionFeatures": null,
+    "intensity": {
+      "darkness": null,
+      "sound": null,
+      "stimulation": null
+    },
+    "operatingPeriod": {
+      "start": null,
+      "end": null,
+      "notes": null
+    },
+    "suspension": {
+      "status": "unverified",
+      "description": null
+    },
+    "informationCheckedAt": "2026-12-12",
+    "sources": [
+      {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+        "title": "公式 身長制限一覧",
+        "checkedAt": "2026-12-12",
+        "fields": [
+          "officialName",
+          "area",
+          "minimumHeightCm",
+          "minimumHeightStatus",
+          "unaccompaniedHeightCm"
+        ]
+      },
+      {
+        "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/yoshis-adventure",
+        "title": "公式 利用基準",
+        "checkedAt": "2026-12-12",
+        "fields": [
+          "heightConditions"
+        ]
+      },
+      {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/yoshis-adventure",
+        "title": "公式 アトラクション紹介",
+        "checkedAt": "2026-12-12",
+        "fields": [
+          "durationMinutes"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "partial",
+      "fields": {
+        "officialName": "verified",
+        "area": "verified",
+        "minimumHeightCm": "verified",
+        "minimumHeightStatus": "verified",
+        "unaccompaniedHeightCm": "verified",
+        "officialUrl": "verified",
+        "maximumHeightCm": "unverified",
+        "durationMinutes": "verified",
+        "otherConditions": "unverified",
+        "motionFeatures": "unverified",
+        "ageConditions": "unverified",
+        "intensity": "unverified",
+        "operatingPeriod": "unverified",
+        "suspension": "unverified",
+        "detailedDescription": "unverified"
+      },
+      "method": "user-provided-official-review",
+      "note": "ユーザー提供：2026-12-12にChatGPTで公式サイトを確認した情報。本開発環境では再確認していない。紹介文はユーザー提供の編集文。"
+    }
+  },
+  {
+    "id": "minion-ride",
+    "isSample": false,
+    "officialName": "ミニオン・ハチャメチャ・ライド",
+    "childName": "ミニオン・ハチャメチャ・ライド",
+    "searchAliases": [
+      "ミニオン・ハチャメチャ・ライド"
+    ],
+    "category": "rides",
+    "area": "ミニオン・パーク",
+    "shortDescription": "ミニオンたちの ハチャメチャな せかいへ！",
+    "detailedDescription": null,
+    "image": {
+      "path": "./assets/minion-ride.svg",
+      "alt": "施設の特徴をイメージしたオリジナル仮イラスト（実際の外観ではありません）",
+      "isPlaceholder": true,
+      "source": "本プロジェクトで制作したオリジナルSVG",
+      "usageTerms": "本サイトの仮画像として制作・使用。公式ロゴ・キャラクター・転載写真は使用していません。"
+    },
+    "officialUrl": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem",
+    "officialLinkType": "safety",
+    "minimumHeightCm": 102,
+    "minimumHeightStatus": "restricted",
+    "maximumHeightCm": null,
+    "unaccompaniedHeightCm": 122,
+    "accompanimentConditions": {
+      "requiredBelowHeightCm": 122,
+      "additionalConditions": null
+    },
+    "otherConditions": null,
+    "ageConditions": null,
+    "durationMinutes": null,
+    "durationIsApproximate": null,
+    "motionFeatures": null,
+    "intensity": {
+      "darkness": null,
+      "sound": null,
+      "stimulation": null
+    },
+    "operatingPeriod": {
+      "start": null,
+      "end": null,
+      "notes": null
+    },
+    "suspension": {
+      "status": "unverified",
+      "description": null
+    },
+    "informationCheckedAt": "2026-12-12",
+    "sources": [
+      {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+        "title": "公式 身長制限一覧",
+        "checkedAt": "2026-12-12",
+        "fields": [
+          "officialName",
+          "area",
+          "minimumHeightCm",
+          "minimumHeightStatus",
+          "unaccompaniedHeightCm"
+        ]
+      },
+      {
+        "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem",
+        "title": "公式 利用基準",
+        "checkedAt": "2026-12-12",
+        "fields": [
+          "heightConditions"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "partial",
+      "fields": {
+        "officialName": "verified",
+        "area": "verified",
+        "minimumHeightCm": "verified",
+        "minimumHeightStatus": "verified",
+        "unaccompaniedHeightCm": "verified",
+        "officialUrl": "verified",
+        "maximumHeightCm": "unverified",
+        "durationMinutes": "unverified",
+        "otherConditions": "unverified",
+        "motionFeatures": "unverified",
+        "ageConditions": "unverified",
+        "intensity": "unverified",
+        "operatingPeriod": "unverified",
+        "suspension": "unverified",
+        "detailedDescription": "unverified"
+      },
+      "method": "user-provided-official-review",
+      "note": "ユーザー提供：2026-12-12にChatGPTで公式サイトを確認した情報。本開発環境では再確認していない。紹介文はユーザー提供の編集文。"
+    }
+  },
+  {
+    "id": "minion-ice",
+    "isSample": false,
+    "officialName": "ミニオン・ハチャメチャ・アイス",
+    "childName": "ミニオン・ハチャメチャ・アイス",
+    "searchAliases": [
+      "ミニオン・ハチャメチャ・アイス"
+    ],
+    "category": "rides",
+    "area": "ミニオン・パーク",
+    "shortDescription": "ミニオンたちと たのしい のりものに のろう！",
+    "detailedDescription": null,
+    "image": {
+      "path": "./assets/minion-ice.svg",
+      "alt": "施設の特徴をイメージしたオリジナル仮イラスト（実際の外観ではありません）",
+      "isPlaceholder": true,
+      "source": "本プロジェクトで制作したオリジナルSVG",
+      "usageTerms": "本サイトの仮画像として制作・使用。公式ロゴ・キャラクター・転載写真は使用していません。"
+    },
+    "officialUrl": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+    "officialLinkType": "height",
+    "minimumHeightCm": 92,
+    "minimumHeightStatus": "restricted",
+    "maximumHeightCm": null,
+    "unaccompaniedHeightCm": 122,
+    "accompanimentConditions": {
+      "requiredBelowHeightCm": 122,
+      "additionalConditions": null
+    },
+    "otherConditions": null,
+    "ageConditions": null,
+    "durationMinutes": null,
+    "durationIsApproximate": null,
+    "motionFeatures": null,
+    "intensity": {
+      "darkness": null,
+      "sound": null,
+      "stimulation": null
+    },
+    "operatingPeriod": {
+      "start": null,
+      "end": null,
+      "notes": null
+    },
+    "suspension": {
+      "status": "unverified",
+      "description": null
+    },
+    "informationCheckedAt": "2026-12-12",
+    "sources": [
+      {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+        "title": "公式 身長制限一覧",
+        "checkedAt": "2026-12-12",
+        "fields": [
+          "officialName",
+          "area",
+          "minimumHeightCm",
+          "minimumHeightStatus",
+          "unaccompaniedHeightCm"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "partial",
+      "fields": {
+        "officialName": "verified",
+        "area": "verified",
+        "minimumHeightCm": "verified",
+        "minimumHeightStatus": "verified",
+        "unaccompaniedHeightCm": "verified",
+        "officialUrl": "verified",
+        "maximumHeightCm": "unverified",
+        "durationMinutes": "unverified",
+        "otherConditions": "unverified",
+        "motionFeatures": "unverified",
+        "ageConditions": "unverified",
+        "intensity": "unverified",
+        "operatingPeriod": "unverified",
+        "suspension": "unverified",
+        "detailedDescription": "unverified"
+      },
+      "method": "user-provided-official-review",
+      "note": "ユーザー提供：2026-12-12にChatGPTで公式サイトを確認した情報。本開発環境では再確認していない。紹介文はユーザー提供の編集文。"
+    }
+  },
+  {
+    "id": "hippogriff",
+    "isSample": false,
+    "officialName": "フライト・オブ・ザ・ヒッポグリフ",
+    "childName": "フライト・オブ・ザ・ヒッポグリフ",
+    "searchAliases": [
+      "フライト・オブ・ザ・ヒッポグリフ"
+    ],
+    "category": "rides",
+    "area": "ウィザーディング・ワールド・オブ・ハリー・ポッター",
+    "shortDescription": "まほうの せかいで ジェットコースターに のろう！",
+    "detailedDescription": null,
+    "image": {
+      "path": "./assets/hippogriff.svg",
+      "alt": "施設の特徴をイメージしたオリジナル仮イラスト（実際の外観ではありません）",
+      "isPlaceholder": true,
+      "source": "本プロジェクトで制作したオリジナルSVG",
+      "usageTerms": "本サイトの仮画像として制作・使用。公式ロゴ・キャラクター・転載写真は使用していません。"
+    },
+    "officialUrl": "https://www.usj.co.jp/web/ja/jp/attractions/flight-of-the-hippogriff",
+    "officialLinkType": "introduction",
+    "minimumHeightCm": 92,
+    "minimumHeightStatus": "restricted",
+    "maximumHeightCm": 195,
+    "unaccompaniedHeightCm": 122,
+    "accompanimentConditions": {
+      "requiredBelowHeightCm": 122,
+      "additionalConditions": null
+    },
+    "otherConditions": null,
+    "ageConditions": null,
+    "durationMinutes": 2,
+    "durationIsApproximate": true,
+    "motionFeatures": [
+      "急な加速",
+      "傾き",
+      "上昇",
+      "落下"
+    ],
+    "intensity": {
+      "darkness": null,
+      "sound": null,
+      "stimulation": null
+    },
+    "operatingPeriod": {
+      "start": null,
+      "end": null,
+      "notes": null
+    },
+    "suspension": {
+      "status": "unverified",
+      "description": null
+    },
+    "informationCheckedAt": "2026-12-12",
+    "sources": [
+      {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+        "title": "公式 身長制限一覧",
+        "checkedAt": "2026-12-12",
+        "fields": [
+          "officialName",
+          "area",
+          "minimumHeightCm",
+          "minimumHeightStatus",
+          "unaccompaniedHeightCm",
+          "maximumHeightCm"
+        ]
+      },
+      {
+        "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/flight-of-the-hippogriff",
+        "title": "公式 利用基準",
+        "checkedAt": "2026-12-12",
+        "fields": [
+          "heightConditions"
+        ]
+      },
+      {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/flight-of-the-hippogriff",
+        "title": "公式 アトラクション紹介",
+        "checkedAt": "2026-12-12",
+        "fields": [
+          "durationMinutes",
+          "motionFeatures"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "partial",
+      "fields": {
+        "officialName": "verified",
+        "area": "verified",
+        "minimumHeightCm": "verified",
+        "minimumHeightStatus": "verified",
+        "unaccompaniedHeightCm": "verified",
+        "officialUrl": "verified",
+        "maximumHeightCm": "verified",
+        "durationMinutes": "verified",
+        "otherConditions": "unverified",
+        "motionFeatures": "verified",
+        "ageConditions": "unverified",
+        "intensity": "unverified",
+        "operatingPeriod": "unverified",
+        "suspension": "unverified",
+        "detailedDescription": "unverified"
+      },
+      "method": "user-provided-official-review",
+      "note": "ユーザー提供：2026-12-12にChatGPTで公式サイトを確認した情報。本開発環境では再確認していない。紹介文はユーザー提供の編集文。"
+    }
+  },
+  {
+    "id": "jurassic-park",
+    "isSample": false,
+    "officialName": "ジュラシック・パーク・ザ・ライド",
+    "childName": "ジュラシック・パーク・ザ・ライド",
+    "searchAliases": [
+      "ジュラシック・パーク・ザ・ライド"
+    ],
+    "category": "rides",
+    "area": "ジュラシック・パーク",
+    "shortDescription": "きょうりゅうたちの せかいを ぼうけんしよう！",
+    "detailedDescription": null,
+    "image": {
+      "path": "./assets/jurassic-park.svg",
+      "alt": "施設の特徴をイメージしたオリジナル仮イラスト（実際の外観ではありません）",
+      "isPlaceholder": true,
+      "source": "本プロジェクトで制作したオリジナルSVG",
+      "usageTerms": "本サイトの仮画像として制作・使用。公式ロゴ・キャラクター・転載写真は使用していません。"
+    },
+    "officialUrl": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+    "officialLinkType": "height",
+    "minimumHeightCm": 107,
+    "minimumHeightStatus": "restricted",
+    "maximumHeightCm": null,
+    "unaccompaniedHeightCm": 122,
+    "accompanimentConditions": {
+      "requiredBelowHeightCm": 122,
+      "additionalConditions": null
+    },
+    "otherConditions": null,
+    "ageConditions": null,
+    "durationMinutes": null,
+    "durationIsApproximate": null,
+    "motionFeatures": null,
+    "intensity": {
+      "darkness": null,
+      "sound": null,
+      "stimulation": null
+    },
+    "operatingPeriod": {
+      "start": null,
+      "end": null,
+      "notes": null
+    },
+    "suspension": {
+      "status": "unverified",
+      "description": null
+    },
+    "informationCheckedAt": "2026-12-12",
+    "sources": [
+      {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+        "title": "公式 身長制限一覧",
+        "checkedAt": "2026-12-12",
+        "fields": [
+          "officialName",
+          "area",
+          "minimumHeightCm",
+          "minimumHeightStatus",
+          "unaccompaniedHeightCm"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "partial",
+      "fields": {
+        "officialName": "verified",
+        "area": "verified",
+        "minimumHeightCm": "verified",
+        "minimumHeightStatus": "verified",
+        "unaccompaniedHeightCm": "verified",
+        "officialUrl": "verified",
+        "maximumHeightCm": "unverified",
+        "durationMinutes": "unverified",
+        "otherConditions": "unverified",
+        "motionFeatures": "unverified",
+        "ageConditions": "unverified",
+        "intensity": "unverified",
+        "operatingPeriod": "unverified",
+        "suspension": "unverified",
+        "detailedDescription": "unverified"
+      },
+      "method": "user-provided-official-review",
+      "note": "ユーザー提供：2026-12-12にChatGPTで公式サイトを確認した情報。本開発環境では再確認していない。紹介文はユーザー提供の編集文。"
+    }
+  },
+  {
+    "id": "jaws",
+    "isSample": false,
+    "officialName": "ジョーズ",
+    "childName": "ジョーズ",
+    "searchAliases": [
+      "ジョーズ"
+    ],
+    "category": "rides",
+    "area": "アミティ・ビレッジ",
+    "shortDescription": "ふねに のって、おおきな サメの いる うみへ！",
+    "detailedDescription": null,
+    "image": {
+      "path": "./assets/jaws.svg",
+      "alt": "施設の特徴をイメージしたオリジナル仮イラスト（実際の外観ではありません）",
+      "isPlaceholder": true,
+      "source": "本プロジェクトで制作したオリジナルSVG",
+      "usageTerms": "本サイトの仮画像として制作・使用。公式ロゴ・キャラクター・転載写真は使用していません。"
+    },
+    "officialUrl": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+    "officialLinkType": "height",
+    "minimumHeightCm": null,
+    "minimumHeightStatus": "none",
+    "maximumHeightCm": null,
+    "unaccompaniedHeightCm": 122,
+    "accompanimentConditions": {
+      "requiredBelowHeightCm": 122,
+      "additionalConditions": null
+    },
+    "otherConditions": "一人で座り、安定した姿勢を保てること",
+    "ageConditions": null,
+    "durationMinutes": null,
+    "durationIsApproximate": null,
+    "motionFeatures": null,
+    "intensity": {
+      "darkness": null,
+      "sound": null,
+      "stimulation": null
+    },
+    "operatingPeriod": {
+      "start": null,
+      "end": null,
+      "notes": null
+    },
+    "suspension": {
+      "status": "unverified",
+      "description": null
+    },
+    "informationCheckedAt": "2026-12-12",
+    "sources": [
+      {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+        "title": "公式 身長制限一覧",
+        "checkedAt": "2026-12-12",
+        "fields": [
+          "officialName",
+          "area",
+          "minimumHeightCm",
+          "minimumHeightStatus",
+          "unaccompaniedHeightCm",
+          "otherConditions"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "partial",
+      "fields": {
+        "officialName": "verified",
+        "area": "verified",
+        "minimumHeightCm": "verified",
+        "minimumHeightStatus": "verified",
+        "unaccompaniedHeightCm": "verified",
+        "officialUrl": "verified",
+        "maximumHeightCm": "unverified",
+        "durationMinutes": "unverified",
+        "otherConditions": "verified",
+        "motionFeatures": "unverified",
+        "ageConditions": "unverified",
+        "intensity": "unverified",
+        "operatingPeriod": "unverified",
+        "suspension": "unverified",
+        "detailedDescription": "unverified"
+      },
+      "method": "user-provided-official-review",
+      "note": "ユーザー提供：2026-12-12にChatGPTで公式サイトを確認した情報。本開発環境では再確認していない。紹介文はユーザー提供の編集文。"
+    }
+  }
+],
   samples: [
     { category: 'shows', name: 'ほしぞら ステージ', description: 'ほしたちが おどる、ふしぎな ステージ。' },
     { category: 'events', name: 'にじいろ まつり', description: 'いろんな いろを みつけて みよう。' },

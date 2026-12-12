@@ -731,3 +731,30 @@ main:focus{
   .ride-card-body { padding: 20px; }
   .ride-card-body h2, .ride-card-body h1 { font-size: 23px; }
 }
+
+/* Ver.0.3: 条件と公式資料を、紹介文から分けて表示する。 */
+.ride-area { color: #57758b; font-size: 14px !important; }
+.ride-facts { margin: 24px 0; }
+.ride-facts > div {
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) minmax(0, 3fr);
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid #dce8ef;
+}
+.ride-facts dt { font-weight: bold; color: #226fbb; }
+.ride-facts dd { margin: 0; }
+.official-link {
+  display: inline-block;
+  padding: 12px 18px;
+  border: 2px solid #167ac9;
+  border-radius: 12px;
+  color: #176ba9;
+  font-weight: bold;
+  min-height: 48px;
+}
+.official-link small { display: block; font-size: 12px; }
+.checked-date { font-size: 12px !important; color: #61778a; margin-top: 12px; }
+@media (max-width: 600px) {
+  .ride-facts > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
