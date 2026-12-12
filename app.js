@@ -166,8 +166,8 @@
           ${item.motionFeatures ? `<div><dt>うごきの とくちょう</dt><dd>${(item.motionFeaturesChild || item.motionFeatures).map(escapeHtml).join('・')}</dd></div>` : ''}
         </dl>
         <aside class="notice"><strong>おうちの ひとと かくにんしてね</strong><p>しんちょうだけで のれるとは かぎりません。<br>ほかの りようじょうけんも こうしきサイトで かくにんしてね。</p></aside>
-        <p>しゃしんや どうがを さがすときは、こうしきサイトを みてね。</p><div class="official-actions"><a class="official-link" href="${escapeHtml(item.officialLinks.introduction?.url || item.officialLinks.requirements.url)}" target="_blank" rel="noopener noreferrer">こうしきサイトで もっと みる ↗<small>${item.officialLinks.introduction ? linkLabels.introduction : 'しょうかいページは みかくにんです。' + linkLabels[item.officialLinks.requirements.kind] + 'を ひらきます。'}</small><small>あたらしい タブで ひらく</small></a>
-        <a class="requirements-link" href="${escapeHtml(item.officialLinks.requirements.url)}" target="_blank" rel="noopener noreferrer">おうちの ひとと りようじょうけんを かくにんする ↗<small>${linkLabels[item.officialLinks.requirements.kind]}・あたらしい タブで ひらく</small></a></div>
+        <div class="official-actions"><a class="official-link" href="${escapeHtml(item.officialLinks.introduction.url)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📷</span> こうしきサイトで もっと みる<small>しゃしんや のりものの ようすを みてみよう！</small><small>${linkLabels.introduction}・あたらしい タブで ひらく ↗</small></a>
+        <a class="requirements-link" href="${escapeHtml(item.officialLinks.requirements.url)}" target="_blank" rel="noopener noreferrer">りようじょうけんを かくにんする<small>おうちの ひとと いっしょに</small><small>${linkLabels[item.officialLinks.requirements.kind]}・あたらしい タブで ひらく ↗</small></a></div>
         <p class="checked-date">じょうほうを かくにんした ひ：${escapeHtml(item.informationCheckedAt)}（こうしきサイトの かくにんじょうほう）</p>
         ${imageCredit(item)}<p><a class="back" href="#credits">がぞうの クレジットいちらん →</a></p>
         <a class="more-button" href="#category/rides">← のりものの いちらんへ</a>

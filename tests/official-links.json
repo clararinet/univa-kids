@@ -1,0 +1,34 @@
+{
+  "mario-kart": {
+    "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/mario-kart-koopas-challenge",
+    "requirements": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/mario-kart-koopa-challenge"
+  },
+  "donkey-kong": {
+    "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/donkey-kong-country-ride",
+    "requirements": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction"
+  },
+  "yoshi": {
+    "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/yoshis-adventure",
+    "requirements": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/yoshis-adventure"
+  },
+  "minion-ride": {
+    "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/despicable-me-minion-mayhem/index.html",
+    "requirements": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem"
+  },
+  "minion-ice": {
+    "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/freeze-ray-sliders/",
+    "requirements": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction"
+  },
+  "hippogriff": {
+    "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/flight-of-the-hippogriff",
+    "requirements": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/flight-of-the-hippogriff"
+  },
+  "jurassic-park": {
+    "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/jurassic-park-the-ride",
+    "requirements": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction"
+  },
+  "jaws": {
+    "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/jaws/",
+    "requirements": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction"
+  }
+}

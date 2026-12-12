@@ -14,7 +14,13 @@ window.UNIVA_DATA = {
   {
     "id": "mario-kart",
     "officialLinks": {
-      "introduction": null,
+      "introduction": {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/mario-kart-koopas-challenge",
+        "status": "verified",
+        "checkedAt": "2026-12-12",
+        "verificationMethod": "user-provided-official-review",
+        "sourceNote": "2026-12-12にChatGPT側で確認した公式紹介URLとしてユーザーから提供。本開発環境での接続確認とは区別。"
+      },
       "requirements": {
         "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/mario-kart-koopa-challenge",
         "kind": "safety",
@@ -209,7 +215,13 @@ window.UNIVA_DATA = {
   {
     "id": "donkey-kong",
     "officialLinks": {
-      "introduction": null,
+      "introduction": {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/donkey-kong-country-ride",
+        "status": "verified",
+        "checkedAt": "2026-12-12",
+        "verificationMethod": "user-provided-official-review",
+        "sourceNote": "2026-12-12にChatGPT側で確認した公式紹介URLとしてユーザーから提供。本開発環境での接続確認とは区別。"
+      },
       "requirements": {
         "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
         "kind": "height",
@@ -399,7 +411,9 @@ window.UNIVA_DATA = {
       "introduction": {
         "url": "https://www.usj.co.jp/web/ja/jp/attractions/yoshis-adventure",
         "status": "verified",
-        "checkedAt": "2026-12-12"
+        "checkedAt": "2026-12-12",
+        "verificationMethod": "user-provided-official-review",
+        "sourceNote": "2026-12-12にChatGPT側で確認した公式紹介URLとしてユーザーから提供。本開発環境での接続確認とは区別。"
       },
       "requirements": {
         "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/yoshis-adventure",
@@ -616,7 +630,13 @@ window.UNIVA_DATA = {
   {
     "id": "minion-ride",
     "officialLinks": {
-      "introduction": null,
+      "introduction": {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/despicable-me-minion-mayhem/index.html",
+        "status": "verified",
+        "checkedAt": "2026-12-12",
+        "verificationMethod": "user-provided-official-review",
+        "sourceNote": "2026-12-12にChatGPT側で確認した公式紹介URLとしてユーザーから提供。本開発環境での接続確認とは区別。"
+      },
       "requirements": {
         "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem",
         "kind": "safety",
@@ -811,7 +831,13 @@ window.UNIVA_DATA = {
   {
     "id": "minion-ice",
     "officialLinks": {
-      "introduction": null,
+      "introduction": {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/freeze-ray-sliders/",
+        "status": "verified",
+        "checkedAt": "2026-12-12",
+        "verificationMethod": "user-provided-official-review",
+        "sourceNote": "2026-12-12にChatGPT側で確認した公式紹介URLとしてユーザーから提供。本開発環境での接続確認とは区別。"
+      },
       "requirements": {
         "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
         "kind": "height",
@@ -1001,7 +1027,9 @@ window.UNIVA_DATA = {
       "introduction": {
         "url": "https://www.usj.co.jp/web/ja/jp/attractions/flight-of-the-hippogriff",
         "status": "verified",
-        "checkedAt": "2026-12-12"
+        "checkedAt": "2026-12-12",
+        "verificationMethod": "user-provided-official-review",
+        "sourceNote": "2026-12-12にChatGPT側で確認した公式紹介URLとしてユーザーから提供。本開発環境での接続確認とは区別。"
       },
       "requirements": {
         "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/flight-of-the-hippogriff",
@@ -1200,7 +1228,13 @@ window.UNIVA_DATA = {
   {
     "id": "jurassic-park",
     "officialLinks": {
-      "introduction": null,
+      "introduction": {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/jurassic-park-the-ride",
+        "status": "verified",
+        "checkedAt": "2026-12-12",
+        "verificationMethod": "user-provided-official-review",
+        "sourceNote": "2026-12-12にChatGPT側で確認した公式紹介URLとしてユーザーから提供。本開発環境での接続確認とは区別。"
+      },
       "requirements": {
         "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
         "kind": "height",
@@ -1387,7 +1421,13 @@ window.UNIVA_DATA = {
   {
     "id": "jaws",
     "officialLinks": {
-      "introduction": null,
+      "introduction": {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/jaws/",
+        "status": "verified",
+        "checkedAt": "2026-12-12",
+        "verificationMethod": "user-provided-official-review",
+        "sourceNote": "2026-12-12にChatGPT側で確認した公式紹介URLとしてユーザーから提供。本開発環境での接続確認とは区別。"
+      },
       "requirements": {
         "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
         "kind": "height",

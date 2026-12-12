@@ -838,3 +838,8 @@ footer a { color: #176ba9; display: inline-block; padding: 10px; text-decoration
 .requirements-link { display: inline-block; padding: 12px 18px; border: 2px solid #167ac9; border-radius: 12px; color: #176ba9; font-weight: bold; min-height: 48px; }
 .requirements-link small { display: block; font-size: 12px; }
 @media (max-width:600px) { .preferences-panel { padding: 18px; } .preferences-panel h1 { font-size: 22px; } .preference-choices { grid-template-columns: minmax(0,1fr); } }
+
+/* Ver.0.6.2.1: 写真・世界観への入口を主ボタンにする。 */
+.official-actions .official-link { background: #167ac9; color: #fff; padding: 20px 22px; font-size: 20px; min-height: 76px; }
+.official-actions .official-link small:first-of-type { font-size: 15px; margin-top: 8px; }
+.official-actions .requirements-link { background: #fff; border: 1px solid #8cacc4; font-size: 16px; }

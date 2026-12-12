@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 (async()=>{
  const browser=await chromium.launch({...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {}),headless:true,args:['--no-sandbox']});
  const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const links=require('./official-links.json');
  const expected=[['mario-kart',107],['donkey-kong',107],['yoshi',92],['minion-ride',102],['minion-ice',92],['hippogriff',92],['jurassic-park',107],['jaws',null]];
  const base=process.env.TEST_BASE_URL || 'http://127.0.0.1:3000/';
  const noOverflow=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
@@ -31,8 +32,15 @@ const assert=require('node:assert/strict');
      assert.ok((await official.getAttribute('rel')).includes('noopener'));
      const url=await official.getAttribute('href');
      assert.ok(url.startsWith('https://www.usj.co.jp/web/ja/jp/'));
-     const kind=['yoshi','hippogriff'].includes(rideId)?'のりものの しょうかい':['mario-kart','minion-ride'].includes(rideId)?'りようの きまり':'しんちょうの きまり';
-     assert.ok((await official.innerText()).includes(kind));
+     assert.equal(url,links[rideId].introduction);
+     assert.ok((await official.innerText()).includes('しゃしんや のりものの ようすを みてみよう！'));
+     const requirements=page.locator('.requirements-link');
+     assert.equal(await requirements.getAttribute('href'),links[rideId].requirements);
+     assert.notEqual(url,await requirements.getAttribute('href'));
+     for(const link of [official,requirements]){
+       assert.equal(await link.getAttribute('target'),'_blank');
+       assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
+     }
      await page.getByRole('link',{name:'← のりものの いちらんへ'}).click();await page.locator('.ride-grid').waitFor();
     }
     if(width===1024||width===390)await page.screenshot({path:`${process.env.TMPDIR || "/tmp"}/univa-v03-${width}.png`,fullPage:true});

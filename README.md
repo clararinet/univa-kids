@@ -1,4 +1,4 @@
-# ユニバきっず Ver.0.6.2
+# ユニバきっず Ver.0.6.2.1
 
 6歳程度の子どもがUSJについて楽しく調べるための非公式Webポータルです。子どもの身体条件や好みに応じて施設を探すためのサイトで、USJ公式サイトを再現するものではありません。写真・動画は公式サイトで閲覧する方針です。写真の収集・転載は開発対象にしません。
 
@@ -118,7 +118,7 @@ Safari実機・WebKit検証、公式リンク先の最新内容・外部サイ�
 
 公式情報の定期再確認と更新、画像差し替え時の権利確認、Safari実機検証。図鑑印刷、写真差し替え、他カテゴリーの本格登録、未確認の営業情報や刺激の強さによる判定は未実装です。個人設定は端末内に保存し、個人情報や具体的な旅行情報を公開コードに保存しません。
 
-Ver.0.6.1（`e30aaa4`）を起点に `feat/univa-kids-v0.6.2` で開発しています。既存ブランチ、main、GitHub Pages設定は変更しません。
+Ver.0.6.2（`06c6bb4`）を起点に `feat/univa-kids-v0.6.2.1` で開発しています。既存ブランチ、main、GitHub Pages設定は変更しません。
 
 ## Ver.0.3.1：旧JavaScriptのキャッシュ対策（2026-12-12）
 
@@ -141,7 +141,7 @@ Ver.0.6.1（`e30aaa4`）を起点に `feat/univa-kids-v0.6.2` で開発してい
 
 ### 当時の検証
 
-新HTMLと旧JavaScriptによる症状を再現し、URL版番号による復旧を確認した。現在の `tests/cache.cjs` はVer.0.6.1からVer.0.6.2への更新検証に更新している。
+新HTMLと旧JavaScriptによる症状を再現し、URL版番号による復旧を確認した。現在の `tests/cache.cjs` はVer.0.6.2からVer.0.6.2.1への更新検証に更新している。
 
 ## 保護者設定と絞り込み仕様（Ver.0.4から維持）
 
@@ -365,3 +365,44 @@ CHROMIUM_PATH=/usr/bin/chromium node tests/cache.cjs
 - Ver.0.6.1のHTTPキャッシュを残したまま、新版の全スクリプトとCSSへ更新。保存済み保護者設定・お気に入りを維持。
 
 フッター・全CSS/JavaScriptのURLはVer.0.6.2に更新。Safari実機と公開後の配信確認は未実施。写真の取得・転載は今後の課題からも外し、公式情報の確認・特徴データの充実・Safari実機検証を継続課題とする。キャッシュ検証には旧コミット `e30aaa4` の履歴が必要。
+
+## Ver.0.6.2.1：公式紹介ページへの直接リンク
+
+ユーザー提供の「2026-12-12にChatGPT側で確認した公式紹介ページURL」を登録した。本開発環境で確認したURLとは区別し、各 `officialLinks.introduction` に確認日・確認方法・提供経緯を記録している。
+
+| 施設ID | 公式紹介ページ |
+| --- | --- |
+| mario-kart | https://www.usj.co.jp/web/ja/jp/attractions/mario-kart-koopas-challenge |
+| donkey-kong | https://www.usj.co.jp/web/ja/jp/attractions/donkey-kong-country-ride |
+| yoshi | https://www.usj.co.jp/web/ja/jp/attractions/yoshis-adventure |
+| minion-ride | https://www.usj.co.jp/web/ja/jp/attractions/despicable-me-minion-mayhem/index.html |
+| minion-ice | https://www.usj.co.jp/web/ja/jp/attractions/freeze-ray-sliders/ |
+| hippogriff | https://www.usj.co.jp/web/ja/jp/attractions/flight-of-the-hippogriff |
+| jurassic-park | https://www.usj.co.jp/web/ja/jp/attractions/jurassic-park-the-ride |
+| jaws | https://www.usj.co.jp/web/ja/jp/attractions/jaws/ |
+
+全8施設のメインボタンを「📷 こうしきサイトで もっと みる」に統一し、上記紹介URLへ直接リンクする。補足は「しゃしんや のりものの ようすを みてみよう！」。青色の大きなボタンにした。動画の掲載を保証する表現は使わない。
+
+サブボタンは「りようじょうけんを かくにんする」、補足は「おうちの ひとと いっしょに」。控えめな枠線付きとし、既存の `officialLinks.requirements` をそのまま使用する。利用基準ページ未登録の施設は従来どおり共通の身長制限一覧へ進む。その種類も表示する。
+
+紹介URLと利用条件URLは別々のデータ項目を維持し、両ボタンに `target="_blank"` と `rel="noopener noreferrer"` を設定した。旧 `officialUrl` は互換用の既存データとして残すが、この2ボタンの描画には使わない。Ver.0.6.2の「紹介ページ未確認時の代替リンク」動作は今回廃止した。
+
+### 検証と制限
+
+- 8施設それぞれの紹介URLを、末尾スラッシュ・`index.html`を含め提供値と完全一致で検証。利用条件URLが変更されていないこと、紹介先と混同していないことを確認。
+- Chromiumの実クリックで両ボタンが別タブを開くことと、`window.opener`が`null`になることを確認。外部応答はテスト用HTMLに置き換えており、外部ページが表示できたという検証ではない。
+- 外部ページへの接続は別途8URLを試行したが、すべて環境の接続制限 `Tunnel connection failed: 403 Forbidden` により未確認。写真・動画の取得は行っていない。
+- 768×1024、1024×768、820×1180、1180×820、390×844、320×568で、既存一覧・全8詳細・条件・検索入口・戻る操作・画像代替表示を回帰検証。
+- 検索・好み・身長と付き添いの絞り込み・お気に入り・保存の連携テストが成功。JavaScript例外・横スクロールなし。
+- 旧Ver.0.6.2のHTTPキャッシュから新版へ更新でき、保存済みの身長設定・お気に入りIDを維持することを確認。設定・お気に入り・好みの保存処理と保存キーは変更していない。
+- フッターと全CSS/JavaScriptの読み込みURLをVer.0.6.2.1へ更新。旧キャッシュテストは旧コミット`06c6bb4`の履歴を使用する。
+
+```sh
+CHROMIUM_PATH=/usr/bin/chromium node tests/official-links-browser.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/browser.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/preferences-browser.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/discovery-browser.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/cache.cjs
+```
+
+既存のデータ・身体条件・検索・好み・画像の単体テスト、構文検査、差分空白検査も成功。Ver.0.6.2はユーザーによるSafari実機確認済みとの報告あり。本修正Ver.0.6.2.1のSafari実機・外部ページの最終表示確認は未実施。イメージイラスト、施設の利用条件や好み分類、main、既存ブランチ、Pages設定は変更していない。
