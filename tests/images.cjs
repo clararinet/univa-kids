@@ -5,4 +5,4 @@ for(const item of ctx.window.UNIVA_DATA.attractions){
  else{assert.equal(image.isPlaceholder,true);assert.ok(image.creator);assert.equal(image.photographer,null);assert.equal(image.licenseName,null);}
 }
 assert.equal(ctx.window.UNIVA_DATA.attractions.filter(i=>i.image.kind!=='placeholder').length,0);
-console.log('PASS: 8 local original illustrations / no unverified photos / structured credits / paths+metadata');
+console.log('PASS: 17 local original illustrations / no unverified photos / structured credits / paths+metadata');

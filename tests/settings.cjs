@@ -8,8 +8,8 @@ vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../data.js'), 'utf8'), 
 const rides = context.window.UNIVA_DATA.attractions;
 const options = (height, accompanied = true) => ({ ...api.defaults(), height, accompanied });
 const visible = s => rides.filter(r => api.evaluate(r, s).visible).map(r => r.id);
-assert.equal(visible(options(null)).length, 8);
-for (const [height, count] of [[100,4],[107,8],[111.1,8],[122,8],[196,7]]) {
+assert.equal(visible(options(null)).length, 17);
+for (const [height, count] of [[92,8],[100,8],[107,13],[111.1,13],[122,14],[132,17],[196,16],[199,15]]) {
   assert.equal(visible(options(height)).length, count);
   assert.equal(visible(options(height, false)).length, height < 122 ? 0 : count);
 }

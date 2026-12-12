@@ -2,7 +2,7 @@ const assert=require('node:assert/strict');const api=require('../discovery.js');
 const ctx={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../data.js'),'utf8'),ctx);const items=ctx.window.UNIVA_DATA.attractions;
 for(const query of ['まりお','マリオ','ﾏﾘｵ',' ま り　お '])assert.equal(api.search(items,query).length,2);
 for(const query of ['JAWS','jaws','ＪＡＷＳ','さめ'])assert.equal(api.search(items,query)[0].id,'jaws');
-assert.equal(api.search(items,'みに').length,2);assert.equal(api.search(items,'クッパの挑戦状')[0].id,'mario-kart');assert.equal(api.search(items,'まほう')[0].id,'hippogriff');assert.equal(api.search(items,'ミニオン・パーク').length,2);
+assert.equal(api.search(items,'みに').length,3);assert.equal(api.search(items,'クッパの挑戦状')[0].id,'mario-kart');assert.equal(api.search(items,'まほう')[0].id,'hippogriff');assert.equal(api.search(items,'ミニオン・パーク').length,3);
 assert.equal(api.search(items,'じゅらしっく')[0].id,'jurassic-park');assert.equal(api.search(items,'   ').length,0);assert.equal(api.search(items,'みつからないことば').length,0);
 for(const word of ctx.window.UNIVA_DATA.searchSuggestions)assert.ok(api.search(items,word).length);
 const valid=items.map(i=>i.id);assert.equal(api.load(()=>({getItem:()=>'{bad'}),valid).ids.length,0);assert.equal(api.load(()=>{throw Error()},valid).ids.length,0);assert.equal(api.save(()=>{throw Error()},['jaws']),false);

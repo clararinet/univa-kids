@@ -25,10 +25,46 @@
   },
   "jurassic-park": {
     "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/jurassic-park-the-ride",
-    "requirements": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction"
+    "requirements": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jurassic-park-the-ride"
   },
   "jaws": {
     "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/jaws/",
     "requirements": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction"
+  },
+  "minion-mission": {
+    "introduction": "https://www.usj.co.jp/web/ja/jp/",
+    "requirements": "https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction"
+  },
+  "forbidden-journey": {
+    "introduction": "https://www.usj.co.jp/web/en/us/attractions/harry-potter-and-the-forbidden-journey",
+    "requirements": "https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction"
+  },
+  "flying-dinosaur": {
+    "introduction": "https://www.usj.co.jp/web/ja/jp/",
+    "requirements": "https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction"
+  },
+  "snoopy-ace": {
+    "introduction": "https://www.usj.co.jp/web/ja/jp/",
+    "requirements": "https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction"
+  },
+  "flying-snoopy": {
+    "introduction": "https://www.usj.co.jp/web/ja/jp/",
+    "requirements": "https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction"
+  },
+  "cupcake-dream": {
+    "introduction": "https://www.usj.co.jp/web/ja/jp/",
+    "requirements": "https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction"
+  },
+  "space-fantasy": {
+    "introduction": "https://www.usj.co.jp/web/ja/jp/",
+    "requirements": "https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction"
+  },
+  "hollywood-dream": {
+    "introduction": "https://www.usj.co.jp/web/ja/jp/",
+    "requirements": "https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction"
+  },
+  "backdrop": {
+    "introduction": "https://www.usj.co.jp/web/ja/jp/",
+    "requirements": "https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction"
   }
 }

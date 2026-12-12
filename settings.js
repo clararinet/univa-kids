@@ -63,26 +63,37 @@
       }
       if (Number.isFinite(item.maximumHeightCm) && h > item.maximumHeightCm) failures.push(`最大身長${item.maximumHeightCm}cmを超えています。`);
       if (Number.isFinite(item.unaccompaniedHeightCm)) {
-        if (h < item.unaccompaniedHeightCm && !settings.accompanied) failures.push(`${item.unaccompaniedHeightCm}cm未満では条件を満たす大人の付き添いが必要です。`);
+        if (h < item.unaccompaniedHeightCm && !settings.accompanied) failures.push(`${item.unaccompaniedHeightCm}cm未満では条件を満たす付き添い者が必要です。`);
       } else if (!settings.accompanied) {
         unknown.push('単独利用可能身長が未確認です。');
         heightStatus = 'unknown';
       }
       // 単独利用可能身長とは別に付き添い境界が登録された場合も尊重する。
       const boundary = item.accompanimentConditions?.requiredBelowHeightCm;
-      if (Number.isFinite(boundary) && h < boundary && !settings.accompanied && !failures.some(r => r.includes('付き添い'))) failures.push(`${boundary}cm未満では大人の付き添いが必要です。`);
+      if (Number.isFinite(boundary) && h < boundary && !settings.accompanied && !failures.some(r => r.includes('付き添い'))) failures.push(`${boundary}cm未満では付き添い者が必要です。`);
       if (failures.length) heightStatus = 'fails';
       if (settings.hideHeightMismatch) reasons.push(...failures, ...(heightStatus === 'unknown' ? unknown : []));
     } else unknown.push('身長未設定のため身長条件を判定していません。');
-    if (item.maximumHeightCm == null) unknown.push('最大身長条件が未確認です。');
+    if (item.maximumHeightCm == null && item.maximumHeightStatus !== 'none') unknown.push('最大身長条件が未確認です。');
     if (item.ageConditions == null) unknown.push('年齢条件が未確認です。');
     if (item.accompanimentConditions?.additionalConditions == null) unknown.push('付き添い者の追加条件が未確認です。');
     unknown.push('身長以外の利用条件は公式サイトで確認してください。');
-    // 営業データが未登録の間は、日付や休止情報から営業中と推測しない。
-    const operationsUnknown = !item.operatingPeriod?.start || item.suspension?.status === 'unverified';
+    // 年齢・期間は、根拠・確認日を持つ確認済みレコードのみ判定する。
+    const verified = record => record?.status === 'verified' && record.checkedAt && record.sources?.length;
+    if (verified(item.ageConditions) && settings.age !== null) {
+      if (Number.isFinite(item.ageConditions.minimumAge) && settings.age < item.ageConditions.minimumAge) reasons.push('確認済みの最低年齢条件に達していません。');
+      if (Number.isFinite(item.ageConditions.maximumAge) && settings.age > item.ageConditions.maximumAge) reasons.push('確認済みの最大年齢条件を超えています。');
+    }
+    const operation = item.operations;
+    const operationsUnknown = operation ? !verified(operation) || !['permanent','seasonal','suspended','closed'].includes(operation.type) || operation.type === 'seasonal' && !verified(item.operatingPeriod) : !item.operatingPeriod?.start || item.suspension?.status === 'unverified';
     if (operationsUnknown) {
       unknown.push('来園日の営業状況が未確認です。');
       if (!settings.includeUnknownOperations) reasons.push('営業状況が未確認の施設を含めない設定です。');
+    } else if (['suspended','closed'].includes(operation.type)) reasons.push('確認済みの休止・営業終了情報があります。');
+    // 恒常/期間限定/休止/終了の種類はtype、確認状態はstatusで管理する。
+    if (operation?.type === 'seasonal' && verified(item.operatingPeriod) && settings.visitDate) {
+      const { start, end } = item.operatingPeriod;
+      if (start && settings.visitDate < start || end && settings.visitDate > end) reasons.push('来園予定日は確認済み開催期間の外です。');
     }
     return { visible: reasons.length === 0, reasons, unknown, heightStatus, operationsUnknown };
   }

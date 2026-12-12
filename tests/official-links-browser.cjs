@@ -12,5 +12,5 @@ for(const [id,links] of Object.entries(expected)){
  }
 }
 for(const [w,h] of [[768,1024],[1024,768],[390,844],[320,568]]){await page.setViewportSize({width:w,height:h});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);if(w===390)await page.screenshot({path:'/tmp/univa-0621-buttons.png',fullPage:true});}
-assert.deepEqual(errors,[]);console.log('PASS: all 8 exact introduction+unchanged requirements URLs / both buttons open separate tabs / noopener / 4 sizes / no JS errors (external response mocked)');
+assert.deepEqual(errors,[]);console.log('PASS: all 17 exact introduction+unchanged requirements URLs / both buttons open separate tabs / noopener / 4 sizes / no JS errors (external response mocked)');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

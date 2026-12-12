@@ -843,3 +843,10 @@ footer a { color: #176ba9; display: inline-block; padding: 10px; text-decoration
 .official-actions .official-link { background: #167ac9; color: #fff; padding: 20px 22px; font-size: 20px; min-height: 76px; }
 .official-actions .official-link small:first-of-type { font-size: 15px; margin-top: 8px; }
 .official-actions .requirements-link { background: #fff; border: 1px solid #8cacc4; font-size: 16px; }
+
+.feature-section, .facility-sources { margin: 24px 0; font-size: 14px; overflow-wrap: anywhere; }
+.feature-section h2, .facility-sources h2 { font-size: 20px; }
+.feature-chips { display: flex; gap: 10px; flex-wrap: wrap; padding: 0; list-style: none; }
+.feature-chips li { background: #e9f4ff; padding: 10px 14px; border-radius: 12px; }
+.facility-sources a { color: #176ba9; text-decoration: underline; display: inline-block; padding-block: 8px; }
+.facility-sources ul { padding-left: 20px; }

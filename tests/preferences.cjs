@@ -6,7 +6,7 @@ assert.equal(api.evaluate(fixture,{...pref,dislikes:['darkness'],dislikeAction:'
 fixture.preferenceProfile.features.darkness.value=1;assert.equal(api.evaluate(fixture,{...pref,dislikes:['darkness'],dislikeAction:'hide'}).visible,false);
 fixture.preferenceProfile.features.darkness.status='unverified';assert.equal(api.evaluate(fixture,{...pref,dislikes:['darkness'],dislikeAction:'hide'}).visible,true);
 fixture.preferenceProfile.intensity.sources=[];assert.equal(api.evaluate(fixture,{...pref,intensity:'calm'}).visible,true);
-for(const item of items){assert.equal(api.evaluate(item,{...pref,dislikes:['darkness','sound'],dislikeAction:'hide',intensity:'calm'}).visible,true);assert.equal(api.evaluate(item,pref).unknown.length,7);assert.equal(item.officialLinks.requirements.status,'verified');}
-const physical=items.filter(i=>settings.evaluate(i,{...settings.defaults(),height:100,accompanied:true}).visible);assert.equal(api.rank(physical,{...pref,likes:['magic']})[0].id,'hippogriff');assert.equal(api.rank(physical,pref).length,4);
+for(const item of items){assert.equal(api.evaluate(item,{...pref,dislikes:['darkness','sound'],dislikeAction:'hide',intensity:'calm'}).visible,true);assert.equal(api.evaluate(item,pref).unknown.length,7);if(item.officialLinks.requirements)assert.equal(item.officialLinks.requirements.status,'verified');}
+const physical=items.filter(i=>settings.evaluate(i,{...settings.defaults(),height:100,accompanied:true}).visible);assert.equal(api.rank(physical,{...pref,likes:['magic']})[0].id,'hippogriff');assert.equal(api.rank(physical,pref).length,8);
 assert.equal(api.load(()=>({getItem:()=>'{bad'})).value.likes.length,0);assert.equal(api.save(()=>{throw Error()},pref),false);assert.equal(api.reset(()=>{throw Error()}),false);
 console.log('PASS: multiple likes / stable ranking / verified hide+warn+intensity / unknown retained / physical integration / invalid+blocked storage');

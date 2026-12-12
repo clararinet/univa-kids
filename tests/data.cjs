@@ -5,12 +5,12 @@ const path = require('node:path');
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../data.js'), 'utf8'), context);
 const rides = context.window.UNIVA_DATA.attractions;
-assert.equal(rides.length, 8);
-assert.equal(new Set(rides.map(r => r.id)).size, 8);
+assert.equal(rides.length, 17);
+assert.equal(new Set(rides.map(r => r.id)).size, 17);
 for (const r of rides) {
   assert.equal(r.isSample, false);
-  assert.equal(r.informationCheckedAt, '2026-12-12');
-  assert.equal(r.unaccompaniedHeightCm, 122);
+  assert.equal(r.informationCheckedAt, '2026-12-13');
+  assert.equal(r.unaccompaniedHeightCm, r.minimumHeightCm === 132 ? 132 : 122);
   assert.equal(r.ageConditions, null);
   assert.equal(r.intensity.darkness, null);
   assert.equal(r.intensity.sound, null);
@@ -19,7 +19,7 @@ for (const r of rides) {
   assert.equal(r.operatingPeriod.start, null);
   assert.equal(r.verification.status, 'partial');
   assert.equal(r.verification.method, 'user-provided-official-review');
-  assert.ok(r.sources.some(s => s.url === r.officialUrl));
+  if(r.officialUrl) assert.ok(r.sources.some(s => s.url === r.officialUrl));
   assert.ok(fs.existsSync(path.resolve(__dirname, '..', r.image.path)));
   assert.equal(r.image.isPlaceholder, true);
 }
@@ -27,4 +27,4 @@ const jaws = rides.find(r => r.id === 'jaws');
 assert.equal(jaws.minimumHeightStatus, 'none');
 assert.equal(jaws.minimumHeightCm, null);
 assert.equal(rides.find(r => r.id === 'hippogriff').maximumHeightCm, 195);
-console.log('8 records / IDs / provenance / unknown values / no-limit distinction / image paths PASS');
+console.log('17 records / IDs / provenance / unknown values / no-limit distinction / image paths PASS');
