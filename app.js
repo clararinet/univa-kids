@@ -3,6 +3,13 @@
   const { categories, samples, attractions } = window.UNIVA_DATA;
   const settingsApi = window.UNIVA_SETTINGS;
   const storage = () => window.localStorage;
+  const discovery = window.UNIVA_DISCOVERY;
+  const validIds = attractions.map(item => item.id);
+  const favoriteLoaded = discovery.load(storage, validIds);
+  let favoriteIds = new Set(favoriteLoaded.ids);
+  let favoriteWarning = favoriteLoaded.warning;
+  let searchQuery = '';
+  let toastTimer;
   const loaded = settingsApi.load(storage);
   let settings = loaded.value;
   let settingMessage = loaded.warning;
@@ -11,9 +18,9 @@
   const illustration = `<svg class="adventure" viewBox="0 0 420 240" fill="none" aria-hidden="true"><path d="M30 190C90 135 280 148 396 199" stroke="#97d2df" stroke-width="2" stroke-dasharray="6 8"/><ellipse cx="234" cy="210" rx="155" ry="17" fill="#c4e6f0"/><path d="M112 200V125h38v75m120 0v-75h38v75" fill="#61b2df"/><path d="m105 125 26-42 26 42m106 0 26-42 26 42" fill="#3079c7"/><path d="M155 200v-94h110v94" fill="#fff7df"/><path d="m147 107 63-59 63 59" fill="#ffbf51"/><path d="M195 200v-36a15 15 0 0 1 30 0v36" fill="#3184bd"/><path d="M205 48V16l35 12-35 12" fill="#f17c7d"/><path d="M127 144h8v16h-8m159-16h8v16h-8M180 119h12v17h-12m36-17h12v17h-12" fill="#fff"/><path d="m61 83 5 12 13 1-10 9 3 13-11-7-12 7 3-13-10-9 14-1m276-47 4 10 12 1-9 7 3 12-10-6-9 6 2-12-9-7 12-1" fill="#ffca55"/><path d="M323 157c-31-26-16-52 7-52s33 26-7 52" fill="#fb9998"/><path d="m323 157 2 24" stroke="#6b9eaf" stroke-width="2"/><path d="M44 164c-18-22-8-41 9-39s23 23-9 39" fill="#ffce64"/><path d="m44 164 9 24" stroke="#6b9eaf" stroke-width="2"/><path d="M74 54h39m-26-9h34m216 101h30" stroke="white" stroke-width="9" stroke-linecap="round"/></svg>`;
   function home() {
     return `<section class="hero"><div class="hero-copy"><p class="eyebrow">きょうは、どんな ワクワクに であう？</p><h1>なにを <span>しらべたい？</span></h1><p>きになる ものを タップして<br>ユニバの せかいを のぞいてみよう！</p><span class="hero-label">✦ ぼうけんの はじまり！</span></div>${illustration}</section>
-      <div class="explore"><form id="search-form" class="search"><label class="sr-only" for="query">しらべたい ことば</label><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="しらべたい ことばを いれてね" autocomplete="off"><button type="submit">さがす <span aria-hidden="true">→</span></button></form>
+      <div class="explore">${searchForm()}${suggestions()}
       <section aria-labelledby="category-title"><div class="section-heading"><h2 id="category-title">どこから たんけんする？</h2><span>6つの いりぐち</span></div><div class="categories">${categories.map(c => `<a class="category ${c.color}" href="#category/${c.id}"><span class="icon" aria-hidden="true">${c.icon}</span><span class="category-name">${c.name}</span><span class="hint">${c.hint}</span><span class="arrow" aria-hidden="true">↗</span></a>`).join('')}</div></section>
-      <a class="favorites" href="#favorites"><span class="favorite-icon" aria-hidden="true">☆</span><span><strong>ぼくの おきにいり</strong><small>すきなものを あつめよう！</small></span><span class="badge">じゅんびちゅう</span><span aria-hidden="true">→</span></a><p class="sample-note">🌱 ただいま せいさくちゅう。いっしょに そだてていこう！</p></div>`;
+      <a class="favorites" href="#favorites"><span class="favorite-icon" aria-hidden="true">☆</span><span><strong>ぼくの おきにいり</strong><small>すきなものを あつめよう！</small></span><span class="badge favorite-count">${favoriteIds.size}こ</span><span aria-hidden="true">→</span></a><p class="sample-note">🌱 ただいま せいさくちゅう。いっしょに そだてていこう！</p></div>`;
   }
   function back() { return '<a class="back" href="#home">← トップに もどる</a>'; }
   // データ中の文字列をHTMLとして解釈させない。
@@ -40,14 +47,62 @@
       <aside class="notice"><strong>どんな のりものが あるかな？</strong><p>がぞうは イメージです。ほんとうの しゃしんでは ありません。</p></aside>
       <p class="filter-note">${settings.height === null ? 'しんちょうの しぼりこみは みせっていです。' : 'おうちの ひとの せっていで ひょうじしています。'} のれるかどうかは おうちの ひとと かくにんしてね。</p>
       ${shown.length === 0 ? '<section class="empty-state"><h2>いまの せっていでは みつからなかったよ</h2><p>おうちの ひとと せっていを かくにんしてね。</p><a class="back" href="#parents">おうちの ひとへ →</a></section>' : ''}
-      <div class="ride-grid">${shown.map(({ item }) => `
-        <a class="ride-card" href="#attraction/${encodeURIComponent(item.id)}">
-          ${imageView(item)}
-          <div class="ride-card-body"><span class="sample-tag">${item.isSample ? 'サンプル・つくりばなし' : 'のりもの'}</span>
-            <h2>${childTitle(item.childName)}</h2><p>${escapeHtml(item.shortDescription)}</p>
-            <span class="more-button">もっと みる <span aria-hidden="true">→</span></span>
-          </div>
-        </a>`).join('')}</div></div>`;
+      ${cards(shown.map(row => row.item))}</div>`;
+  }
+  function star(item) {
+    const selected = favoriteIds.has(item.id);
+    return `<button type="button" class="favorite-star" data-favorite="${escapeHtml(item.id)}" aria-pressed="${selected}" aria-label="${escapeHtml(item.childName)}を おきにいり${selected ? 'から はずす' : 'に いれる'}">${selected ? '★' : '☆'}</button>`;
+  }
+  function cards(items) {
+    return `<div class="ride-grid">${items.map(item => `<article class="ride-card">
+      <a class="card-link" href="#attraction/${encodeURIComponent(item.id)}">${imageView(item)}
+      <div class="ride-card-body"><span class="sample-tag">のりもの</span><h2>${childTitle(item.childName)}</h2><p>${escapeHtml(item.shortDescription)}</p><span class="more-button">もっと みる <span aria-hidden="true">→</span></span></div></a>${star(item)}</article>`).join('')}</div>`;
+  }
+  function searchForm() {
+    return `<form id="search-form" class="search"><label class="sr-only" for="query">しらべたい ことば</label><span aria-hidden="true">⌕</span><input id="query" type="search" value="${escapeHtml(searchQuery)}" placeholder="しらべたい ことばを いれてね" autocomplete="off"><button type="submit">さがす <span aria-hidden="true">→</span></button></form>`;
+  }
+  function suggestions() {
+    return `<div class="suggestions" aria-label="おすすめの ことば">${window.UNIVA_DATA.searchSuggestions.map(word => `<button type="button" data-keyword="${escapeHtml(word)}">${escapeHtml(word)}</button>`).join('')}</div>`;
+  }
+  function filterNote() {
+    return `<p class="filter-note">${settings.height === null ? 'しんちょうの しぼりこみは みせっていです。' : 'おうちの ひとの せっていで ひょうじしています。'} のれるかどうかは おうちの ひとと かくにんしてね。</p>`;
+  }
+  function searchPage() {
+    const found = discovery.search(attractions, searchQuery).filter(item => settingsApi.evaluate(item, settings).visible);
+    return `<div class="inner search-page">${back()}<h1>ことばで さがす</h1>${searchForm()}${suggestions()}
+      ${!discovery.normalize(searchQuery) ? '<p class="empty-state">しらべたい ことばを いれてね！</p>' : `<p class="result-count">「${escapeHtml(searchQuery)}」で ${found.length}けん みつかったよ</p>${filterNote()}${found.length ? cards(found) : '<p class="empty-state">みつからなかったよ。べつの ことばで さがしてね！</p>'}`}</div>`;
+  }
+  function favoritesPage() {
+    const shown = attractions.filter(item => favoriteIds.has(item.id) && settingsApi.evaluate(item, settings).visible);
+    return `<div class="inner favorites-page">${back()}<h1>ぼくの おきにいり</h1><p>あつめた ほし：${favoriteIds.size}こ ／ いま みられるもの：${shown.length}こ</p>
+      <p class="favorite-warning">${escapeHtml(favoriteWarning)}</p>${filterNote()}
+      ${shown.length ? cards(shown) : `<p class="empty-state">${favoriteIds.size ? 'いま みられるものは ないよ。おうちの ひとと せっていを かくにんしてね。ほしは のこしてあるよ。' : 'すきなものを みつけて、ほしを おしてね！'}</p>`}</div>`;
+  }
+  function hiddenFavorites() {
+    const hidden = assessments().filter(({ item, result }) => favoriteIds.has(item.id) && !result.visible);
+    return `<h2>非表示のお気に入り（${hidden.length}件）</h2><p>設定によって非表示でも登録は保持します。表示条件を満たすと戻ります。</p>${hidden.length ? '<ul>' + hidden.map(({ item, result }) => `<li>${escapeHtml(item.officialName)}：${result.reasons.map(escapeHtml).join(' ')}</li>`).join('') + '</ul>' : '<p>非表示のお気に入りはありません。</p>'}<p>${escapeHtml(favoriteWarning)}</p>`;
+  }
+  function notify(message) {
+    const toast = document.getElementById('toast');
+    clearTimeout(toastTimer);
+    toast.textContent = message;
+    toastTimer = setTimeout(() => { toast.textContent = ''; }, 4000);
+  }
+  function refreshFavorites() {
+    if (location.hash === '#favorites') {
+      main.innerHTML = favoritesPage();
+    } else {
+      main.querySelectorAll('[data-favorite]').forEach(button => {
+        const item = attractions.find(item => item.id === button.dataset.favorite);
+        const selected = favoriteIds.has(item.id);
+        button.textContent = selected ? '★' : '☆';
+        button.setAttribute('aria-pressed', String(selected));
+        button.setAttribute('aria-label', `${item.childName}を おきにいり${selected ? 'から はずす' : 'に いれる'}`);
+      });
+      main.querySelectorAll('.favorite-count').forEach(node => { node.textContent = `${favoriteIds.size}こ`; });
+      const review = document.getElementById('hidden-favorites');
+      if (review) review.innerHTML = hiddenFavorites();
+    }
   }
   function heightText(item) {
     if (item.minimumHeightStatus === 'none') return 'しんちょうの いちばん ちいさい きまりは ないよ';
@@ -65,7 +120,7 @@
     };
     const accompaniment = item.accompanimentConditions;
     return `<div class="inner">${back()}<article class="ride-detail">
-      ${imageView(item)}<div class="ride-card-body">
+      ${imageView(item)}<div class="detail-star">${star(item)}</div><div class="ride-card-body">
         <p class="ride-area">${escapeHtml(item.area)}</p>
         <h1>${childTitle(item.childName)}</h1><p class="official-name">せいしきな なまえ：${escapeHtml(item.officialName)}</p><p>${escapeHtml(item.shortDescription)}</p>
         <dl class="ride-facts">
@@ -108,7 +163,7 @@
       <section class="settings-review"><h2>保存済み設定での表示対象</h2><p>登録施設数：${rows.length} ／ 表示対象施設数：${rows.length - hidden.length} ／ 非表示施設数：${hidden.length}</p>
       <p>${settings.height === null ? '身長は未設定です。身長による絞り込みは行わず、利用可能とは判定しません。' : '登録済みの身長・付き添い条件で候補を選びます。条件を満たしても利用を保証しません。'}</p>
       ${hidden.length ? '<ul>' + hidden.map(({item, result}) => `<li><strong>${escapeHtml(item.officialName)}</strong><ul>${result.reasons.map(reason => `<li>${escapeHtml(reason)}</li>`).join('')}</ul></li>`).join('') + '</ul>' : '<p>非表示の施設はありません。</p>'}
-      <h2>利用条件・営業状況が未確認の施設</h2>
+      <div id="hidden-favorites">${hiddenFavorites()}</div><h2>利用条件・営業状況が未確認の施設</h2>
       <ul>${rows.map(({item, result}) => `<li><strong>${escapeHtml(item.officialName)}</strong><p>${result.unknown.map(escapeHtml).join(' ')}</p></li>`).join('')}</ul>
       <p>情報確認日：2026-12-12。提供された公式確認情報を使用しています。年齢条件・付き添い者の追加条件・暗さ・音・刺激・営業状況などは未確認です。最新の利用条件は各詳細の公式リンクで確認してください。</p>
       </section><a class="back" href="#category/rides">のりものの いちらんへ →</a></section></div>`;
@@ -131,9 +186,9 @@
     if (c) { main.innerHTML = category(c); title = c.name; }
     else if (item) { main.innerHTML = detail(item); title = item.childName; }
     else if (route.startsWith('attraction/')) { main.innerHTML = missingDetail(); title = 'ページが みつからないよ'; }
-    else if (route === 'favorites') { main.innerHTML = pending('ぼくの おきにいり', '☆'); title = 'ぼくの おきにいり'; }
+    else if (route === 'favorites') { main.innerHTML = favoritesPage(); title = 'ぼくの おきにいり'; }
     else if (route === 'parents') { main.innerHTML = parentsPage(); title = 'おうちの ひとへ'; }
-    else if (route === 'search') { main.innerHTML = pending('ことばで さがす', '⌕'); title = 'ことばで さがす'; }
+    else if (route === 'search') { main.innerHTML = searchPage(); title = 'ことばで さがす'; }
     else { main.innerHTML = home(); }
     document.title = title === 'ユニバきっず' ? title : `${title} | ユニバきっず`;
     if (focus) { main.focus(); window.scrollTo(0, 0); }
@@ -168,15 +223,51 @@
     }
     if (event.target.id !== 'search-form') return;
     event.preventDefault();
-    // 検索語はURLやストレージに残さない。検索機能は次期実装。
-    location.hash = 'search';
+    searchQuery = document.getElementById('query').value;
+    if (location.hash === '#search') render();
+    else location.hash = 'search';
   });
   main.addEventListener('click', event => {
+    const keyword = event.target.closest('[data-keyword]');
+    if (keyword) {
+      searchQuery = keyword.dataset.keyword;
+      if (location.hash === '#search') render(); else location.hash = 'search';
+      return;
+    }
+    const button = event.target.closest('[data-favorite]');
+    if (button) {
+      const id = button.dataset.favorite;
+      const item = attractions.find(item => item.id === id);
+      if (!item || !settingsApi.evaluate(item, settings).visible) return;
+      const removing = favoriteIds.has(id);
+      if (removing) favoriteIds.delete(id); else favoriteIds.add(id);
+      const saved = discovery.save(storage, [...favoriteIds]);
+      favoriteWarning = saved ? '' : 'ほしを ほぞんできないよ。この ページを ひらいている あいだだけ おぼえているよ。';
+      const wasFavorites = location.hash === '#favorites';
+      refreshFavorites();
+      if (wasFavorites) (main.querySelector('[data-favorite]') || main).focus();
+      notify((removing ? 'おきにいりから はずしたよ！' : 'おきにいりに いれたよ！') + (saved ? '' : ' ' + favoriteWarning));
+      return;
+    }
     if (event.target.id !== 'reset-settings') return;
     settings = settingsApi.defaults();
     settingMessage = settingsApi.reset(storage) ? '設定をリセットしました。' : 'この画面の設定はリセットしましたが、保存データを削除できません。再読み込みすると以前の設定に戻る場合があります。';
     main.innerHTML = parentsPage();
   });
-  window.addEventListener('hashchange', () => render());
+  window.addEventListener('storage', event => {
+    if (event.key === discovery.KEY || event.key === null) {
+      const latest = discovery.load(storage, validIds);
+      favoriteIds = new Set(latest.ids);
+      favoriteWarning = latest.warning;
+      refreshFavorites();
+    }
+    if (event.key === settingsApi.KEY || event.key === null) {
+      const latest = settingsApi.load(storage);
+      settings = latest.value;
+      settingMessage = latest.warning;
+      render(false);
+    }
+  });
+  window.addEventListener('hashchange' , () => render());
   render(false);
 })();

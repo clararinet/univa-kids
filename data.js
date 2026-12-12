@@ -9,9 +9,12 @@ window.UNIVA_DATA = {
     { id: 'shops', name: 'おみせ', hint: 'たからものを さがそう', icon: '🎁', color: 'purple' },
     { id: 'areas', name: 'エリア', hint: 'どんな せかいが ある？', icon: '🏰', color: 'teal' }
   ],
+  searchSuggestions: ["まりお", "みにおん", "きょうりゅう", "さめ", "まほう"],
   attractions: [
   {
     "id": "mario-kart",
+    "reading": "まりおかーと くっぱのちょうせんじょう",
+    "searchKeywords": ["まりお", "Mario", "レース", "クッパ"],
     "isSample": false,
     "officialName": "マリオカート ～クッパの挑戦状～",
     "childName": "マリオカート ～クッパの ちょうせんじょう～",
@@ -106,6 +109,8 @@ window.UNIVA_DATA = {
   },
   {
     "id": "donkey-kong",
+    "reading": "どんきーこんぐのくれいじーとろっこ",
+    "searchKeywords": ["どんきー", "Donkey Kong", "トロッコ"],
     "isSample": false,
     "officialName": "ドンキーコングのクレイジー・トロッコ",
     "childName": "ドンキーコングの トロッコ",
@@ -192,6 +197,8 @@ window.UNIVA_DATA = {
   },
   {
     "id": "yoshi",
+    "reading": "よっしーあどべんちゃー",
+    "searchKeywords": ["よっしー", "Yoshi", "まりお"],
     "isSample": false,
     "officialName": "ヨッシー・アドベンチャー",
     "childName": "ヨッシー・アドベンチャー",
@@ -294,6 +301,8 @@ window.UNIVA_DATA = {
   },
   {
     "id": "minion-ride",
+    "reading": "みにおんはちゃめちゃらいど",
+    "searchKeywords": ["みにおん", "Minion"],
     "isSample": false,
     "officialName": "ミニオン・ハチャメチャ・ライド",
     "childName": "ミニオンの ハチャメチャ・ライド",
@@ -388,6 +397,8 @@ window.UNIVA_DATA = {
   },
   {
     "id": "minion-ice",
+    "reading": "みにおんはちゃめちゃあいす",
+    "searchKeywords": ["みにおん", "Minion", "アイス"],
     "isSample": false,
     "officialName": "ミニオン・ハチャメチャ・アイス",
     "childName": "ミニオンの ハチャメチャ・アイス",
@@ -474,6 +485,8 @@ window.UNIVA_DATA = {
   },
   {
     "id": "hippogriff",
+    "reading": "ふらいとおぶざひっぽぐりふ",
+    "searchKeywords": ["まほう", "ハリーポッター", "コースター"],
     "isSample": false,
     "officialName": "フライト・オブ・ザ・ヒッポグリフ",
     "childName": "ヒッポグリフの コースター",
@@ -584,6 +597,8 @@ window.UNIVA_DATA = {
   },
   {
     "id": "jurassic-park",
+    "reading": "じゅらしっくぱーくざらいど",
+    "searchKeywords": ["きょうりゅう", "恐竜", "Jurassic"],
     "isSample": false,
     "officialName": "ジュラシック・パーク・ザ・ライド",
     "childName": "ジュラシック・パークの ライド",
@@ -670,6 +685,8 @@ window.UNIVA_DATA = {
   },
   {
     "id": "jaws",
+    "reading": "じょーず",
+    "searchKeywords": ["さめ", "サメ", "JAWS", "ふね"],
     "isSample": false,
     "officialName": "ジョーズ",
     "childName": "ジョーズ",

@@ -40,9 +40,9 @@ const assert=require('node:assert/strict');
    await page.locator('.back[href="#home"]').click();await page.locator('.categories').waitFor();
   }
   for(const [selector,hash] of [['.favorites','favorites'],['.parent-link','parents']]){
-   await page.locator(selector).click();await page.waitForURL('**/#'+hash);await page.locator(hash==='parents'?'.settings-panel':'.pending').waitFor();await page.locator('.back[href="#home"]').click();await page.locator('.categories').waitFor();
+   await page.locator(selector).click();await page.waitForURL('**/#'+hash);await page.locator(hash==='parents'?'.settings-panel':'.favorites-page').waitFor();await page.locator('.back[href="#home"]').click();await page.locator('.categories').waitFor();
   }
-  await page.locator('.search button').click();await page.waitForURL('**/#search');await page.locator('.pending').waitFor();
+  await page.locator('.search button').click();await page.waitForURL('**/#search');await page.locator('.search-page').waitFor();
   console.log(`${width}x${height}: layout / all categories / all 8 details / existing entrances PASS`);
  }
  await page.goto(base+'#attraction/mario-kart');await page.locator('.ride-detail').waitFor();await page.reload();await page.locator('.ride-detail').waitFor();
