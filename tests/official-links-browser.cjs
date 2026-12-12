@@ -4,8 +4,8 @@ const context=await browser.newContext();const page=await context.newPage();cons
 // 外部接続は行わず、別タブを開くブラウザー動作だけを隔離した応答で確認する。
 await context.route('https://www.usj.co.jp/**',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Link test fixture</title>'}));
 for(const [id,links] of Object.entries(expected)){
- await page.goto(base+'#attraction/'+id);await page.locator('.official-actions').waitFor();
- assert.ok((await page.locator('.official-actions').innerText()).includes('しゃしんや のりものの ようすを みてみよう！'));
+ await page.goto(base+'#attraction/'+id);await page.locator('.official-link').waitFor();
+ await page.locator('.parent-details > summary').click();
  for(const [selector,url] of [['.official-link',links.introduction],['.requirements-link',links.requirements]]){
   const link=page.locator(selector);assert.equal(await link.getAttribute('href'),url);assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
   const opened=context.waitForEvent('page');await link.click();const popup=await opened;await popup.waitForLoadState();assert.equal(popup.url(),url);assert.equal(await popup.evaluate(()=>window.opener),null);await popup.close();

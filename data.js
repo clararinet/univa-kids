@@ -1,4 +1,4 @@
-/* 公式情報はユーザー提供の調査情報。参考タグ・未確認情報を分離する。 */
+/* ChatGPT側の取得情報をユーザー提供として登録。未記載特徴はunknown。 */
 window.UNIVA_DATA = {
   "categories": [
     {
@@ -155,7 +155,7 @@ window.UNIVA_DATA = {
       ],
       "category": "rides",
       "area": "スーパー・ニンテンドー・ワールド",
-      "shortDescription": "マリオたちと いっしょに レースに ちょうせん！",
+      "shortDescription": "マリオたちと レースに ちょうせん！",
       "detailedDescription": null,
       "image": {
         "path": "./assets/mario-kart.svg",
@@ -285,6 +285,256 @@ window.UNIVA_DATA = {
         "status": "unverified",
         "checkedAt": null,
         "sources": []
+      },
+      "officialFeatures": {
+        "loudSound": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "darkness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flashingLights": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "possibleWetness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "waterEffect": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fire": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fog": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAcceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "acceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidDrop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "descent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "ascent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleDescent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidStop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "stop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidRotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "turning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidTurning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "shaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "sidewaysShaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "tilting": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highSpeed": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "slowMovement": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "backwardMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "movingWalkway": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "userControlledMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "music": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "bubbles": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "largeHeightDifference": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flyingPosture": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "simulatedFlight": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "screenMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "heat": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "cold": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scaryCharacters": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highPlace": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        }
+      },
+      "durationSeconds": null,
+      "durationLegacyCandidateSeconds": 300,
+      "durationEvidence": {
+        "state": "unknown",
+        "sourceUrls": [],
+        "checkedAt": null,
+        "provenance": "provided-existing-estimate-not-reconfirmed"
       }
     },
     {
@@ -298,10 +548,11 @@ window.UNIVA_DATA = {
           "sourceNote": "2026-12-12にChatGPT側で確認した公式紹介URLとしてユーザーから提供。本開発環境での接続確認とは区別。"
         },
         "requirements": {
-          "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
-          "kind": "height",
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/donkey-kong-country-ride",
+          "kind": "safety",
           "status": "verified",
-          "checkedAt": "2026-12-12"
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
         }
       },
       "preferenceProfile": {
@@ -397,7 +648,7 @@ window.UNIVA_DATA = {
       ],
       "category": "rides",
       "area": "スーパー・ニンテンドー・ワールド",
-      "shortDescription": "トロッコに のって、ドンキーコングの せかいを ぼうけん！",
+      "shortDescription": "トロッコに のって ぼうけん！",
       "detailedDescription": null,
       "image": {
         "path": "./assets/donkey-kong.svg",
@@ -435,8 +686,8 @@ window.UNIVA_DATA = {
       },
       "otherConditions": null,
       "ageConditions": null,
-      "durationMinutes": null,
-      "durationIsApproximate": null,
+      "durationMinutes": 2,
+      "durationIsApproximate": true,
       "motionFeatures": null,
       "intensity": {
         "darkness": null,
@@ -483,6 +734,16 @@ window.UNIVA_DATA = {
           ],
           "checkedAt": "2026-12-13",
           "method": "user-provided-official-review"
+        },
+        {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/donkey-kong-country-ride",
+          "title": "公式利用基準（ChatGPT側取得・ユーザー提供情報）",
+          "checkedAt": "2026-12-13",
+          "method": "user-provided-official-review",
+          "fields": [
+            "officialFeatures",
+            "durationSeconds"
+          ]
         }
       ],
       "verification": {
@@ -508,7 +769,8 @@ window.UNIVA_DATA = {
           "maximumHeightStatus": "verified",
           "accompanimentConditions": "verified",
           "operations": "unverified",
-          "preferenceProfile": "reference"
+          "preferenceProfile": "reference",
+          "durationSeconds": "verified"
         }
       },
       "maximumHeightStatus": "none",
@@ -519,6 +781,267 @@ window.UNIVA_DATA = {
         "status": "unverified",
         "checkedAt": null,
         "sources": []
+      },
+      "officialFeatures": {
+        "loudSound": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "darkness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flashingLights": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "possibleWetness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "waterEffect": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fire": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fog": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/donkey-kong-country-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidAcceleration": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/donkey-kong-country-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "acceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidDrop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "descent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/donkey-kong-country-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "ascent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/donkey-kong-country-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleDescent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidStop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "stop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidRotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "turning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidTurning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "shaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "sidewaysShaking": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/donkey-kong-country-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "tilting": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highSpeed": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "slowMovement": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "backwardMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "movingWalkway": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "userControlledMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "music": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "bubbles": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "largeHeightDifference": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flyingPosture": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "simulatedFlight": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "screenMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "heat": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "cold": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scaryCharacters": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highPlace": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        }
+      },
+      "durationSeconds": 120,
+      "durationEvidence": {
+        "state": "present",
+        "sourceUrls": [
+          "https://www.usj.co.jp/web/ja/jp/service-guide/safe/donkey-kong-country-ride"
+        ],
+        "checkedAt": "2026-12-13",
+        "provenance": "user-provided-official-review"
       }
     },
     {
@@ -535,7 +1058,8 @@ window.UNIVA_DATA = {
           "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/yoshis-adventure",
           "kind": "safety",
           "status": "verified",
-          "checkedAt": "2026-12-12"
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
         }
       },
       "preferenceProfile": {
@@ -623,7 +1147,7 @@ window.UNIVA_DATA = {
       ],
       "category": "rides",
       "area": "スーパー・ニンテンドー・ワールド",
-      "shortDescription": "ヨッシーに のって、マリオの せかいを たんけんしよう！ ゆっくり すすむ のりものだよ。",
+      "shortDescription": "ヨッシーと タマゴを さがそう！",
       "detailedDescription": null,
       "image": {
         "path": "./assets/yoshi.svg",
@@ -736,6 +1260,16 @@ window.UNIVA_DATA = {
           ],
           "checkedAt": "2026-12-13",
           "method": "user-provided-official-review"
+        },
+        {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/yoshis-adventure",
+          "title": "公式利用基準（ChatGPT側取得・ユーザー提供情報）",
+          "checkedAt": "2026-12-13",
+          "method": "user-provided-official-review",
+          "fields": [
+            "officialFeatures",
+            "durationSeconds"
+          ]
         }
       ],
       "verification": {
@@ -761,7 +1295,8 @@ window.UNIVA_DATA = {
           "maximumHeightStatus": "verified",
           "accompanimentConditions": "verified",
           "operations": "unverified",
-          "preferenceProfile": "reference"
+          "preferenceProfile": "reference",
+          "durationSeconds": "verified"
         }
       },
       "maximumHeightStatus": "none",
@@ -833,6 +1368,265 @@ window.UNIVA_DATA = {
         "status": "unverified",
         "checkedAt": null,
         "sources": []
+      },
+      "officialFeatures": {
+        "loudSound": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "darkness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flashingLights": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "possibleWetness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "waterEffect": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fire": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fog": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAcceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "acceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidDrop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "descent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "ascent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleAscent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/yoshis-adventure"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "gentleDescent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/yoshis-adventure"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidStop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "stop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidRotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "turning": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/yoshis-adventure"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidTurning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "shaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "sidewaysShaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "tilting": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highSpeed": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "slowMovement": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/yoshis-adventure"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "backwardMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "movingWalkway": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "userControlledMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "music": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "bubbles": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "largeHeightDifference": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flyingPosture": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "simulatedFlight": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "screenMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "heat": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "cold": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scaryCharacters": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highPlace": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        }
+      },
+      "durationSeconds": 300,
+      "durationEvidence": {
+        "state": "present",
+        "sourceUrls": [
+          "https://www.usj.co.jp/web/ja/jp/service-guide/safe/yoshis-adventure"
+        ],
+        "checkedAt": "2026-12-13",
+        "provenance": "user-provided-official-review"
       }
     },
     {
@@ -849,7 +1643,8 @@ window.UNIVA_DATA = {
           "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem",
           "kind": "safety",
           "status": "verified",
-          "checkedAt": "2026-12-12"
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
         }
       },
       "preferenceProfile": {
@@ -936,7 +1731,7 @@ window.UNIVA_DATA = {
       ],
       "category": "rides",
       "area": "ミニオン・パーク",
-      "shortDescription": "ミニオンたちの ハチャメチャな せかいへ！",
+      "shortDescription": "ミニオンたちと おおさわぎ！",
       "detailedDescription": null,
       "image": {
         "path": "./assets/minion-ride.svg",
@@ -974,8 +1769,8 @@ window.UNIVA_DATA = {
       },
       "otherConditions": null,
       "ageConditions": null,
-      "durationMinutes": null,
-      "durationIsApproximate": null,
+      "durationMinutes": 25,
+      "durationIsApproximate": true,
       "motionFeatures": null,
       "intensity": {
         "darkness": null,
@@ -1030,6 +1825,16 @@ window.UNIVA_DATA = {
           ],
           "checkedAt": "2026-12-13",
           "method": "user-provided-official-review"
+        },
+        {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem",
+          "title": "公式利用基準（ChatGPT側取得・ユーザー提供情報）",
+          "checkedAt": "2026-12-13",
+          "method": "user-provided-official-review",
+          "fields": [
+            "officialFeatures",
+            "durationSeconds"
+          ]
         }
       ],
       "verification": {
@@ -1055,7 +1860,8 @@ window.UNIVA_DATA = {
           "maximumHeightStatus": "verified",
           "accompanimentConditions": "verified",
           "operations": "unverified",
-          "preferenceProfile": "reference"
+          "preferenceProfile": "reference",
+          "durationSeconds": "verified"
         }
       },
       "maximumHeightStatus": "none",
@@ -1066,6 +1872,279 @@ window.UNIVA_DATA = {
         "status": "unverified",
         "checkedAt": null,
         "sources": []
+      },
+      "officialFeatures": {
+        "loudSound": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "darkness": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "flashingLights": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "possibleWetness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "waterEffect": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fire": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fog": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidAcceleration": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "acceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidDrop": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "descent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "ascent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAscent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "gentleAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleDescent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidStop": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "stop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidRotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "turning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidTurning": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "shaking": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "sidewaysShaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "tilting": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highSpeed": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "slowMovement": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "backwardMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "movingWalkway": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "userControlledMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "music": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "bubbles": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "largeHeightDifference": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flyingPosture": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "simulatedFlight": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "screenMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "heat": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "cold": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scaryCharacters": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highPlace": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        }
+      },
+      "durationSeconds": 1500,
+      "durationEvidence": {
+        "state": "present",
+        "sourceUrls": [
+          "https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem"
+        ],
+        "checkedAt": "2026-12-13",
+        "provenance": "user-provided-official-review"
       }
     },
     {
@@ -1079,10 +2158,11 @@ window.UNIVA_DATA = {
           "sourceNote": "2026-12-12にChatGPT側で確認した公式紹介URLとしてユーザーから提供。本開発環境での接続確認とは区別。"
         },
         "requirements": {
-          "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
-          "kind": "height",
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/freeze-ray-sliders",
+          "kind": "safety",
           "status": "verified",
-          "checkedAt": "2026-12-12"
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
         }
       },
       "preferenceProfile": {
@@ -1170,7 +2250,7 @@ window.UNIVA_DATA = {
       ],
       "category": "rides",
       "area": "ミニオン・パーク",
-      "shortDescription": "ミニオンたちと たのしい のりものに のろう！",
+      "shortDescription": "こおりの うえを スイスイ！",
       "detailedDescription": null,
       "image": {
         "path": "./assets/minion-ice.svg",
@@ -1208,8 +2288,8 @@ window.UNIVA_DATA = {
       },
       "otherConditions": null,
       "ageConditions": null,
-      "durationMinutes": null,
-      "durationIsApproximate": null,
+      "durationMinutes": 1.5,
+      "durationIsApproximate": true,
       "motionFeatures": null,
       "intensity": {
         "darkness": null,
@@ -1256,6 +2336,16 @@ window.UNIVA_DATA = {
           ],
           "checkedAt": "2026-12-13",
           "method": "user-provided-official-review"
+        },
+        {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/freeze-ray-sliders",
+          "title": "公式利用基準（ChatGPT側取得・ユーザー提供情報）",
+          "checkedAt": "2026-12-13",
+          "method": "user-provided-official-review",
+          "fields": [
+            "officialFeatures",
+            "durationSeconds"
+          ]
         }
       ],
       "verification": {
@@ -1281,7 +2371,8 @@ window.UNIVA_DATA = {
           "maximumHeightStatus": "verified",
           "accompanimentConditions": "verified",
           "operations": "unverified",
-          "preferenceProfile": "reference"
+          "preferenceProfile": "reference",
+          "durationSeconds": "verified"
         }
       },
       "maximumHeightStatus": "none",
@@ -1292,6 +2383,271 @@ window.UNIVA_DATA = {
         "status": "unverified",
         "checkedAt": null,
         "sources": []
+      },
+      "officialFeatures": {
+        "loudSound": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "darkness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flashingLights": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "possibleWetness": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/freeze-ray-sliders"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "waterEffect": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/freeze-ray-sliders"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "fire": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fog": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/freeze-ray-sliders"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidAcceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "acceleration": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/freeze-ray-sliders"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidDrop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "descent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "ascent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleDescent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidStop": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/freeze-ray-sliders"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "stop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rotation": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/freeze-ray-sliders"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidRotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "turning": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/freeze-ray-sliders"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidTurning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "shaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "sidewaysShaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "tilting": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highSpeed": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "slowMovement": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "backwardMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "movingWalkway": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "userControlledMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "music": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "bubbles": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "largeHeightDifference": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flyingPosture": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "simulatedFlight": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "screenMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "heat": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "cold": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scaryCharacters": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highPlace": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        }
+      },
+      "durationSeconds": 90,
+      "durationEvidence": {
+        "state": "present",
+        "sourceUrls": [
+          "https://www.usj.co.jp/web/ja/jp/service-guide/safe/freeze-ray-sliders"
+        ],
+        "checkedAt": "2026-12-13",
+        "provenance": "user-provided-official-review"
       }
     },
     {
@@ -1308,7 +2664,8 @@ window.UNIVA_DATA = {
           "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/flight-of-the-hippogriff",
           "kind": "safety",
           "status": "verified",
-          "checkedAt": "2026-12-12"
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
         }
       },
       "preferenceProfile": {
@@ -1404,7 +2761,7 @@ window.UNIVA_DATA = {
       ],
       "category": "rides",
       "area": "ウィザーディング・ワールド・オブ・ハリー・ポッター",
-      "shortDescription": "まほうの せかいで ジェットコースターに のろう！",
+      "shortDescription": "まほうの いきものと そらへ！",
       "detailedDescription": null,
       "image": {
         "path": "./assets/hippogriff.svg",
@@ -1519,6 +2876,16 @@ window.UNIVA_DATA = {
           ],
           "checkedAt": "2026-12-13",
           "method": "user-provided-official-review"
+        },
+        {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/flight-of-the-hippogriff",
+          "title": "公式利用基準（ChatGPT側取得・ユーザー提供情報）",
+          "checkedAt": "2026-12-13",
+          "method": "user-provided-official-review",
+          "fields": [
+            "officialFeatures",
+            "durationSeconds"
+          ]
         }
       ],
       "verification": {
@@ -1544,7 +2911,8 @@ window.UNIVA_DATA = {
           "maximumHeightStatus": "verified",
           "accompanimentConditions": "verified",
           "operations": "unverified",
-          "preferenceProfile": "reference"
+          "preferenceProfile": "reference",
+          "durationSeconds": "verified"
         }
       },
       "maximumHeightStatus": "restricted",
@@ -1628,6 +2996,262 @@ window.UNIVA_DATA = {
         "status": "unverified",
         "checkedAt": null,
         "sources": []
+      },
+      "officialFeatures": {
+        "loudSound": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "darkness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flashingLights": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "possibleWetness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "waterEffect": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fire": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fog": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAcceleration": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/flight-of-the-hippogriff"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "acceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidDrop": {"state":"unknown","sourceUrls":[],"checkedAt":null,"provenance":"unverified"},
+        "descent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/flight-of-the-hippogriff"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "ascent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/flight-of-the-hippogriff"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleDescent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidStop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "stop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidRotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "turning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidTurning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "shaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "sidewaysShaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "tilting": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/flight-of-the-hippogriff"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "highSpeed": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/flight-of-the-hippogriff"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "slowMovement": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "backwardMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "movingWalkway": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "userControlledMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "music": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "bubbles": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "largeHeightDifference": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flyingPosture": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "simulatedFlight": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "screenMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "heat": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "cold": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scaryCharacters": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highPlace": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        }
+      },
+      "durationSeconds": 120,
+      "durationEvidence": {
+        "state": "present",
+        "sourceUrls": [
+          "https://www.usj.co.jp/web/ja/jp/service-guide/safe/flight-of-the-hippogriff"
+        ],
+        "checkedAt": "2026-12-13",
+        "provenance": "user-provided-official-review"
       }
     },
     {
@@ -1644,7 +3268,8 @@ window.UNIVA_DATA = {
           "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jurassic-park-the-ride",
           "kind": "safety",
           "status": "verified",
-          "checkedAt": "2026-12-13"
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
         }
       },
       "preferenceProfile": {
@@ -1732,7 +3357,7 @@ window.UNIVA_DATA = {
       ],
       "category": "rides",
       "area": "ジュラシック・パーク",
-      "shortDescription": "きょうりゅうたちの せかいを ぼうけんしよう！",
+      "shortDescription": "ふねに のって きょうりゅうの せかいへ！",
       "detailedDescription": null,
       "image": {
         "path": "./assets/jurassic-park.svg",
@@ -1829,6 +3454,16 @@ window.UNIVA_DATA = {
           ],
           "checkedAt": "2026-12-13",
           "method": "user-provided-official-review"
+        },
+        {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jurassic-park-the-ride",
+          "title": "公式利用基準（ChatGPT側取得・ユーザー提供情報）",
+          "checkedAt": "2026-12-13",
+          "method": "user-provided-official-review",
+          "fields": [
+            "officialFeatures",
+            "durationSeconds"
+          ]
         }
       ],
       "verification": {
@@ -1854,7 +3489,8 @@ window.UNIVA_DATA = {
           "maximumHeightStatus": "verified",
           "accompanimentConditions": "verified",
           "operations": "unverified",
-          "preferenceProfile": "reference"
+          "preferenceProfile": "reference",
+          "durationSeconds": "verified"
         }
       },
       "maximumHeightStatus": "none",
@@ -1967,6 +3603,267 @@ window.UNIVA_DATA = {
         "status": "unverified",
         "checkedAt": null,
         "sources": []
+      },
+      "officialFeatures": {
+        "loudSound": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "darkness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flashingLights": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jurassic-park-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "possibleWetness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "waterEffect": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jurassic-park-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "fire": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fog": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jurassic-park-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidAcceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "acceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidDrop": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jurassic-park-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "descent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "ascent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleDescent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidStop": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jurassic-park-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "stop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidRotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "turning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidTurning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "shaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "sidewaysShaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "tilting": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highSpeed": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "slowMovement": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "backwardMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "movingWalkway": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "userControlledMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "music": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "bubbles": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "largeHeightDifference": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flyingPosture": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "simulatedFlight": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "screenMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "heat": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "cold": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scaryCharacters": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highPlace": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        }
+      },
+      "durationSeconds": 420,
+      "durationEvidence": {
+        "state": "present",
+        "sourceUrls": [
+          "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jurassic-park-the-ride"
+        ],
+        "checkedAt": "2026-12-13",
+        "provenance": "user-provided-official-review"
       }
     },
     {
@@ -1980,10 +3877,11 @@ window.UNIVA_DATA = {
           "sourceNote": "2026-12-12にChatGPT側で確認した公式紹介URLとしてユーザーから提供。本開発環境での接続確認とは区別。"
         },
         "requirements": {
-          "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
-          "kind": "height",
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jaws",
+          "kind": "safety",
           "status": "verified",
-          "checkedAt": "2026-12-12"
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
         }
       },
       "preferenceProfile": {
@@ -2064,7 +3962,7 @@ window.UNIVA_DATA = {
       ],
       "category": "rides",
       "area": "アミティ・ビレッジ",
-      "shortDescription": "ふねに のって、おおきな サメの いる うみへ！",
+      "shortDescription": "ふねに のって サメから にげよう！",
       "detailedDescription": null,
       "image": {
         "path": "./assets/jaws.svg",
@@ -2103,8 +4001,8 @@ window.UNIVA_DATA = {
       "otherConditions": "自力で座り、安定した姿勢を保てることなどの条件があります。",
       "otherConditionsChild": "ひとりで すわって、からだを しっかり ささえられること。ほかの きまりも かくにんしてね。",
       "ageConditions": null,
-      "durationMinutes": null,
-      "durationIsApproximate": null,
+      "durationMinutes": 7,
+      "durationIsApproximate": true,
       "motionFeatures": null,
       "intensity": {
         "darkness": null,
@@ -2152,6 +4050,16 @@ window.UNIVA_DATA = {
           ],
           "checkedAt": "2026-12-13",
           "method": "user-provided-official-review"
+        },
+        {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jaws",
+          "title": "公式利用基準（ChatGPT側取得・ユーザー提供情報）",
+          "checkedAt": "2026-12-13",
+          "method": "user-provided-official-review",
+          "fields": [
+            "officialFeatures",
+            "durationSeconds"
+          ]
         }
       ],
       "verification": {
@@ -2177,7 +4085,8 @@ window.UNIVA_DATA = {
           "maximumHeightStatus": "verified",
           "accompanimentConditions": "verified",
           "operations": "unverified",
-          "preferenceProfile": "reference"
+          "preferenceProfile": "reference",
+          "durationSeconds": "verified"
         }
       },
       "maximumHeightStatus": "none",
@@ -2188,13 +4097,290 @@ window.UNIVA_DATA = {
         "status": "unverified",
         "checkedAt": null,
         "sources": []
+      },
+      "officialFeatures": {
+        "loudSound": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jaws"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "darkness": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jaws"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "flashingLights": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jaws"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "possibleWetness": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jaws"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "waterEffect": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jaws"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "fire": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jaws"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "fog": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jaws"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidAcceleration": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jaws"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "acceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidDrop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "descent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "ascent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleDescent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidStop": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jaws"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "stop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidRotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "turning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidTurning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "shaking": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jaws"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "sidewaysShaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "tilting": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highSpeed": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "slowMovement": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "backwardMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "movingWalkway": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "userControlledMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "music": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "bubbles": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "largeHeightDifference": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flyingPosture": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "simulatedFlight": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "screenMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "heat": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "cold": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scaryCharacters": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highPlace": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        }
+      },
+      "durationSeconds": 420,
+      "durationEvidence": {
+        "state": "present",
+        "sourceUrls": [
+          "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jaws"
+        ],
+        "checkedAt": "2026-12-13",
+        "provenance": "user-provided-official-review"
       }
     },
     {
       "id": "minion-mission",
       "officialLinks": {
         "introduction": null,
-        "requirements": null
+        "requirements": {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/illuminations-villain-con-minion-blast",
+          "kind": "safety",
+          "status": "verified",
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
+        }
       },
       "preferenceProfile": {
         "tags": [
@@ -2279,7 +4465,7 @@ window.UNIVA_DATA = {
       ],
       "category": "rides",
       "area": "ミニオン・パーク",
-      "shortDescription": "ミニオンの ミッションを しらべてみよう！",
+      "shortDescription": "ミニオンたちと ゲームに ちょうせん！",
       "detailedDescription": null,
       "image": {
         "path": "./assets/ride-generic.svg",
@@ -2317,8 +4503,8 @@ window.UNIVA_DATA = {
       },
       "otherConditions": null,
       "ageConditions": null,
-      "durationMinutes": null,
-      "durationIsApproximate": null,
+      "durationMinutes": 7,
+      "durationIsApproximate": true,
       "motionFeatures": null,
       "intensity": {
         "darkness": null,
@@ -2353,6 +4539,16 @@ window.UNIVA_DATA = {
           ],
           "checkedAt": "2026-12-13",
           "method": "user-provided-official-review"
+        },
+        {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/illuminations-villain-con-minion-blast",
+          "title": "公式利用基準（ChatGPT側取得・ユーザー提供情報）",
+          "checkedAt": "2026-12-13",
+          "method": "user-provided-official-review",
+          "fields": [
+            "officialFeatures",
+            "durationSeconds"
+          ]
         }
       ],
       "verification": {
@@ -2378,7 +4574,8 @@ window.UNIVA_DATA = {
           "maximumHeightStatus": "verified",
           "accompanimentConditions": "verified",
           "operations": "unverified",
-          "preferenceProfile": "reference"
+          "preferenceProfile": "reference",
+          "durationSeconds": "verified"
         }
       },
       "otherConditionsChild": null,
@@ -2391,6 +4588,265 @@ window.UNIVA_DATA = {
         "status": "unverified",
         "checkedAt": null,
         "sources": []
+      },
+      "officialFeatures": {
+        "loudSound": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/illuminations-villain-con-minion-blast"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "darkness": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/illuminations-villain-con-minion-blast"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "flashingLights": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/illuminations-villain-con-minion-blast"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "possibleWetness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "waterEffect": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fire": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fog": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAcceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "acceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidDrop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "descent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "ascent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleDescent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidStop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "stop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidRotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "turning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidTurning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "shaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "sidewaysShaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "tilting": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highSpeed": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "slowMovement": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "backwardMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "movingWalkway": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/illuminations-villain-con-minion-blast"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "userControlledMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "music": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "bubbles": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "largeHeightDifference": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flyingPosture": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "simulatedFlight": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "screenMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "heat": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "cold": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scaryCharacters": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highPlace": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        }
+      },
+      "durationSeconds": 420,
+      "durationEvidence": {
+        "state": "present",
+        "sourceUrls": [
+          "https://www.usj.co.jp/web/ja/jp/service-guide/safe/illuminations-villain-con-minion-blast"
+        ],
+        "checkedAt": "2026-12-13",
+        "provenance": "user-provided-official-review"
       }
     },
     {
@@ -2402,7 +4858,13 @@ window.UNIVA_DATA = {
           "checkedAt": "2026-12-13",
           "verificationMethod": "user-provided-official-review"
         },
-        "requirements": null
+        "requirements": {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/harry-potter-and-the-forbidden-journey",
+          "kind": "safety",
+          "status": "verified",
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
+        }
       },
       "preferenceProfile": {
         "tags": [
@@ -2487,7 +4949,7 @@ window.UNIVA_DATA = {
       ],
       "category": "rides",
       "area": "ウィザーディング・ワールド・オブ・ハリー・ポッター",
-      "shortDescription": "まほうの せかいの のりものを しらべよう！",
+      "shortDescription": "ハリー・ポッターと そらを とぼう！",
       "detailedDescription": null,
       "image": {
         "path": "./assets/ride-generic.svg",
@@ -2572,6 +5034,16 @@ window.UNIVA_DATA = {
           ],
           "checkedAt": "2026-12-13",
           "method": "user-provided-official-review"
+        },
+        {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/harry-potter-and-the-forbidden-journey",
+          "title": "公式利用基準（ChatGPT側取得・ユーザー提供情報）",
+          "checkedAt": "2026-12-13",
+          "method": "user-provided-official-review",
+          "fields": [
+            "officialFeatures",
+            "durationSeconds"
+          ]
         }
       ],
       "verification": {
@@ -2597,7 +5069,8 @@ window.UNIVA_DATA = {
           "maximumHeightStatus": "verified",
           "accompanimentConditions": "verified",
           "operations": "unverified",
-          "preferenceProfile": "reference"
+          "preferenceProfile": "reference",
+          "durationSeconds": "verified"
         }
       },
       "otherConditionsChild": null,
@@ -2672,13 +5145,307 @@ window.UNIVA_DATA = {
         "status": "unverified",
         "checkedAt": null,
         "sources": []
+      },
+      "officialFeatures": {
+        "loudSound": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/harry-potter-and-the-forbidden-journey"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "darkness": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/harry-potter-and-the-forbidden-journey"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "flashingLights": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/harry-potter-and-the-forbidden-journey"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "possibleWetness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "waterEffect": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/harry-potter-and-the-forbidden-journey"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "fire": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fog": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/harry-potter-and-the-forbidden-journey"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidAcceleration": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/harry-potter-and-the-forbidden-journey"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "acceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidDrop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "descent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/harry-potter-and-the-forbidden-journey"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "ascent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/harry-potter-and-the-forbidden-journey"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleDescent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidStop": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/harry-potter-and-the-forbidden-journey"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "stop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rotation": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/harry-potter-and-the-forbidden-journey"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidRotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "turning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidTurning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "shaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "sidewaysShaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "tilting": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highSpeed": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "slowMovement": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "backwardMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "movingWalkway": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "userControlledMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "music": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/harry-potter-and-the-forbidden-journey"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "bubbles": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/harry-potter-and-the-forbidden-journey"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "largeHeightDifference": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flyingPosture": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "simulatedFlight": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/harry-potter-and-the-forbidden-journey"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "screenMotion": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/en/us/attractions/harry-potter-and-the-forbidden-journey"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "retained-prior-evidence"
+        },
+        "heat": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/en/us/attractions/harry-potter-and-the-forbidden-journey"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "retained-prior-evidence"
+        },
+        "cold": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/en/us/attractions/harry-potter-and-the-forbidden-journey"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "retained-prior-evidence"
+        },
+        "scaryCharacters": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highPlace": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        }
+      },
+      "durationSeconds": 300,
+      "durationEvidence": {
+        "state": "present",
+        "sourceUrls": [
+          "https://www.usj.co.jp/web/ja/jp/service-guide/safe/harry-potter-and-the-forbidden-journey"
+        ],
+        "checkedAt": "2026-12-13",
+        "provenance": "user-provided-official-review"
       }
     },
     {
       "id": "flying-dinosaur",
       "officialLinks": {
-        "introduction": null,
-        "requirements": null
+        "introduction": {
+          "url": "https://www.usj.co.jp/web/ja/jp/attractions/the-flying-dinosaur",
+          "status": "verified",
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
+        },
+        "requirements": {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-dinosaur/",
+          "kind": "safety",
+          "status": "verified",
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
+        }
       },
       "preferenceProfile": {
         "tags": [
@@ -2763,7 +5530,7 @@ window.UNIVA_DATA = {
       ],
       "category": "rides",
       "area": "ジュラシック・パーク",
-      "shortDescription": "きょうりゅうが すきな きみ、どんな のりものかな？",
+      "shortDescription": "きょうりゅうと そらを かけぬけよう！",
       "detailedDescription": null,
       "image": {
         "path": "./assets/ride-generic.svg",
@@ -2801,8 +5568,8 @@ window.UNIVA_DATA = {
       },
       "otherConditions": null,
       "ageConditions": null,
-      "durationMinutes": null,
-      "durationIsApproximate": null,
+      "durationMinutes": 3,
+      "durationIsApproximate": true,
       "motionFeatures": null,
       "intensity": {
         "darkness": null,
@@ -2837,6 +5604,16 @@ window.UNIVA_DATA = {
           ],
           "checkedAt": "2026-12-13",
           "method": "user-provided-official-review"
+        },
+        {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-dinosaur/",
+          "title": "公式利用基準（ChatGPT側取得・ユーザー提供情報）",
+          "checkedAt": "2026-12-13",
+          "method": "user-provided-official-review",
+          "fields": [
+            "officialFeatures",
+            "durationSeconds"
+          ]
         }
       ],
       "verification": {
@@ -2862,7 +5639,8 @@ window.UNIVA_DATA = {
           "maximumHeightStatus": "verified",
           "accompanimentConditions": "verified",
           "operations": "unverified",
-          "preferenceProfile": "reference"
+          "preferenceProfile": "reference",
+          "durationSeconds": "verified"
         }
       },
       "otherConditionsChild": null,
@@ -2875,13 +5653,291 @@ window.UNIVA_DATA = {
         "status": "unverified",
         "checkedAt": null,
         "sources": []
+      },
+      "officialFeatures": {
+        "loudSound": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "darkness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flashingLights": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "possibleWetness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "waterEffect": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fire": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fog": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAcceleration": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-dinosaur/"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "acceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidDrop": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-dinosaur/"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "descent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "ascent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAscent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-dinosaur/"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "gentleAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleDescent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidStop": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-dinosaur/"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "stop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidRotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "turning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidTurning": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-dinosaur/"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "shaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "sidewaysShaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "tilting": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highSpeed": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-dinosaur/"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "slowMovement": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "backwardMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "movingWalkway": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "userControlledMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "music": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "bubbles": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "largeHeightDifference": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-dinosaur/"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "flyingPosture": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-dinosaur/"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "simulatedFlight": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "screenMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "heat": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "cold": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scaryCharacters": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highPlace": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        }
+      },
+      "durationSeconds": 180,
+      "durationEvidence": {
+        "state": "present",
+        "sourceUrls": [
+          "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-dinosaur/"
+        ],
+        "checkedAt": "2026-12-13",
+        "provenance": "user-provided-official-review"
       }
     },
     {
       "id": "snoopy-ace",
       "officialLinks": {
-        "introduction": null,
-        "requirements": null
+        "introduction": {
+          "url": "https://www.usj.co.jp/web/ja/jp/attractions/snoopys-flying-ace-adventure",
+          "status": "verified",
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
+        },
+        "requirements": {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/snoopys-flying-ace-adventure",
+          "kind": "safety",
+          "status": "verified",
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
+        }
       },
       "preferenceProfile": {
         "tags": [
@@ -2966,7 +6022,7 @@ window.UNIVA_DATA = {
       ],
       "category": "rides",
       "area": "ユニバーサル・ワンダーランド",
-      "shortDescription": "スヌーピーの のりものを しらべよう！",
+      "shortDescription": "スヌーピーと そらの ぼうけん！",
       "detailedDescription": null,
       "image": {
         "path": "./assets/ride-generic.svg",
@@ -3004,8 +6060,8 @@ window.UNIVA_DATA = {
       },
       "otherConditions": null,
       "ageConditions": null,
-      "durationMinutes": null,
-      "durationIsApproximate": null,
+      "durationMinutes": 1,
+      "durationIsApproximate": true,
       "motionFeatures": null,
       "intensity": {
         "darkness": null,
@@ -3040,6 +6096,16 @@ window.UNIVA_DATA = {
           ],
           "checkedAt": "2026-12-13",
           "method": "user-provided-official-review"
+        },
+        {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/snoopys-flying-ace-adventure",
+          "title": "公式利用基準（ChatGPT側取得・ユーザー提供情報）",
+          "checkedAt": "2026-12-13",
+          "method": "user-provided-official-review",
+          "fields": [
+            "officialFeatures",
+            "durationSeconds"
+          ]
         }
       ],
       "verification": {
@@ -3065,7 +6131,8 @@ window.UNIVA_DATA = {
           "maximumHeightStatus": "verified",
           "accompanimentConditions": "verified",
           "operations": "unverified",
-          "preferenceProfile": "reference"
+          "preferenceProfile": "reference",
+          "durationSeconds": "verified"
         }
       },
       "otherConditionsChild": null,
@@ -3078,13 +6145,287 @@ window.UNIVA_DATA = {
         "status": "unverified",
         "checkedAt": null,
         "sources": []
+      },
+      "officialFeatures": {
+        "loudSound": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "darkness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flashingLights": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/snoopys-flying-ace-adventure"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "possibleWetness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "waterEffect": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fire": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fog": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/snoopys-flying-ace-adventure"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidAcceleration": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/snoopys-flying-ace-adventure"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "acceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidDrop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "descent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/snoopys-flying-ace-adventure"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "ascent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/snoopys-flying-ace-adventure"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleDescent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidStop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "stop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidRotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "turning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidTurning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "shaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "sidewaysShaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "tilting": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/snoopys-flying-ace-adventure"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "highSpeed": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "slowMovement": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "backwardMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "movingWalkway": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "userControlledMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "music": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "bubbles": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "largeHeightDifference": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flyingPosture": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "simulatedFlight": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "screenMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "heat": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "cold": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scaryCharacters": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highPlace": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        }
+      },
+      "durationSeconds": 60,
+      "durationEvidence": {
+        "state": "present",
+        "sourceUrls": [
+          "https://www.usj.co.jp/web/ja/jp/service-guide/safe/snoopys-flying-ace-adventure"
+        ],
+        "checkedAt": "2026-12-13",
+        "provenance": "user-provided-official-review"
       }
     },
     {
       "id": "flying-snoopy",
       "officialLinks": {
-        "introduction": null,
-        "requirements": null
+        "introduction": {
+          "url": "https://www.usj.co.jp/web/ja/jp/attractions/the-flying-snoopy",
+          "status": "verified",
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
+        },
+        "requirements": {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-snoopy",
+          "kind": "safety",
+          "status": "verified",
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
+        }
       },
       "preferenceProfile": {
         "tags": [
@@ -3161,7 +6502,7 @@ window.UNIVA_DATA = {
       ],
       "category": "rides",
       "area": "ユニバーサル・ワンダーランド",
-      "shortDescription": "スヌーピーの せかいが きになる？",
+      "shortDescription": "じぶんで そうじゅうして そらを とぼう！",
       "detailedDescription": null,
       "image": {
         "path": "./assets/ride-generic.svg",
@@ -3199,8 +6540,8 @@ window.UNIVA_DATA = {
       },
       "otherConditions": null,
       "ageConditions": null,
-      "durationMinutes": null,
-      "durationIsApproximate": null,
+      "durationMinutes": 2,
+      "durationIsApproximate": true,
       "motionFeatures": null,
       "intensity": {
         "darkness": null,
@@ -3235,6 +6576,16 @@ window.UNIVA_DATA = {
           ],
           "checkedAt": "2026-12-13",
           "method": "user-provided-official-review"
+        },
+        {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-snoopy",
+          "title": "公式利用基準（ChatGPT側取得・ユーザー提供情報）",
+          "checkedAt": "2026-12-13",
+          "method": "user-provided-official-review",
+          "fields": [
+            "officialFeatures",
+            "durationSeconds"
+          ]
         }
       ],
       "verification": {
@@ -3260,7 +6611,8 @@ window.UNIVA_DATA = {
           "maximumHeightStatus": "verified",
           "accompanimentConditions": "verified",
           "operations": "unverified",
-          "preferenceProfile": "reference"
+          "preferenceProfile": "reference",
+          "durationSeconds": "verified"
         }
       },
       "otherConditionsChild": null,
@@ -3273,13 +6625,287 @@ window.UNIVA_DATA = {
         "status": "unverified",
         "checkedAt": null,
         "sources": []
+      },
+      "officialFeatures": {
+        "loudSound": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "darkness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flashingLights": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "possibleWetness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "waterEffect": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fire": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fog": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAcceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "acceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidDrop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "descent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-snoopy"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "ascent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAscent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-snoopy"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "gentleAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleDescent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidStop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "stop": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-snoopy"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rotation": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-snoopy"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidRotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "turning": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-snoopy"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidTurning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "shaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "sidewaysShaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "tilting": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highSpeed": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "slowMovement": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "backwardMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "movingWalkway": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "userControlledMotion": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-snoopy"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "music": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "bubbles": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "largeHeightDifference": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flyingPosture": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "simulatedFlight": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "screenMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "heat": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "cold": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scaryCharacters": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highPlace": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        }
+      },
+      "durationSeconds": 120,
+      "durationEvidence": {
+        "state": "present",
+        "sourceUrls": [
+          "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-snoopy"
+        ],
+        "checkedAt": "2026-12-13",
+        "provenance": "user-provided-official-review"
       }
     },
     {
       "id": "cupcake-dream",
       "officialLinks": {
-        "introduction": null,
-        "requirements": null
+        "introduction": {
+          "url": "https://www.usj.co.jp/web/ja/jp/attractions/hello-kittys-cupcake-dream",
+          "status": "verified",
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
+        },
+        "requirements": {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hello-kittys-cupcake-dream",
+          "kind": "safety",
+          "status": "verified",
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
+        }
       },
       "preferenceProfile": {
         "tags": [
@@ -3364,7 +6990,7 @@ window.UNIVA_DATA = {
       ],
       "category": "rides",
       "area": "ユニバーサル・ワンダーランド",
-      "shortDescription": "カップケーキの なまえの のりもの。どんな ようすかな？",
+      "shortDescription": "カップケーキに のって くるくる！",
       "detailedDescription": null,
       "image": {
         "path": "./assets/ride-generic.svg",
@@ -3402,8 +7028,8 @@ window.UNIVA_DATA = {
       },
       "otherConditions": "自力で座り、安定した姿勢を保てることなどの条件があります。",
       "ageConditions": null,
-      "durationMinutes": null,
-      "durationIsApproximate": null,
+      "durationMinutes": 2,
+      "durationIsApproximate": true,
       "motionFeatures": null,
       "intensity": {
         "darkness": null,
@@ -3438,6 +7064,16 @@ window.UNIVA_DATA = {
           ],
           "checkedAt": "2026-12-13",
           "method": "user-provided-official-review"
+        },
+        {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hello-kittys-cupcake-dream",
+          "title": "公式利用基準（ChatGPT側取得・ユーザー提供情報）",
+          "checkedAt": "2026-12-13",
+          "method": "user-provided-official-review",
+          "fields": [
+            "officialFeatures",
+            "durationSeconds"
+          ]
         }
       ],
       "verification": {
@@ -3463,7 +7099,8 @@ window.UNIVA_DATA = {
           "maximumHeightStatus": "verified",
           "accompanimentConditions": "verified",
           "operations": "unverified",
-          "preferenceProfile": "reference"
+          "preferenceProfile": "reference",
+          "durationSeconds": "verified"
         }
       },
       "otherConditionsChild": "ひとりで すわって、からだを しっかり ささえられること。ほかの きまりも かくにんしてね。",
@@ -3476,13 +7113,282 @@ window.UNIVA_DATA = {
         "status": "unverified",
         "checkedAt": null,
         "sources": []
+      },
+      "officialFeatures": {
+        "loudSound": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "darkness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flashingLights": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "possibleWetness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "waterEffect": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fire": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fog": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAcceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "acceleration": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hello-kittys-cupcake-dream"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidDrop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "descent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "ascent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleDescent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidStop": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hello-kittys-cupcake-dream"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "stop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rotation": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hello-kittys-cupcake-dream"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidRotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "turning": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hello-kittys-cupcake-dream"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidTurning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "shaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "sidewaysShaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "tilting": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highSpeed": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "slowMovement": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "backwardMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "movingWalkway": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "userControlledMotion": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hello-kittys-cupcake-dream"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "music": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hello-kittys-cupcake-dream"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "scent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "bubbles": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "largeHeightDifference": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flyingPosture": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "simulatedFlight": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "screenMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "heat": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "cold": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scaryCharacters": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highPlace": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        }
+      },
+      "durationSeconds": 120,
+      "durationEvidence": {
+        "state": "present",
+        "sourceUrls": [
+          "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hello-kittys-cupcake-dream"
+        ],
+        "checkedAt": "2026-12-13",
+        "provenance": "user-provided-official-review"
       }
     },
     {
       "id": "space-fantasy",
       "officialLinks": {
         "introduction": null,
-        "requirements": null
+        "requirements": {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/space-fantasy-the-ride",
+          "kind": "safety",
+          "status": "verified",
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
+        }
       },
       "preferenceProfile": {
         "tags": [
@@ -3567,7 +7473,7 @@ window.UNIVA_DATA = {
       ],
       "category": "rides",
       "area": "ハリウッド・エリア",
-      "shortDescription": "スペース・ファンタジーを しらべよう！",
+      "shortDescription": "うちゅうへ ぼうけんに でかけよう！",
       "detailedDescription": null,
       "image": {
         "path": "./assets/ride-generic.svg",
@@ -3605,8 +7511,8 @@ window.UNIVA_DATA = {
       },
       "otherConditions": null,
       "ageConditions": null,
-      "durationMinutes": null,
-      "durationIsApproximate": null,
+      "durationMinutes": 10,
+      "durationIsApproximate": true,
       "motionFeatures": null,
       "intensity": {
         "darkness": null,
@@ -3641,6 +7547,16 @@ window.UNIVA_DATA = {
           ],
           "checkedAt": "2026-12-13",
           "method": "user-provided-official-review"
+        },
+        {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/space-fantasy-the-ride",
+          "title": "公式利用基準（ChatGPT側取得・ユーザー提供情報）",
+          "checkedAt": "2026-12-13",
+          "method": "user-provided-official-review",
+          "fields": [
+            "officialFeatures",
+            "durationSeconds"
+          ]
         }
       ],
       "verification": {
@@ -3666,7 +7582,8 @@ window.UNIVA_DATA = {
           "maximumHeightStatus": "verified",
           "accompanimentConditions": "verified",
           "operations": "unverified",
-          "preferenceProfile": "reference"
+          "preferenceProfile": "reference",
+          "durationSeconds": "verified"
         }
       },
       "otherConditionsChild": null,
@@ -3679,13 +7596,290 @@ window.UNIVA_DATA = {
         "status": "unverified",
         "checkedAt": null,
         "sources": []
+      },
+      "officialFeatures": {
+        "loudSound": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/space-fantasy-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "darkness": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/space-fantasy-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "flashingLights": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/space-fantasy-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "possibleWetness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "waterEffect": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fire": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fog": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/space-fantasy-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidAcceleration": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/space-fantasy-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "acceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidDrop": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/space-fantasy-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "descent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "ascent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAscent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/space-fantasy-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "gentleAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleDescent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidStop": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/space-fantasy-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "stop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidRotation": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/space-fantasy-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "turning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidTurning": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/space-fantasy-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "shaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "sidewaysShaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "tilting": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highSpeed": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "slowMovement": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "backwardMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "movingWalkway": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "userControlledMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "music": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "bubbles": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "largeHeightDifference": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flyingPosture": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "simulatedFlight": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "screenMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "heat": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "cold": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scaryCharacters": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highPlace": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        }
+      },
+      "durationSeconds": 600,
+      "durationEvidence": {
+        "state": "present",
+        "sourceUrls": [
+          "https://www.usj.co.jp/web/ja/jp/service-guide/safe/space-fantasy-the-ride"
+        ],
+        "checkedAt": "2026-12-13",
+        "provenance": "user-provided-official-review"
       }
     },
     {
       "id": "hollywood-dream",
       "officialLinks": {
         "introduction": null,
-        "requirements": null
+        "requirements": {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride",
+          "kind": "safety",
+          "status": "verified",
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
+        }
       },
       "preferenceProfile": {
         "tags": [
@@ -3770,7 +7964,7 @@ window.UNIVA_DATA = {
       ],
       "category": "rides",
       "area": "ハリウッド・エリア",
-      "shortDescription": "ハリウッド・ドリームって、どんな のりものかな？",
+      "shortDescription": "ジェットコースターで かけぬけよう！",
       "detailedDescription": null,
       "image": {
         "path": "./assets/ride-generic.svg",
@@ -3808,8 +8002,8 @@ window.UNIVA_DATA = {
       },
       "otherConditions": null,
       "ageConditions": null,
-      "durationMinutes": null,
-      "durationIsApproximate": null,
+      "durationMinutes": 3,
+      "durationIsApproximate": true,
       "motionFeatures": null,
       "intensity": {
         "darkness": null,
@@ -3844,6 +8038,16 @@ window.UNIVA_DATA = {
           ],
           "checkedAt": "2026-12-13",
           "method": "user-provided-official-review"
+        },
+        {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride",
+          "title": "公式利用基準（ChatGPT側取得・ユーザー提供情報）",
+          "checkedAt": "2026-12-13",
+          "method": "user-provided-official-review",
+          "fields": [
+            "officialFeatures",
+            "durationSeconds"
+          ]
         }
       ],
       "verification": {
@@ -3869,7 +8073,8 @@ window.UNIVA_DATA = {
           "maximumHeightStatus": "verified",
           "accompanimentConditions": "verified",
           "operations": "unverified",
-          "preferenceProfile": "reference"
+          "preferenceProfile": "reference",
+          "durationSeconds": "verified"
         }
       },
       "otherConditionsChild": null,
@@ -3882,13 +8087,291 @@ window.UNIVA_DATA = {
         "status": "unverified",
         "checkedAt": null,
         "sources": []
+      },
+      "officialFeatures": {
+        "loudSound": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "darkness": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "flashingLights": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "possibleWetness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "waterEffect": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fire": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fog": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAcceleration": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "acceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidDrop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "descent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "ascent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleDescent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidStop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "stop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidRotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "turning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidTurning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "shaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "sidewaysShaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "tilting": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "highSpeed": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "slowMovement": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "backwardMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "movingWalkway": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "userControlledMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "music": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "bubbles": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "largeHeightDifference": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flyingPosture": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "simulatedFlight": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "screenMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "heat": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "cold": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scaryCharacters": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highPlace": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        }
+      },
+      "durationSeconds": 180,
+      "durationEvidence": {
+        "state": "present",
+        "sourceUrls": [
+          "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride"
+        ],
+        "checkedAt": "2026-12-13",
+        "provenance": "user-provided-official-review"
       }
     },
     {
       "id": "backdrop",
       "officialLinks": {
-        "introduction": null,
-        "requirements": null
+        "introduction": {
+          "url": "https://www.usj.co.jp/web/ja/jp/attractions/hollywood-dream-the-ride-backdrop/",
+          "status": "verified",
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
+        },
+        "requirements": {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride-backdrop/",
+          "kind": "safety",
+          "status": "verified",
+          "checkedAt": "2026-12-13",
+          "verificationMethod": "user-provided-official-review"
+        }
       },
       "preferenceProfile": {
         "tags": [
@@ -3973,7 +8456,7 @@ window.UNIVA_DATA = {
       ],
       "category": "rides",
       "area": "ハリウッド・エリア",
-      "shortDescription": "バックドロップの ようすを こうしきサイトで さがそう！",
+      "shortDescription": "うしろむきに かけぬけよう！",
       "detailedDescription": null,
       "image": {
         "path": "./assets/ride-generic.svg",
@@ -4011,8 +8494,8 @@ window.UNIVA_DATA = {
       },
       "otherConditions": null,
       "ageConditions": null,
-      "durationMinutes": null,
-      "durationIsApproximate": null,
+      "durationMinutes": 3,
+      "durationIsApproximate": true,
       "motionFeatures": null,
       "intensity": {
         "darkness": null,
@@ -4047,6 +8530,16 @@ window.UNIVA_DATA = {
           ],
           "checkedAt": "2026-12-13",
           "method": "user-provided-official-review"
+        },
+        {
+          "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride-backdrop/",
+          "title": "公式利用基準（ChatGPT側取得・ユーザー提供情報）",
+          "checkedAt": "2026-12-13",
+          "method": "user-provided-official-review",
+          "fields": [
+            "officialFeatures",
+            "durationSeconds"
+          ]
         }
       ],
       "verification": {
@@ -4072,7 +8565,8 @@ window.UNIVA_DATA = {
           "maximumHeightStatus": "verified",
           "accompanimentConditions": "verified",
           "operations": "unverified",
-          "preferenceProfile": "reference"
+          "preferenceProfile": "reference",
+          "durationSeconds": "verified"
         }
       },
       "otherConditionsChild": null,
@@ -4085,6 +8579,275 @@ window.UNIVA_DATA = {
         "status": "unverified",
         "checkedAt": null,
         "sources": []
+      },
+      "officialFeatures": {
+        "loudSound": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride-backdrop/"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "darkness": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride-backdrop/"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "flashingLights": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride-backdrop/"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "possibleWetness": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "waterEffect": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fire": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "fog": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidAcceleration": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride-backdrop/"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "acceleration": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidDrop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "descent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride-backdrop/"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "ascent": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride-backdrop/"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "rapidAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleAscent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "gentleDescent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidStop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "stop": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidRotation": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "turning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "rapidTurning": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "shaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "sidewaysShaking": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "tilting": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride-backdrop/"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "highSpeed": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride-backdrop/"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "slowMovement": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "backwardMotion": {
+          "state": "present",
+          "sourceUrls": [
+            "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride-backdrop/"
+          ],
+          "checkedAt": "2026-12-13",
+          "provenance": "user-provided-official-review"
+        },
+        "movingWalkway": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "userControlledMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "music": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scent": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "bubbles": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "largeHeightDifference": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "flyingPosture": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "simulatedFlight": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "screenMotion": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "heat": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "cold": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "scaryCharacters": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        },
+        "highPlace": {
+          "state": "unknown",
+          "sourceUrls": [],
+          "checkedAt": null,
+          "provenance": "unverified"
+        }
+      },
+      "durationSeconds": 180,
+      "durationEvidence": {
+        "state": "present",
+        "sourceUrls": [
+          "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride-backdrop/"
+        ],
+        "checkedAt": "2026-12-13",
+        "provenance": "user-provided-official-review"
       }
     }
   ],

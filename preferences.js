@@ -1,9 +1,10 @@
 /* 好みの順位と参考情報を身体条件の判定から分離する。 */
 (function(root) {
   'use strict';
+  const features = typeof module !== 'undefined' && module.exports ? require('./features.js') : root.UNIVA_FEATURES;
   const KEY = 'univa-kids.preferences.v1';
   const likes = [ ['speed','🚀 スピード'],['adventure','🧭 ぼうけん'],['characters','🌟 キャラクター'],['magic','🪄 まほう'],['dinosaurs','🦕 きょうりゅう'],['water','💧 みずあそび'],['funny','😄 おもしろい'],['music','🎵 おんがく'],['relaxed','🌿 のんびり'] ];
-  const dislikes = [ ['darkness','🌙 くらい ばしょ'],['sound','🔊 おおきな おと'],['height','🏔️ たかい ばしょ'],['speed','💨 はやい のりもの'],['fear','👻 こわい キャラクター'],['wetness','💦 みずに ぬれること'] ];
+  const dislikes = Object.entries(features.dislikeLabels);
   const levels = [['calm','🌿 のんびり たのしみたい'],['some','💛 すこし ドキドキしたい'],['lots','❤️ いっぱい ドキドキしたい'],['any','🌈 なんでも みてみたい']];
   const defaults = () => ({ likes: [], dislikes: [], intensity: 'any', dislikeAction: 'warn' });
   function validate(raw) {
@@ -27,14 +28,20 @@
     const profile = item.preferenceProfile || {};
     const matched = (profile.tags || []).filter(tag => preferences.likes.includes(tag.id) && (tag.basis === 'editorial' && tag.status === 'reference' || tag.basis === 'official' && tag.status === 'verified' && tag.checkedAt && tag.sources?.length));
     const warnings = [];
-    const unknown = dislikes.filter(([id])=>!confirmed(profile.features?.[id])).map(([id])=>id);
+    const unknown = [];
     let visible = true;
     for (const [id,label] of dislikes) {
       const field = profile.features?.[id];
-      if (preferences.dislikes.includes(id) && confirmed(field) && field.value >= 1) {
-        warnings.push(`${label.slice(label.indexOf(' ')+1)}が にがてな ひとは ちゅういしてね。`);
+      const states = (features.dislikeMap[id] || []).map(key=>features.get(item,key).state);
+      const canonical = !!item.officialFeatures;
+      const hit = canonical ? states.includes('present') : confirmed(field) && field.value >= 1;
+      const uncertain = canonical ? !hit && !states.every(state=>state==='absent') : !confirmed(field);
+      if (uncertain) unknown.push(id);
+      if (preferences.dislikes.includes(id) && hit) {
+        warnings.push(`${features.dislikeLabels[id]}：ちゅうい`);
         if (preferences.dislikeAction === 'hide') visible = false;
       }
+      if (id==='wetness' && preferences.dislikes.includes(id) && uncertain && features.get(item,'waterEffect').state==='present') warnings.push('💧 みずの えんしゅつ：ぬれるかは かくにん');
     }
     const strength = profile.intensity;
     if (!confirmed(strength)) unknown.push('intensity');

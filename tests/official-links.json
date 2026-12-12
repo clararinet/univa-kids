@@ -5,7 +5,7 @@
   },
   "donkey-kong": {
     "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/donkey-kong-country-ride",
-    "requirements": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction"
+    "requirements": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/donkey-kong-country-ride"
   },
   "yoshi": {
     "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/yoshis-adventure",
@@ -17,7 +17,7 @@
   },
   "minion-ice": {
     "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/freeze-ray-sliders/",
-    "requirements": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction"
+    "requirements": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/freeze-ray-sliders"
   },
   "hippogriff": {
     "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/flight-of-the-hippogriff",
@@ -29,42 +29,42 @@
   },
   "jaws": {
     "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/jaws/",
-    "requirements": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction"
+    "requirements": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/jaws"
   },
   "minion-mission": {
     "introduction": "https://www.usj.co.jp/web/ja/jp/",
-    "requirements": "https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction"
+    "requirements": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/illuminations-villain-con-minion-blast"
   },
   "forbidden-journey": {
     "introduction": "https://www.usj.co.jp/web/en/us/attractions/harry-potter-and-the-forbidden-journey",
-    "requirements": "https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction"
+    "requirements": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/harry-potter-and-the-forbidden-journey"
   },
   "flying-dinosaur": {
-    "introduction": "https://www.usj.co.jp/web/ja/jp/",
-    "requirements": "https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction"
+    "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/the-flying-dinosaur",
+    "requirements": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-dinosaur/"
   },
   "snoopy-ace": {
-    "introduction": "https://www.usj.co.jp/web/ja/jp/",
-    "requirements": "https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction"
+    "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/snoopys-flying-ace-adventure",
+    "requirements": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/snoopys-flying-ace-adventure"
   },
   "flying-snoopy": {
-    "introduction": "https://www.usj.co.jp/web/ja/jp/",
-    "requirements": "https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction"
+    "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/the-flying-snoopy",
+    "requirements": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-snoopy"
   },
   "cupcake-dream": {
-    "introduction": "https://www.usj.co.jp/web/ja/jp/",
-    "requirements": "https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction"
+    "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/hello-kittys-cupcake-dream",
+    "requirements": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hello-kittys-cupcake-dream"
   },
   "space-fantasy": {
     "introduction": "https://www.usj.co.jp/web/ja/jp/",
-    "requirements": "https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction"
+    "requirements": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/space-fantasy-the-ride"
   },
   "hollywood-dream": {
     "introduction": "https://www.usj.co.jp/web/ja/jp/",
-    "requirements": "https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction"
+    "requirements": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride"
   },
   "backdrop": {
-    "introduction": "https://www.usj.co.jp/web/ja/jp/",
-    "requirements": "https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction"
+    "introduction": "https://www.usj.co.jp/web/ja/jp/attractions/hollywood-dream-the-ride-backdrop/",
+    "requirements": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride-backdrop/"
   }
 }

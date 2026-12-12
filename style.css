@@ -850,3 +850,51 @@ footer a { color: #176ba9; display: inline-block; padding: 10px; text-decoration
 .feature-chips li { background: #e9f4ff; padding: 10px 14px; border-radius: 12px; }
 .facility-sources a { color: #176ba9; text-decoration: underline; display: inline-block; padding-block: 8px; }
 .facility-sources ul { padding-left: 20px; }
+
+/* Ver.0.6.3.1: 数字とアイコンを主役にする。 */
+.ride-grid { gap: 16px; }
+.ride-card .card-heading { display: flex; align-items: center; gap: 14px; padding: 16px 70px 0 16px; min-height: 112px; }
+.ride-card .ride-image { width: 80px; height: 80px; flex: 0 0 80px; border-radius: 12px; aspect-ratio: auto; }
+.ride-image img { object-fit: contain; }
+.ride-card .image-label, .detail-heading .image-label { position: absolute; bottom: 0; top: auto; left: 0; width: 100%; padding: 1px; font-size: 10px; text-align: center; border-radius: 0; }
+.ride-card .card-heading h2 { font-size: 20px; line-height: 1.55; margin: 0; overflow-wrap: anywhere; min-width: 0; }
+.ride-card .ride-card-body { padding: 12px 16px 16px; }
+.card-numbers, .number-cards { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+.card-numbers span, .number-cards span { font-size: 20px; font-weight: bold; background: #e9f4ff; border-radius: 12px; padding: 10px; }
+.companion-brief { font-size: 16px !important; margin: 6px 0 12px !important; }
+.card-features, .feature-chips { display: flex; flex-wrap: wrap; list-style: none; gap: 8px; padding: 0; margin: 8px 0 12px; }
+.card-features li, .feature-chips li { font-size: 16px; background: #f0f6fa; border-radius: 10px; padding: 8px 10px; }
+.ride-card .more-button { margin-top: auto; }
+.preference-info { font-size: 16px; margin-bottom: 8px; }
+.preference-info:empty { display: none; }
+.preference-warning { font-size: 16px; font-weight: bold; }
+.match-reason { padding: 6px 8px; font-size: 16px; }
+.detail-heading { display: flex; align-items: center; gap: 18px; padding: 0 24px; }
+.detail-heading .ride-image { width: 104px; height: 104px; flex: 0 0 104px; border-radius: 14px; aspect-ratio: auto; }
+.detail-heading h1 { font-size: 26px; line-height: 1.55; margin: 8px 0; overflow-wrap: anywhere; }
+.detail-heading > div:last-child { min-width: 0; }
+.detail-heading .ride-area { font-size: 16px !important; }
+.ride-detail .detail-star { min-height: 68px; }
+.ride-detail .short-intro { font-size: 18px; margin-bottom: 16px; }
+.number-cards span { font-size: 24px; }
+.condition-brief { font-size: 16px !important; margin-bottom: 12px !important; }
+.ride-detail .official-link { display: block; background: #167ac9; color: white; padding: 18px 20px; font-size: 22px; margin-top: 20px; }
+.parent-details { margin: 24px 0 12px; border: 1px solid #cddfe9; border-radius: 14px; }
+.parent-details summary, .more-features summary { cursor: pointer; padding: 14px 16px; min-height: 48px; font-size: 18px; font-weight: bold; color: #176ba9; }
+.parent-detail-content { padding: 0 18px 18px; font-size: 16px; }
+.parent-detail-content p { margin: 14px 0; }
+.parent-detail-content .official-name, .parent-detail-content .facility-sources { font-size: 16px !important; }
+.more-features { margin: 10px 0; }
+summary:focus-visible { outline: 3px solid #174d91; outline-offset: 3px; }
+@media (max-width: 600px) {
+ .ride-card .card-heading { gap: 10px; padding-left: 12px; }
+ .detail-heading { padding: 0 18px; gap: 12px; }
+ .detail-heading .ride-image { width: 88px; height: 88px; flex-basis: 88px; }
+ .detail-heading h1 { font-size: 22px; }
+ .ride-card .card-heading h2 { font-size: 19px; }
+}
+.ride-image .image-fallback { visibility: hidden; }
+.ride-image.image-failed .image-fallback { visibility: visible; }
+.card-heading .image-fallback small, .detail-heading .image-fallback small { display: none; }
+.ride-card .image-label { white-space: nowrap; letter-spacing: -1px; }
+footer a { min-height: 44px; }

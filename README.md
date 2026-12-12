@@ -1,16 +1,16 @@
-# ユニバきっず Ver.0.6.3
+# ユニバきっず Ver.0.6.3.1
 
 子どもの身体条件や好みに応じて施設を探せる、非公式の子ども専用ポータルです。公式サイトの再現や旅行日程・巡回順の管理を目的としません。写真を収集・転載せず、公式紹介ページへの直接リンクを使います。
 
-## 今回の変更
+## Ver.0.6.3から維持する基本仕様
 
-- 修正済み `feat/univa-kids-v0.6.2.1`（`4716dda`）を起点に `feat/univa-kids-v0.6.3` で開発。
+- 修正済み `feat/univa-kids-v0.6.3`（`8e069c4`）を起点に `feat/univa-kids-v0.6.3.1` で開発。
 - ユーザー提供の公式身長制限一覧の登録範囲を基準に、既存8件＋新規9件の17施設を登録。
 - 既存8施設のID・実機確認済み公式紹介URLを維持。検索・お気に入り・好み・保護者設定の保存キーと保存形式も維持。
 - 他5カテゴリーのデータと図鑑機能は変更しない。mainとGitHub Pages設定も変更しない。
 - 新規9施設は共通の自作SVGを使用。「イメージ イラスト」と表示し、画像失敗時の代替表示とクレジットを維持。
 
-## 情報の出典・調査日の扱い
+## Ver.0.6.3時点の出典（今回の補完は後述）
 
 今回の根拠はユーザーから提供された公式調査情報です。**提供調査日：2026-12-13**。作業環境の現在日付2026-12-12より後であるため、本環境で実際に確認した日とは扱いません。各レコードにも提供情報であることを記録しています。既存情報の出典と確認日は残しています。
 
@@ -85,7 +85,7 @@
 
 一致タグ1件につき1点で並べ替え、同点は登録順を維持します。身体条件で非表示の施設は、好みに一致しても戻しません。お気に入りは非表示時もIDを保持し、条件が戻れば再表示します。
 
-## スキーマと未確認データ
+## Ver.0.6.3時点のスキーマと確認範囲（今回の補完は後述）
 
 既存フィールドを維持し、以下を追加・拡張しました。
 
@@ -134,7 +134,7 @@
 
 全17件の営業状態・開催開始/終了日は未確認です。来園日の営業を保証しません。未確認の営業施設を含める/除外する保護者設定を維持。今後の恒常/期間限定/休止/終了は、根拠付き確認済みデータだけを判定に使い、確認済み開催期間がある場合にだけ来園日との範囲比較を行います。未確認を恒常営業と扱いません。
 
-## 公式URLと未確認時の導線
+## Ver.0.6.3時点のURL（現在の未確認一覧は後述）
 
 既存8施設の紹介URLは変更していません（Ver.0.6.2.1はユーザーによるSafari実機確認済み）。新規9施設の状態は次のとおりです。
 
@@ -172,7 +172,7 @@ python3 -m http.server 3000
 
 個人設定・検索語をURLや外部サーバーへ送信しません。保存不能でもページ内で継続し通知します。設定別リセットは他の保存キーを削除しません。公開コードの初期値は個人情報未設定です。
 
-## テスト結果
+## Ver.0.6.3の件数回帰基準
 
 `tests/rides063.cjs` は営業・好み・検索・その他条件を適用しない、身長と付き添いの単独検査です。
 
@@ -216,3 +216,116 @@ CHROMIUM_PATH=/usr/bin/chromium node tests/cache.cjs
 - JavaScript構文検査と差分空白検査も成功。全テスト成功、横スクロール・JavaScript例外なし。
 
 本版のSafari実機・公開後の配信確認は未実施です。公式サイトへの接続制限により新規資料の現地再確認も未実施。特徴と個別URLの根拠を増やすこと、営業情報の確認、実機検証が継続課題です。写真取得・転載、他カテゴリーの本格登録、図鑑印刷は今回実装しません。
+
+## Ver.0.6.3.1：データ補完と数字・アイコン中心のUI
+
+### 提供情報とCodexの確認範囲
+
+調査日 **2026-12-13** の、ChatGPT側で取得した公式個別ページを整理した**ユーザー提供情報**を採用した。これは本開発環境で独立取得した情報ではない。環境の日付2026-12-12より後の提供日付であり、Codexが実際に確認した日とは区別する。
+
+[公式身長制限一覧](https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction)、[ライダーズガイドPDF候補](https://www.usj.co.jp/tridiondata/usj/ja/jp/files/documents/usj-pdf-riders-guide.pdf)、[ジョーズ利用基準](https://www.usj.co.jp/web/ja/jp/service-guide/safe/jaws)にHEAD接続を試みたが、すべてプロキシのCONNECT 403で取得できなかった。ライダーズガイドPDFはChatGPT側でも未取得で、本実装の根拠に使用していない。写真・動画の取得や転載も行っていない。
+
+### 公式特徴の3値管理
+
+`features.js` に共通feature IDと表示ラベルを定義。施設ごとの `officialFeatures[id]` は `{state, sourceUrls, checkedAt, provenance}` を持つ。
+
+- `present`: 根拠付きで存在を確認した提供情報。
+- `absent`: 明示的な不在の根拠がある場合のみ使用。現在の実データには使用していない。
+- `unknown`: 未記載/未確認。falseや「安全」に変換しない。
+
+確認できた16施設に特徴を登録し、マリオカートは新たな特徴を追加していない。既存の根拠付きデータは保持し、旧 `characteristics`/`specialEffects`/`preferenceProfile` も互換用に残す。子ども向け表示と苦手判定の主データは `officialFeatures` に統一した。旧根拠を保持した特徴には `retained-prior-evidence` を記録して今回の再確認と区別する。たとえばフォービドゥンの既存の映像連動・熱風・冷気は保持する。
+
+加速と急加速、通常下降と急降下、通常上昇と急上昇、水の演出と水濡れの可能性を別IDにした。高い場所と上昇は同一視しない。怖さと刺激の強さは、根拠不足のため引き続き未確認。
+
+苦手判定の対応：暗さ→`darkness`、大音量→`loudSound`、速さ→`highSpeed`/`rapidAcceleration`、水濡れ→`possibleWetness`。高い場所は `highPlace`/`largeHeightDifference` を使用し、`ascent` だけでは除外しない。`scaryCharacters` は主観で埋めない。確認済みの苦手特徴は注意または非表示にし、注意はカードの3特徴・詳細の6特徴とは別に常時表示する。
+
+`waterEffect`だけのジュラシック等を水濡れ確定として除外しない。水濡れが苦手な場合は確認を促す注意を出して候補に残す。ジョーズとミニオン・アイスは `possibleWetness` が確認済みのため設定に応じて注意/非表示となる。好きなタグの独自参考分類と、公式特徴・刺激評価は分離したまま。
+
+### 所要時間と今回の個別出典
+
+`durationSeconds` を内部の標準値にし、90秒は「90びょう」、整数分は「7ふん」等と表示。待ち時間ではない。既存 `durationMinutes` は互換用に維持する。
+
+マリオカートの現行データには所要時間が未登録だったため、今回の「約5分・既存値」は `durationLegacyCandidateSeconds:300` として保留し、確認済みに格上げしていない。子ども画面は「⏱️ ？」、保護者欄に既存候補値と未再確認の説明を表示する。最低/単独/上限身長は今回すべて既存の数値を維持し、「既存値維持」を新規確認済みへ格上げしていない。
+
+| ID | 表示時間 | 今回の利用基準出典 |
+| --- | --- | --- |
+| mario-kart | 未確認（既存候補5分） | 再取得なし・既存URL維持 |
+| donkey-kong | 約2分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/donkey-kong-country-ride |
+| yoshi | 約5分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/yoshis-adventure |
+| minion-ride | 約25分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem |
+| minion-ice | 約90秒 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/freeze-ray-sliders |
+| hippogriff | 約2分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/flight-of-the-hippogriff |
+| jurassic-park | 約7分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/jurassic-park-the-ride |
+| jaws | 約7分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/jaws |
+| minion-mission | 約7分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/illuminations-villain-con-minion-blast |
+| forbidden-journey | 約5分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/harry-potter-and-the-forbidden-journey |
+| flying-dinosaur | 約3分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-dinosaur/ |
+| snoopy-ace | 約1分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/snoopys-flying-ace-adventure |
+| flying-snoopy | 約2分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-snoopy |
+| cupcake-dream | 約2分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/hello-kittys-cupcake-dream |
+| space-fantasy | 約10分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/space-fantasy-the-ride |
+| hollywood-dream | 約3分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride |
+| backdrop | 約3分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride-backdrop/ |
+
+
+### 未確認の個別紹介URL
+
+| ID | 紹介URL | 動作 |
+| --- | --- | --- |
+| minion-mission | null・今回未再確認 | 公式トップで探す |
+| space-fantasy | null・通常版の紹介/営業は未再確認 | 公式トップで探す |
+| hollywood-dream | null・今回未再確認 | 公式トップで探す |
+
+他の14施設は根拠付き紹介URLを登録。既存8施設の実機確認済みURLは末尾スラッシュや`index.html`も含め変更していない。今回提供された新規紹介URLを補完し、個別利用基準は17施設すべてに登録済み。紹介・利用基準は別項目を維持する。
+
+### コンパクトUIとアクセシビリティ
+
+- 一覧は80pxのイメージイラスト、子ども向け名、時間/身長の数字、近くに付き添い条件、最大3特徴、星、詳細リンクのみ。紹介文や未確認の長文を繰り返さない。
+- 詳細は88〜104pxのイラストと名称、短い紹介1文、数字カード、付き添い、特徴6個、青い「📷 しゃしんを みる」、保護者欄の順。紹介URL未確認なら「こうしきサイトで さがす」。
+- 特徴7個目以降は「ほかの とくちょう」のネイティブ`details/summary`で展開。苦手注意は別領域に出し、閉じた詳細や3/6個の枠内だけに隠さない。
+- 確認済み特徴0件のマリオカートは空の特徴欄を出さず、短い共通確認案内を残す。記載なしを安全と判断しない。
+- 保護者欄は初期状態で閉じ、正式名称、詳しい身長/付き添い定義、姿勢等の条件、未確認特徴、公式利用基準リンク、出典・日付、参考分類、営業未確認、クレジットを格納。
+- 同じ名前を通常画面で重複表示しない。アイコンだけに頼らず短いラベルを併記。本文は16〜18px、数字・タイトルは大きくし、文字を縮めて詰め込まない。
+- 星52px、選択/要約/ボタンは44px以上を目安とし、キーボード・フォーカス表示に対応。ネイティブ折りたたみが開閉状態を支援技術に伝える。
+- 122cm未満の付き添いと122cmちょうどの単独基準を区別。最低身長と単独身長が同じ施設は、その最低身長からを表示。どの場合も他の利用基準の確認導線を残す。
+
+### 比較スクリーンショット
+
+| 画面 | Ver.0.6.3 | Ver.0.6.3.1 |
+| --- | --- | --- |
+| iPhone相当390×844・ジョーズ | [変更前](docs/screenshots/before-jaws.png) | [変更後](docs/screenshots/after-jaws.png) |
+| iPad横相当1024×768・一覧 | [変更前](docs/screenshots/before-list.png) | [変更後](docs/screenshots/after-list.png) |
+
+スクリーンショットはテスト用の未設定状態で撮影し、実利用者の情報を含まない。実写真は取得・転載していない。
+
+### Ver.0.6.3.1の検証結果
+
+```sh
+node tests/compact.cjs
+node tests/rides063.cjs
+node tests/data.cjs
+node tests/settings.cjs
+node tests/preferences.cjs
+node tests/discovery.cjs
+node tests/images.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/compact-browser.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/browser.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/preferences-browser.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/discovery-browser.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/official-links-browser.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/settings-browser.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/images-browser.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/cache.cjs
+```
+
+すべて成功。17ID、既存8紹介URL、身長数値、他5カテゴリーのデータ不変を照合。16施設の根拠付き特徴、マリオカートの未確認維持、ジョーズ/ミニオンの暗さ・音・水濡れ、演出と濡れの区別、unknownの保持を検査した。
+
+身長単独の件数は92cm+付き添い8件、111.1cm+付き添い13件、111.1cm単独0件、122cm単独14件、132cm単独17件。195/198cmの上限と小数境界も維持。これらは既存表の回帰確認であり、公式条件の独立検証ではない。
+
+確認済み特徴の増加により、暗所・大音量が苦手で「非表示」の場合は未設定身長の17候補から10候補になる。水濡れの非表示はジョーズ/ミニオン・アイスが対象で、水演出だけのジュラシックは注意を付けて残る。好きタグの安定順位、検索・お気に入り・直接詳細にも同じ判定を適用する。
+
+768×1024、1024×768、820×1180、1180×820、390×844、320×568で17詳細を検証。コンパクト画像の寸法、カード3/詳細6特徴、保護者閉状態、キーボード開閉、枠外の苦手注意、画像失敗時代替、横スクロールなし・JavaScript例外なしを確認した。実クリックの別タブ検証は外部応答をモックしており、外部ページの表示確認ではない。
+
+Ver.0.6.3のHTTPキャッシュを残した更新でも、身長設定・好み・お気に入りを維持。保存キーと保存形式は変更していない。フッターと全CSS/JavaScriptのURLはVer.0.6.3.1へ更新。キャッシュ検証には旧コミット`8e069c4`の履歴が必要。
+
+構文/差分空白検査も成功。本版のSafari実機、外部ページ本体の再取得、通常版スペース・ファンタジー等の営業確認は未実施。通常版の特徴を期間限定XRライド等へ自動流用しない。main・既存ブランチ・GitHub Pages設定は変更していない。

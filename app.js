@@ -3,6 +3,7 @@
   const { categories, samples, attractions } = window.UNIVA_DATA;
   const settingsApi = window.UNIVA_SETTINGS;
   const storage = () => window.localStorage;
+  const featureApi = window.UNIVA_FEATURES;
   const discovery = window.UNIVA_DISCOVERY;
   const validIds = attractions.map(item => item.id);
   const favoriteLoaded = discovery.load(storage, validIds);
@@ -78,8 +79,7 @@
 
     return `<div class="inner">${back()}
       <section class="list-header blue"><span class="icon" aria-hidden="true">🎢</span><p class="eyebrow">たんけんして みよう</p><h1>のりもの</h1><p>きになる ものを もっと みよう！</p></section>
-      <aside class="notice"><strong>どんな のりものが あるかな？</strong><p>がぞうは イメージです。ほんとうの しゃしんでは ありません。</p></aside>
-      <p class="filter-note">${settings.height === null ? 'しんちょうの しぼりこみは みせっていです。' : 'おうちの ひとの せっていで ひょうじしています。'} のれるかどうかは おうちの ひとと かくにんしてね。</p>
+      ${filterNote()}
       ${shown.length === 0 ? '<section class="empty-state"><h2>いまの せっていでは みつからなかったよ</h2><p>おうちの ひとと せっていを かくにんしてね。</p><a class="back" href="#parents">おうちの ひとへ →</a></section>' : ''}
       ${cards(shown.map(row => row.item))}</div>`;
   }
@@ -87,11 +87,28 @@
     const selected = favoriteIds.has(item.id);
     return `<button type="button" class="favorite-star" data-favorite="${escapeHtml(item.id)}" aria-pressed="${selected}" aria-label="${escapeHtml(item.childName)}を おきにいり${selected ? 'から はずす' : 'に いれる'}">${selected ? '★' : '☆'}</button>`;
   }
+  function timeLabel(item) {
+    const seconds = item.durationSeconds;
+    if (seconds == null) return '⏱️ ？';
+    return '⏱️ ' + (seconds % 60 === 0 ? `${seconds/60}ふん` : `${seconds}びょう`);
+  }
+  function heightLabel(item) {
+    return item.minimumHeightStatus === 'none' ? '📏 せいげんなし' : item.minimumHeightStatus === 'restricted' ? `📏 ${item.minimumHeightCm}cm〜` : '📏 ？';
+  }
+  function companionLabel(item) {
+    if (item.unaccompaniedHeightCm == null) return '👥 つきそいを かくにん';
+    if (item.minimumHeightStatus==='restricted' && item.minimumHeightCm>=item.unaccompaniedHeightCm) return `👤 ${item.unaccompaniedHeightCm}cm〜`;
+    return `👥 ${item.unaccompaniedHeightCm}cmみまんは つきそい`;
+  }
+  function chips(ids, className='feature-chips') {
+    if (!ids.length) return '';
+    return `<ul class="${className}">${ids.map(id=>`<li>${escapeHtml(featureApi.labels[id])}</li>`).join('')}</ul>`;
+  }
   function cards(items) {
     items = preferenceApi.rank(items, preferences);
     return `<div class="ride-grid">${items.map(item => `<article class="ride-card">
-      <a class="card-link" href="#attraction/${encodeURIComponent(item.id)}">${imageView(item)}
-      <div class="ride-card-body"><span class="sample-tag">のりもの</span><h2>${childTitle(item.childName)}</h2><p>${escapeHtml(item.shortDescription)}</p>${preferenceInfo(item)}<span class="more-button">もっと みる <span aria-hidden="true">→</span></span></div></a>${star(item)}</article>`).join('')}</div>`;
+      <a class="card-link" href="#attraction/${encodeURIComponent(item.id)}"><div class="card-heading">${imageView(item)}<h2>${childTitle(item.childName)}</h2></div>
+      <div class="ride-card-body"><div class="card-numbers"><span>${timeLabel(item)}</span><span>${heightLabel(item)}</span></div><p class="companion-brief">${companionLabel(item)}</p>${chips(featureApi.present(item).slice(0,3),'card-features')}${preferenceInfo(item)}<span class="more-button">もっと みる <span aria-hidden="true">→</span></span></div></a>${star(item)}</article>`).join('')}</div>`;
   }
   function searchForm() {
     return `<form id="search-form" class="search"><label class="sr-only" for="query">しらべたい ことば</label><span aria-hidden="true">⌕</span><input id="query" type="search" value="${escapeHtml(searchQuery)}" placeholder="しらべたい ことばを いれてね" autocomplete="off"><button type="submit">さがす <span aria-hidden="true">→</span></button></form>`;
@@ -100,7 +117,7 @@
     return `<div class="suggestions" aria-label="おすすめの ことば">${window.UNIVA_DATA.searchSuggestions.map(word => `<button type="button" data-keyword="${escapeHtml(word)}">${escapeHtml(word)}</button>`).join('')}</div>`;
   }
   function filterNote() {
-    return `<p class="filter-note">${settings.height === null ? 'しんちょうの しぼりこみは みせっていです。' : 'おうちの ひとの せっていで ひょうじしています。'} のれるかどうかは おうちの ひとと かくにんしてね。</p>`;
+    return `<p class="filter-note">${settings.height===null?'📏 しんちょうは みせってい。 ':''}👪 とくちょう・きまりは おうちの ひとと かくにん</p>`;
   }
   function searchPage() {
     const found = discovery.search(attractions, searchQuery).filter(item => eligible(item));
@@ -140,12 +157,12 @@
     }
   }
   function featureInfo(item) {
-    const labels = {sound:'🔊 おおきな おと',darkness:'🌑 くらい ところ',strobe:'⚡ ピカピカ ひかる',water:'💦 みずの とくしゅこうか',heat:'🔥 あつい かぜ',cold:'❄️ つめたい かぜ',drop:'🎢 きゅうに おちる',acceleration:'💨 きゅうに はやくなる',rotation:'🌀 ぐるぐる まわる','sudden-stop':'✋ きゅうに とまる',fog:'☁️ けむりや きり',slow:'🐢 ゆっくり うごく','gentle-slopes':'🌿 ゆるやかな のぼり おり',curves:'↪️ カーブが ある','screen-motion':'🎞️ えいぞうに あわせて うごく',tilt:'↗️ かたむく',ascent:'⬆️ のぼる'};
-    const known = [...(item.characteristics || []), ...(item.specialEffects || [])].filter(f=>f.status==='verified' && f.basis==='official' && f.value===true && f.checkedAt && f.sources?.length);
-    return `<section class="feature-section"><h2>のりものの とくちょう</h2>${known.length ? '<ul class="feature-chips">'+known.map(f=>`<li>${escapeHtml(labels[f.id] || f.id)}</li>`).join('')+'</ul>' : '<p>まだ わからないよ。</p>'}${known.some(f=>f.id==='water')?'<p>みずの とくしゅこうかが あるよ。かならず ぬれるとは かぎらないよ。</p>':''}<p>かいていない とくちょうは、まだ わからないよ。</p></section>`;
+    const known = featureApi.present(item);
+    if (!known.length) return '';
+    return `<section class="feature-section"><h2>とくちょう</h2>${chips(known.slice(0,6))}${known.length>6?`<details class="more-features"><summary>ほかの とくちょう（${known.length-6}）</summary>${chips(known.slice(6))}</details>`:''}</section>`;
   }
   function sourceInfo(item) {
-    return `<section class="facility-sources"><h2>保護者向け：正式名称と出典</h2><p>${escapeHtml(item.officialName)}</p><ul>${item.sources.map(source=>`<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)}</a>（${escapeHtml(source.checkedAt)}）</li>`).join('')}</ul><p>ユーザー提供の確認情報です。身長条件だけで利用可能とは断定できず、来園日の営業も保証しません。</p></section>`;
+    return `<section class="facility-sources"><h2>出典・確認日</h2><ul>${item.sources.map(source=>`<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)}</a>（${escapeHtml(source.checkedAt)}）</li>`).join('')}</ul><p>ユーザー提供の確認情報です。身長条件だけで利用可能とは断定できず、来園日の営業も保証しません。</p></section>`;
   }
   function heightText(item) {
     if (item.minimumHeightStatus === 'none') return 'しんちょうの いちばん ちいさい きまりは ないよ';
@@ -156,37 +173,36 @@
   }
   function detail(item) {
     if (!eligible(item)) return hiddenDetail();
-    const linkLabels = {
-      introduction: 'こうしき のりものの しょうかい',
-      safety: 'こうしき りようの きまり',
-      height: 'こうしき しんちょうの きまり'
-    };
-    const accompaniment = item.accompanimentConditions;
+    const intro = item.officialLinks.introduction;
+    const requirements = item.officialLinks.requirements;
+    const unknown = Object.keys(featureApi.labels).filter(id=>featureApi.get(item,id).state==='unknown');
     return `<div class="inner">${back()}<article class="ride-detail">
-      ${imageView(item)}<div class="detail-star">${star(item)}</div><div class="ride-card-body">
-        <p class="ride-area">${escapeHtml(item.area)}</p>
-        <h1>${childTitle(item.childName)}</h1><p class="official-name">せいしきな なまえ：${escapeHtml(item.officialName)}</p><p>${escapeHtml(item.shortDescription)}</p>
-        ${preferenceInfo(item)}${featureInfo(item)}<dl class="ride-facts">
-          <div><dt>しんちょう</dt><dd>${heightText(item)}${item.maximumHeightCm !== null ? `<br>${item.maximumHeightCm}cm いか` : ''}</dd></div>
-          <div><dt>つきそい</dt><dd>${accompaniment?.requiredBelowHeightCm != null ? `${accompaniment.requiredBelowHeightCm}cmより ちいさい ひとは、${item.minimumHeightStatus === 'restricted' && item.minimumHeightCm >= item.unaccompaniedHeightCm ? 'つきそいの ひとが いても のれないよ。' : 'つきそいの ひとと いっしょに のってね。'}` : 'まだ かくにんできていないよ'}${item.unaccompaniedHeightCm !== null ? `<br>${item.unaccompaniedHeightCm}cm いじょうは、しんちょうの きまりでは ひとりで のれるよ。` : ''}</dd></div>
-          ${item.otherConditions ? `<div><dt>そのほかの じょうけん</dt><dd>${escapeHtml(item.otherConditionsChild || item.otherConditions)}</dd></div>` : ''}
-          ${item.durationMinutes !== null ? `<div><dt>かかる じかん</dt><dd>${item.durationIsApproximate ? 'やく ' : ''}${item.durationMinutes}ふん</dd></div>` : ''}
-          ${item.motionFeatures ? `<div><dt>うごきの とくちょう</dt><dd>${(item.motionFeaturesChild || item.motionFeatures).map(escapeHtml).join('・')}</dd></div>` : ''}
-        </dl>
-        <aside class="notice"><strong>おうちの ひとと かくにんしてね</strong><p>しんちょうだけで のれるとは かぎりません。<br>ほかの りようじょうけんも こうしきサイトで かくにんしてね。</p></aside>
-        <div class="official-actions"><a class="official-link" href="${escapeHtml((item.officialLinks.introduction?.url || 'https://www.usj.co.jp/web/ja/jp/'))}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📷</span> ${item.officialLinks.introduction ? 'こうしきサイトで もっと みる' : 'USJの こうしきサイトで さがす'}<small>しゃしんや のりものの ようすを みてみよう！</small><small>${item.officialLinks.introduction ? linkLabels.introduction : 'こべつの しょうかいページは みかくにんです'}・あたらしい タブで ひらく ↗</small></a>
-        <a class="requirements-link" href="${escapeHtml((item.officialLinks.requirements?.url || 'https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction'))}" target="_blank" rel="noopener noreferrer">りようじょうけんを かくにんする<small>おうちの ひとと いっしょに</small><small>${linkLabels[(item.officialLinks.requirements?.kind || 'height')]}・あたらしい タブで ひらく ↗</small></a></div>
-        <p class="checked-date">じょうほうを かくにんした ひ：${escapeHtml(item.informationCheckedAt)}（こうしきサイトの かくにんじょうほう）</p>
-        ${sourceInfo(item)}${imageCredit(item)}<p><a class="back" href="#credits">がぞうの クレジットいちらん →</a></p>
-        <a class="more-button" href="#category/rides">← のりものの いちらんへ</a>
+      <div class="detail-star">${star(item)}</div><div class="detail-heading">${imageView(item)}<div><p class="ride-area">${escapeHtml(item.area)}</p><h1>${childTitle(item.childName)}</h1></div></div>
+      <div class="ride-card-body"><p class="short-intro">${escapeHtml(item.shortDescription)}</p>
+        <div class="number-cards"><span>${timeLabel(item)}</span><span>${heightLabel(item)}</span>${item.maximumHeightCm!=null?`<span>📏 〜${item.maximumHeightCm}cm</span>`:''}</div><p class="companion-brief">${companionLabel(item)}</p>
+        <p class="condition-brief">👪 ほかの きまりも かくにん</p>${preferenceInfo(item)}${featureInfo(item)}
+        <a class="official-link" href="${escapeHtml(intro?.url || 'https://www.usj.co.jp/web/ja/jp/')}" target="_blank" rel="noopener noreferrer">📷 ${intro?'しゃしんを みる':'こうしきサイトで さがす'}<small>こうしきサイト・あたらしい タブ ↗</small></a>
+        <details class="parent-details"><summary>おうちの ひとへ</summary><div class="parent-detail-content">
+          <p class="official-name">正式名称：${escapeHtml(item.officialName)}</p>
+          <dl class="ride-facts"><div><dt>身長条件</dt><dd>${heightText(item)}${item.maximumHeightCm!==null?` ／ ${item.maximumHeightCm}cm以下`:''}</dd></div>
+          <div><dt>付き添い条件</dt><dd>${item.unaccompaniedHeightCm}cm未満は付き添いが必要です。${item.unaccompaniedHeightCm}cmちょうどから身長条件上は単独利用の基準です。最低身長未満では付き添いがいても利用できません。</dd></div>
+          <div><dt>付き添い者の定義</dt><dd>精神的・身体的に健康な中学生以上で、施設の利用基準を満たす方。</dd></div>
+          <div><dt>その他の条件</dt><dd>${escapeHtml(item.otherConditions || '個別の健康・身体条件は公式利用基準で確認してください。')}</dd></div>
+          <div><dt>所要時間</dt><dd>${item.durationSeconds==null?'未確認（今回提供のマリオカート約5分は既存候補値として保留）':`約${item.durationSeconds}秒。公式のアトラクション所要時間で、待ち時間ではありません。`}</dd></div></dl>
+          <p>身長だけで利用可能とは断定できません。営業状態・来園日の営業は未確認です。</p>
+          <p>好きタグは独自の参考分類で、公式な刺激評価ではありません。刺激の強さは未確認です。</p>
+          <p>未確認の特徴：${unknown.map(id=>escapeHtml(featureApi.labels[id])).join('、')}。記載がないことを「存在しない」とは扱いません。</p>
+          ${featureApi.get(item,'waterEffect').state==='present'?'<p>水の特殊効果だけで水濡れが確定とは判定しません。</p>':''}
+          <a class="requirements-link" href="${escapeHtml(requirements?.url || 'https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction')}" target="_blank" rel="noopener noreferrer">りようじょうけんを かくにんする<small>おうちの ひとと いっしょに・${requirements?'個別利用基準':'身長制限一覧'} ↗</small></a>
+          ${sourceInfo(item)}${imageCredit(item)}<a class="back" href="#credits">がぞうの クレジットいちらん →</a>
+        </div></details>
+        <a class="back" href="#category/rides">← のりものの いちらんへ</a>
       </div></article></div>`;
   }
   function preferenceInfo(item) {
     const result = preferenceApi.evaluate(item, preferences);
     const matched = result.matched.map(tag => preferenceApi.likes.find(([id]) => id === tag.id)?.[1]).filter(Boolean);
-    return `<div class="preference-info">${matched.length ? `<p class="match-reason">${matched.map(escapeHtml).join('・')}が すきな きみに！<small>さんこうの ぶんるいだよ</small></p>` : ''}
-      ${result.warnings.map(text => `<p class="preference-warning">${escapeHtml(text)}</p>`).join('')}
-      ${result.unknown.length ? '<p class="feature-unknown">くらさ・おと・こわさなどは、まだ わからないよ。にがてなものが ないとは かぎらないよ。</p>' : ''}</div>`;
+    return `<div class="preference-info">${matched.length?`<p class="match-reason">${matched.map(escapeHtml).join('・')}（さんこう）</p>`:''}${result.warnings.map(text=>`<p class="preference-warning">⚠️ ${escapeHtml(text)}</p>`).join('')}</div>`;
   }
   function preferencesPage() {
     const choices = (name, options, selected) => options.map(([id,label]) => `<label class="preference-choice"><input type="checkbox" name="${name}" value="${id}"${selected.includes(id) ? ' checked' : ''}>${label}</label>`).join('');
@@ -196,7 +212,7 @@
       <fieldset><legend>💭 にがてなこと</legend><div class="preference-choices">${choices('dislikes',preferenceApi.dislikes,preferences.dislikes)}</div></fieldset>
       <fieldset><legend>にがてな とくちょうが わかっている とき</legend>${[['warn','ちゅういを つけて みる'],['hide','ひょうじしない']].map(([id,label])=>`<label class="preference-choice"><input type="radio" name="dislikeAction" value="${id}"${preferences.dislikeAction===id?' checked':''}>${label}</label>`).join('')}</fieldset>
       <fieldset><legend>💛 どのくらい ドキドキしたい？</legend>${preferenceApi.levels.map(([id,label])=>`<label class="preference-choice"><input type="radio" name="intensity" value="${id}"${preferences.intensity===id?' checked':''}>${label}</label>`).join('')}</fieldset>
-      <p class="notice">すきなことの ぶんるいは さんこうだよ。くらさ・おと・たかさ・はやさ・こわさ・みずぬれ・ドキドキの つよさは まだ かくにんちゅう。わからないものは のこして、しらせるよ。あんぜんの やくそくでは ないよ。</p>
+      <p class="notice">すきなことは さんこうだよ。わからない とくちょうは、おうちの ひとと かくにんしてね。</p>
       <div class="settings-actions"><button class="more-button" type="submit">このみを ほぞんする</button><button id="reset-preferences" type="button">このみだけ リセットする</button></div></form>
       <a class="back" href="#category/rides">のりものを みる →</a><p>このみは この ブラウザだけに ほぞんするよ。</p></section></div>`;
   }
@@ -229,7 +245,7 @@
       ${hidden.length ? '<ul>' + hidden.map(({item, result}) => `<li><strong>${escapeHtml(item.officialName)}</strong><ul>${result.reasons.map(reason => `<li>${escapeHtml(reason)}</li>`).join('')}</ul></li>`).join('') + '</ul>' : '<p>非表示の施設はありません。</p>'}
       <div id="hidden-favorites">${hiddenFavorites()}</div><h2>利用条件・営業状況が未確認の施設</h2>
       <ul>${rows.map(({item, result}) => `<li><strong>${escapeHtml(item.officialName)}</strong><p>${result.unknown.map(escapeHtml).join(' ')}</p></li>`).join('')}</ul>
-      <p>ユーザー提供の調査日：2026-12-13。提供された公式確認情報を使用しています。年齢条件・付き添い者の追加条件・暗さ・音・刺激・営業状況などは未確認です。最新の利用条件は各詳細の公式リンクで確認してください。</p>
+      <p>ユーザー提供の調査日：2026-12-13。提供された公式確認情報を使用しています。年齢条件・刺激の強さ・営業状況は未確認です。個別の確認済み特徴・未確認特徴は各詳細に記載しています。最新の利用条件は各詳細の公式リンクで確認してください。</p>
       </section><a class="back" href="#category/rides">のりものの いちらんへ →</a></section></div>`;
   }
   function missingDetail() {
@@ -264,6 +280,7 @@
     if (event.target instanceof HTMLImageElement) {
       event.target.hidden = true;
       event.target.parentElement.querySelector('.image-fallback').removeAttribute('aria-hidden');
+      event.target.parentElement.classList.add('image-failed');
     }
   }, true);
   main.addEventListener('submit', event => {
