@@ -41,7 +41,7 @@ const assert=require('node:assert/strict');
      await page.getByRole('link',{name:'← のりものの いちらんへ'}).click();await page.locator('.ride-grid').first().waitFor();
     }
     if(width===1024||width===390)await page.screenshot({path:`${process.env.TMPDIR || "/tmp"}/univa-v03-${width}.png`,fullPage:true});
-   }else assert.equal(await page.locator('.ride-card').count(),({shows:3,events:8,food:13,shops:7,areas:10})[id]);
+   }else assert.equal(await page.locator('.ride-card').count(),({shows:5,events:8,food:44,shops:11,areas:10})[id]);
    await page.locator('.back[href="#home"]').click();await page.locator('.categories').waitFor();
   }
   for(const [selector,hash] of [['.favorites','favorites'],['.parent-link','parents']]){

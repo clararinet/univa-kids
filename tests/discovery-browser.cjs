@@ -8,14 +8,14 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
  const star=p.locator('[data-favorite="mario-kart"]');
  await search('');assert.ok((await p.locator('main').innerText()).includes('しらべたい ことばを いれてね！'));
  await search('ないことば');assert.equal(await p.locator('.ride-card').count(),0);
- for(const query of ['まりお','マリオ','ﾏﾘｵ',' ま り お ']){await search(query);assert.equal(await p.locator('.ride-card').count(),4);}
+ for(const query of ['まりお','マリオ','ﾏﾘｵ',' ま り お ']){await search(query);assert.equal(await p.locator('.ride-card').count(),22);}
  await go('home');await p.locator('[data-keyword="さめ"]').click();await p.locator('.search-page').waitFor();assert.equal(await p.locator('.ride-card').count(),2);
  await search('まりお');await star.click();assert.equal(new URL(p.url()).hash,'#search');assert.equal(await star.getAttribute('aria-pressed'),'true');assert.ok((await p.locator('#toast').innerText()).includes('おきにいりに いれたよ！'));
  await go('attraction/mario-kart');assert.equal(await star.getAttribute('aria-pressed'),'true');
  await go('category/rides');assert.equal(await star.getAttribute('aria-pressed'),'true');
  await go('favorites');assert.equal(await p.locator('.ride-card').count(),1);await p.reload();assert.equal(await p.locator('.ride-card').count(),1);
  await go('parents');await p.locator('#height').fill('100');await p.locator('#accompanied').check();await p.getByRole('button',{name:'設定を保存・変更する'}).click();assert.ok((await p.locator('#hidden-favorites').innerText()).includes('マリオカート'));
- await search('まりお');assert.equal(await p.locator('.ride-card').count(),3);assert.equal(await p.locator('[data-favorite="mario-kart"]').count(),0);await go('favorites');assert.equal(await p.locator('.ride-card').count(),0);assert.ok((await p.locator('main').innerText()).includes('ほしは のこしてあるよ'));
+ await search('まりお');assert.equal(await p.locator('.ride-card').count(),21);assert.equal(await p.locator('[data-favorite="mario-kart"]').count(),0);await go('favorites');assert.equal(await p.locator('.ride-card').count(),0);assert.ok((await p.locator('main').innerText()).includes('ほしは のこしてあるよ'));
  await go('attraction/mario-kart');assert.equal(await p.locator('.favorite-star').count(),0);
  await go('parents');await p.locator('#height').fill('122');await p.getByRole('button',{name:'設定を保存・変更する'}).click();await go('favorites');assert.equal(await p.locator('.ride-card').count(),1);
  await go('parents');await p.locator('#reset-settings').click();await go('favorites');assert.equal(await p.locator('.ride-card').count(),1);

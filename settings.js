@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const KEY = 'univa-kids.settings.v1';
-  const defaults = () => ({ age: null, height: null, visitDate: '', accompanied: false, hideHeightMismatch: true, includeUnknownOperations: true, maxPrice: null, includePaidEvents: true, includeUndatedEvents: true });
+  const defaults = () => ({ age: null, height: null, visitDate: '', accompanied: false, hideHeightMismatch: true, includeUnknownOperations: true, maxPrice: null, includePaidEvents: true, includeUndatedEvents: true, guardianStatus: null });
   function validate(raw) {
     const value = defaults();
     const errors = [];
@@ -37,6 +37,7 @@
       if (typeof raw[key]!=='boolean') errors.push('追加設定の値が正しくありません。');
       else value[key]=raw[key];
     }
+    if(raw.guardianStatus!=null){if(!['primary-with','primary-without','secondary'].includes(raw.guardianStatus))errors.push('保護者同伴の設定が正しくありません。');else value.guardianStatus=raw.guardianStatus;}
     return { value, errors };
   }
   function load(storage) {
