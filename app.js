@@ -29,11 +29,35 @@
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     })[ch]);
   }
+  function imageLabel(image) {
+    return ({ 'facility-photo': 'しゃしん', 'area-photo': 'エリアの しゃしん', placeholder: 'かりの がぞう' })[image.kind] || 'かりの がぞう';
+  }
   function imageView(item) {
-    return `<div class="ride-image">
+    return `<div class="ride-image${item.image.kind !== 'placeholder' ? ' photo-image' : ''}">
       <span class="image-fallback" aria-hidden="true" role="img" aria-label="がぞうは じゅんびちゅう">✦<small>がぞうは じゅんびちゅう</small></span>
       <img src="${escapeHtml(item.image.path)}" alt="${escapeHtml(item.image.alt)}" width="640" height="360">
-      ${item.image.isPlaceholder ? '<span class="image-label">かりの がぞう</span>' : ''}
+      <span class="image-label">${imageLabel(item.image)}</span>
+    </div>`;
+  }
+  // 表示中の画像そのものの出典のみを表示。未取得の候補は含めない。
+  function imageCredit(item) {
+    const image = item.image;
+    const photo = image.kind !== 'placeholder';
+    return `<section class="image-credit" aria-label="がぞうの クレジット">
+      <h2>がぞうの クレジット</h2><p>${imageLabel(image)}</p>
+      <dl><dt>${photo ? '撮影者' : '制作者'}</dt><dd>${escapeHtml(photo ? image.photographer : image.creator)}</dd>
+      ${image.photographedAt ? `<dt>撮影日</dt><dd>${escapeHtml(image.photographedAt)}</dd>` : ''}
+      <dt>出典</dt><dd>${image.sourcePageUrl ? `<a href="${escapeHtml(image.sourcePageUrl)}" target="_blank" rel="noopener noreferrer">出典ページ ↗</a>` : escapeHtml(image.source)}</dd>
+      <dt>利用条件</dt><dd>${image.licenseUrl ? `<a href="${escapeHtml(image.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(image.licenseName)} ↗</a>` : escapeHtml(image.usageTerms)}</dd>
+      <dt>加工</dt><dd>${image.modifications.modified ? 'あり：' : 'なし：'}${escapeHtml(image.modifications.description)}</dd></dl>
+      ${photo ? '<p>撮影時点の写真です。現在の施設の状態とは異なる場合があります。</p>' : '<p>実際の施設の外観を示す写真ではありません。</p>'}
+    </section>`;
+  }
+  function creditsPage() {
+    const shown = assessments().filter(row => row.result.visible);
+    return `<div class="inner credits-page">${back()}<h1>がぞうの クレジット</h1><p>いま ひょうじしている がぞうの じょうほうだよ。</p>
+      <p class="notice">いまは すべて かりの がぞうです。ほんとうの しせつの しゃしんでは ありません。</p>
+      ${shown.length ? shown.map(({item}) => `<article class="credit-entry"><h2>${childTitle(item.childName)}</h2>${imageView(item)}${imageCredit(item)}</article>`).join('') : '<p class="empty-state">いまの せっていでは ひょうじする がぞうは ないよ。</p>'}
     </div>`;
   }
   function childTitle(name) {
@@ -133,6 +157,7 @@
         <aside class="notice"><strong>おうちの ひとと かくにんしてね</strong><p>しんちょうだけで のれるとは かぎりません。<br>ほかの りようじょうけんも こうしきサイトで かくにんしてね。</p></aside>
         <a class="official-link" href="${escapeHtml(item.officialUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(linkLabels[item.officialLinkType])} ↗<small>あたらしい タブで ひらく</small></a>
         <p class="checked-date">じょうほうを かくにんした ひ：${escapeHtml(item.informationCheckedAt)}（こうしきサイトの かくにんじょうほう）</p>
+        ${imageCredit(item)}<p><a class="back" href="#credits">がぞうの クレジットいちらん →</a></p>
         <a class="more-button" href="#category/rides">← のりものの いちらんへ</a>
       </div></article></div>`;
   }
@@ -186,6 +211,7 @@
     if (c) { main.innerHTML = category(c); title = c.name; }
     else if (item) { main.innerHTML = detail(item); title = item.childName; }
     else if (route.startsWith('attraction/')) { main.innerHTML = missingDetail(); title = 'ページが みつからないよ'; }
+    else if (route === 'credits') { main.innerHTML = creditsPage(); title = 'がぞうの クレジット'; }
     else if (route === 'favorites') { main.innerHTML = favoritesPage(); title = 'ぼくの おきにいり'; }
     else if (route === 'parents') { main.innerHTML = parentsPage(); title = 'おうちの ひとへ'; }
     else if (route === 'search') { main.innerHTML = searchPage(); title = 'ことばで さがす'; }

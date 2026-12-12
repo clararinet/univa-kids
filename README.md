@@ -1,4 +1,4 @@
-# ユニバきっず Ver.0.5
+# ユニバきっず Ver.0.6.1
 
 6歳程度の子どもがUSJについて楽しく調べるための非公式Webポータルです。旅程や巡回順を管理するアプリではありません。
 
@@ -118,7 +118,7 @@ Safari実機・WebKit検証、公式リンク先の最新内容・外部サイ�
 
 公式情報の定期再確認と更新、画像差し替え時の権利確認、Safari実機検証。図鑑印刷、写真差し替え、他カテゴリーの本格登録、未確認の営業情報や刺激の強さによる判定は未実装です。個人設定は端末内に保存し、個人情報や具体的な旅行情報を公開コードに保存しません。
 
-Ver.0.4（`02a511e`）を起点に `feat/univa-kids-v0.5` で開発しています。既存ブランチ、main、GitHub Pages設定は変更しません。
+Ver.0.5（`09eb646`）を起点に `feat/univa-kids-v0.6.1` で開発しています。既存ブランチ、main、GitHub Pages設定は変更しません。
 
 ## Ver.0.3.1：旧JavaScriptのキャッシュ対策（2026-12-12）
 
@@ -141,7 +141,7 @@ Ver.0.4（`02a511e`）を起点に `feat/univa-kids-v0.5` で開発していま�
 
 ### 当時の検証
 
-新HTMLと旧JavaScriptによる症状を再現し、URL版番号による復旧を確認した。現在の `tests/cache.cjs` はVer.0.4からVer.0.5への更新検証に更新している。
+新HTMLと旧JavaScriptによる症状を再現し、URL版番号による復旧を確認した。現在の `tests/cache.cjs` はVer.0.5からVer.0.6.1への更新検証に更新している。
 
 ## 保護者設定と絞り込み仕様（Ver.0.4から維持）
 
@@ -240,3 +240,56 @@ CHROMIUM_PATH=/usr/bin/chromium node tests/cache.cjs
 - 保護者設定・絞り込み・非表示詳細・画像読込失敗の回帰テストも成功。JavaScript例外なし。
 
 Safari実機と公開後の配信確認は未実施。キャッシュテストは旧コミット `02a511e` の履歴を必要とする。図鑑印刷、写真差し替え、他カテゴリーの本格登録、年齢・来園予定日による新しい自動判定は実装していない。
+
+## Ver.0.6.1：画像クレジットと写真導入の土台
+
+**採用写真は0点です。** 指定されたCommons個別ファイルページ8件へのアクセスは、2026-12-12にすべて環境のプロキシで `Tunnel connection failed: 403 Forbidden` となりました。個別ページも写真本体も取得できていません。撮影者・撮影日・ライセンスの再確認、写真内容の目視確認、第三者の権利・追加制限の注意書き確認は未実施です。接続制限を回避したり、別の未確認画像を代用したりしていません。
+
+### 未採用候補と理由
+
+下記の撮影者・日付・ライセンスは**ユーザーが提供した候補情報**であり、本開発で再確認した情報ではありません。全件、上記の403により取得・再確認できなかったため未採用です。
+
+| 対象 | 候補ファイル（出典ページ） | 提供された撮影者 / 撮影日 / ライセンス |
+| --- | --- | --- |
+| ミニオン・ハチャメチャ・ライド | [Despicable_Me_Minion_Mayhem_(Universal_Studios_Japan).jpg](https://commons.wikimedia.org/wiki/File:Despicable_Me_Minion_Mayhem_(Universal_Studios_Japan).jpg) | Christophe95 / 2018-09-21 / CC BY-SA 4.0 |
+| ミニオン・ハチャメチャ・アイス | [Freeze_Ray_Sliders_at_Universal_Studios_Japan.jpg](https://commons.wikimedia.org/wiki/File:Freeze_Ray_Sliders_at_Universal_Studios_Japan.jpg) | Christophe95 / 2018-09-21 / CC BY-SA 4.0 |
+| ジュラシック・パーク・ザ・ライド | [Jurassic_Park_The_Ride_(Universal_Studios_Japan).jpg](https://commons.wikimedia.org/wiki/File:Jurassic_Park_The_Ride_(Universal_Studios_Japan).jpg) | Christophe95 / 2018-09-21 / CC BY-SA 4.0 |
+| ジョーズ候補09 | [Jaws_at_Universal_Studios_Japan_09.jpg](https://commons.wikimedia.org/wiki/File:Jaws_at_Universal_Studios_Japan_09.jpg) | Jeremy Thompson / 2011-06-16 / CC BY 2.0 |
+| ジョーズ候補08 | [Jaws_at_Universal_Studios_Japan_08.jpg](https://commons.wikimedia.org/wiki/File:Jaws_at_Universal_Studios_Japan_08.jpg) | Jeremy Thompson / 2011-06-16 / CC BY 2.0 |
+| ジョーズ候補11 | [Jaws_at_Universal_Studios_Japan_11.jpg](https://commons.wikimedia.org/wiki/File:Jaws_at_Universal_Studios_Japan_11.jpg) | Jeremy Thompson / 2011-06-16 / CC BY 2.0 |
+| ドンキーコングのエリア入口 | [Entrance_to_Donkey_Kong_Country.jpg](https://commons.wikimedia.org/wiki/File:Entrance_to_Donkey_Kong_Country.jpg) | Avatar5991 / 2025-04-23 / CC BY-SA 4.0 |
+| トップページ任意候補 | [USJ_Entrance_2026.jpg](https://commons.wikimedia.org/wiki/File:USJ_Entrance_2026.jpg) | Sakai Yayoi / 2026-10-01 / CC0 1.0 |
+
+ジョーズの3枚は内容を確認できず、選定していません。ドンキーコング候補は提供情報ではエリア入口写真で、将来採用する場合も施設本体の写真として扱いません。トップページも仮イラストのまま維持しています。マリオカート・ヨッシー・ヒッポグリフは指示どおり仮イラストを維持しています。
+
+### 実装内容と画像データ
+
+- 既存SVG8点をそのまま使用。新たな写真ファイルの保存・画像加工・容量最適化は行っていません（取得写真がないため）。
+- 画像データに `kind`（`facility-photo` / `area-photo` / `placeholder`）、`photographer`、`creator`、`photographedAt`、`sourcePageUrl`、`licenseName`、`licenseUrl`、`modifications`、`verification` を追加。既存の `path`、`alt`、`source`、`usageTerms` も維持。
+- 現在は全件 `placeholder`。撮影者・撮影日・Commons出典・CCライセンスは `null` にし、未採用候補の権利情報を仮イラストへ誤って付けていません。制作者とオリジナルSVGの利用条件を表示します。
+- 一覧・検索・お気に入り・詳細が同じ画像データを使用。種別ごとに「しゃしん」「エリアの しゃしん」「かりの がぞう」の表示を用意し、現在は仮画像表示のみです。
+- 詳細に画像クレジット、フッターにクレジット一覧 `#credits` へのリンクを追加。保護者設定で非表示の施設はクレジット一覧でも表示しません。
+- 将来、写真を採用した際は撮影者・撮影日・個別出典ページ・ライセンス名/URL・加工内容を同じレコードから詳細/一覧クレジットに表示できます。図鑑印刷にもこのデータを再利用する設計です。印刷自体は未実装です。
+- 写真表示には `object-fit: contain` を使用し、元の縦横比を維持して表示時の切り抜きを避けます。現時点で実写真による見た目・容量の検証はできていません。
+- 外部画像への直接参照なし。画像失敗時の代替表示を維持。写真採用時は実ファイルと権利表示を確認してから `verification.status: 'verified'` に更新します。
+
+写真導入時には個別ページの注意書き・第三者の権利を含めて確認し、画像本体を見て選定したうえでローカル保存・Web用最適化を行ってください。リサイズ・形式変換・トリミングも加工内容に記載し、CC BY-SA画像を改変する場合は同等のライセンスで提供・表示します。既存レコードを埋めるだけでは権利確認完了とはみなしません。
+
+### 検証結果
+
+```sh
+node tests/images.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/images-browser.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/browser.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/discovery-browser.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/cache.cjs
+```
+
+すべて成功。既存のデータ・検索・設定の単体テスト、JavaScript構文検査、`git diff --check` も成功。
+
+- クレジット一覧/詳細、種別表示、設定による非表示、画像読込失敗時の代替表示を768×1024、1024×768、390×844、320×568で確認。
+- 既存の6サイズ回帰テスト（上記に820×1180、1180×820を追加）で一覧・詳細・検索・お気に入り・設定連携を確認。
+- 旧Ver.0.5のCSS/JSをHTTPキャッシュに残したまま、`v=0.6.1` のファイルへ更新。保存済みの身長設定とお気に入りIDが保持されることを確認。
+- 横スクロール・JavaScript例外なし。Safari実機と公開後の配信確認は未実施。
+
+フッターと全CSS/JavaScriptのURLをVer.0.6.1に更新しました。保存キーと既存ブランチ・main・Pages設定は変更していません。実写真の採用と、採用後の権利表示・画質・容量・Safari実機確認は、接続可能な環境での継続課題です。キャッシュテストには旧コミット `09eb646` の履歴が必要です。

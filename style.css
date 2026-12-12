@@ -807,3 +807,15 @@ main:focus{
 .toast:empty { display: none; }
 .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); border-radius: 16px; background: #23445e; color: white; padding: 14px 22px; z-index: 10; box-shadow: 0 3px 15px #23445e33; pointer-events: none; }
 .favorite-warning { color: #70541f; }
+
+/* 写真は縦横比を維持し、表示時にも切り抜かない。 */
+.photo-image img { object-fit: contain; }
+.image-credit { margin: 24px 0; padding: 20px; border: 1px solid #dce8ef; border-radius: 14px; font-size: 13px; overflow-wrap: anywhere; }
+.image-credit h2 { font-size: 18px; color: #23445e; }
+.image-credit dt { font-weight: bold; margin-top: 10px; }
+.image-credit dd { margin: 3px 0 10px; }
+.image-credit a { color: #176ba9; text-decoration: underline; display: inline-block; padding-block: 8px; }
+.credit-entry { background: white; padding: 24px; border: 1px solid #dce8ef; border-radius: 22px; margin: 24px 0; overflow-wrap: anywhere; }
+.credit-entry > h2 { font-size: 23px; margin-bottom: 18px; }
+.credit-entry .ride-image { max-width: 640px; margin-inline: auto; }
+footer a { color: #176ba9; display: inline-block; padding: 10px; text-decoration: underline; }
