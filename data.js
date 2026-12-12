@@ -13,6 +13,96 @@ window.UNIVA_DATA = {
   attractions: [
   {
     "id": "mario-kart",
+    "officialLinks": {
+      "introduction": null,
+      "requirements": {
+        "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/mario-kart-koopa-challenge",
+        "kind": "safety",
+        "status": "verified",
+        "checkedAt": "2026-12-12"
+      }
+    },
+    "preferenceProfile": {
+      "tags": [
+        {
+          "id": "speed",
+          "basis": "editorial",
+          "status": "reference",
+          "sources": [
+            {
+              "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+              "title": "公式 身長制限一覧"
+            }
+          ],
+          "checkedAt": "2026-12-12",
+          "note": "既存の施設名・提供紹介文を基にした編集上の参考分類。体感や安全性の評価ではありません。"
+        },
+        {
+          "id": "characters",
+          "basis": "editorial",
+          "status": "reference",
+          "sources": [
+            {
+              "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+              "title": "公式 身長制限一覧"
+            }
+          ],
+          "checkedAt": "2026-12-12",
+          "note": "既存の施設名・提供紹介文を基にした編集上の参考分類。体感や安全性の評価ではありません。"
+        }
+      ],
+      "features": {
+        "darkness": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "sound": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "height": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "speed": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "fear": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "wetness": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        }
+      },
+      "intensity": {
+        "value": null,
+        "status": "unverified",
+        "basis": "official",
+        "sources": [],
+        "checkedAt": null
+      }
+    },
     "reading": "まりおかーと くっぱのちょうせんじょう",
     "searchKeywords": ["まりお", "Mario", "レース", "クッパ"],
     "isSample": false,
@@ -118,6 +208,96 @@ window.UNIVA_DATA = {
   },
   {
     "id": "donkey-kong",
+    "officialLinks": {
+      "introduction": null,
+      "requirements": {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+        "kind": "height",
+        "status": "verified",
+        "checkedAt": "2026-12-12"
+      }
+    },
+    "preferenceProfile": {
+      "tags": [
+        {
+          "id": "adventure",
+          "basis": "editorial",
+          "status": "reference",
+          "sources": [
+            {
+              "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+              "title": "公式 身長制限一覧"
+            }
+          ],
+          "checkedAt": "2026-12-12",
+          "note": "既存の施設名・提供紹介文を基にした編集上の参考分類。体感や安全性の評価ではありません。"
+        },
+        {
+          "id": "characters",
+          "basis": "editorial",
+          "status": "reference",
+          "sources": [
+            {
+              "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+              "title": "公式 身長制限一覧"
+            }
+          ],
+          "checkedAt": "2026-12-12",
+          "note": "既存の施設名・提供紹介文を基にした編集上の参考分類。体感や安全性の評価ではありません。"
+        }
+      ],
+      "features": {
+        "darkness": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "sound": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "height": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "speed": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "fear": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "wetness": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        }
+      },
+      "intensity": {
+        "value": null,
+        "status": "unverified",
+        "basis": "official",
+        "sources": [],
+        "checkedAt": null
+      }
+    },
     "reading": "どんきーこんぐのくれいじーとろっこ",
     "searchKeywords": ["どんきー", "Donkey Kong", "トロッコ"],
     "isSample": false,
@@ -215,6 +395,113 @@ window.UNIVA_DATA = {
   },
   {
     "id": "yoshi",
+    "officialLinks": {
+      "introduction": {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/yoshis-adventure",
+        "status": "verified",
+        "checkedAt": "2026-12-12"
+      },
+      "requirements": {
+        "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/yoshis-adventure",
+        "kind": "safety",
+        "status": "verified",
+        "checkedAt": "2026-12-12"
+      }
+    },
+    "preferenceProfile": {
+      "tags": [
+        {
+          "id": "adventure",
+          "basis": "editorial",
+          "status": "reference",
+          "sources": [
+            {
+              "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+              "title": "公式 身長制限一覧"
+            }
+          ],
+          "checkedAt": "2026-12-12",
+          "note": "既存の施設名・提供紹介文を基にした編集上の参考分類。体感や安全性の評価ではありません。"
+        },
+        {
+          "id": "characters",
+          "basis": "editorial",
+          "status": "reference",
+          "sources": [
+            {
+              "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+              "title": "公式 身長制限一覧"
+            }
+          ],
+          "checkedAt": "2026-12-12",
+          "note": "既存の施設名・提供紹介文を基にした編集上の参考分類。体感や安全性の評価ではありません。"
+        },
+        {
+          "id": "relaxed",
+          "basis": "editorial",
+          "status": "reference",
+          "sources": [
+            {
+              "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+              "title": "公式 身長制限一覧"
+            }
+          ],
+          "checkedAt": "2026-12-12",
+          "note": "既存の施設名・提供紹介文を基にした編集上の参考分類。体感や安全性の評価ではありません。"
+        }
+      ],
+      "features": {
+        "darkness": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "sound": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "height": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "speed": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "fear": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "wetness": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        }
+      },
+      "intensity": {
+        "value": null,
+        "status": "unverified",
+        "basis": "official",
+        "sources": [],
+        "checkedAt": null
+      }
+    },
     "reading": "よっしーあどべんちゃー",
     "searchKeywords": ["よっしー", "Yoshi", "まりお"],
     "isSample": false,
@@ -328,6 +615,96 @@ window.UNIVA_DATA = {
   },
   {
     "id": "minion-ride",
+    "officialLinks": {
+      "introduction": null,
+      "requirements": {
+        "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem",
+        "kind": "safety",
+        "status": "verified",
+        "checkedAt": "2026-12-12"
+      }
+    },
+    "preferenceProfile": {
+      "tags": [
+        {
+          "id": "characters",
+          "basis": "editorial",
+          "status": "reference",
+          "sources": [
+            {
+              "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+              "title": "公式 身長制限一覧"
+            }
+          ],
+          "checkedAt": "2026-12-12",
+          "note": "既存の施設名・提供紹介文を基にした編集上の参考分類。体感や安全性の評価ではありません。"
+        },
+        {
+          "id": "funny",
+          "basis": "editorial",
+          "status": "reference",
+          "sources": [
+            {
+              "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+              "title": "公式 身長制限一覧"
+            }
+          ],
+          "checkedAt": "2026-12-12",
+          "note": "既存の施設名・提供紹介文を基にした編集上の参考分類。体感や安全性の評価ではありません。"
+        }
+      ],
+      "features": {
+        "darkness": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "sound": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "height": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "speed": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "fear": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "wetness": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        }
+      },
+      "intensity": {
+        "value": null,
+        "status": "unverified",
+        "basis": "official",
+        "sources": [],
+        "checkedAt": null
+      }
+    },
     "reading": "みにおんはちゃめちゃらいど",
     "searchKeywords": ["みにおん", "Minion"],
     "isSample": false,
@@ -433,6 +810,96 @@ window.UNIVA_DATA = {
   },
   {
     "id": "minion-ice",
+    "officialLinks": {
+      "introduction": null,
+      "requirements": {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+        "kind": "height",
+        "status": "verified",
+        "checkedAt": "2026-12-12"
+      }
+    },
+    "preferenceProfile": {
+      "tags": [
+        {
+          "id": "characters",
+          "basis": "editorial",
+          "status": "reference",
+          "sources": [
+            {
+              "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+              "title": "公式 身長制限一覧"
+            }
+          ],
+          "checkedAt": "2026-12-12",
+          "note": "既存の施設名・提供紹介文を基にした編集上の参考分類。体感や安全性の評価ではありません。"
+        },
+        {
+          "id": "funny",
+          "basis": "editorial",
+          "status": "reference",
+          "sources": [
+            {
+              "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+              "title": "公式 身長制限一覧"
+            }
+          ],
+          "checkedAt": "2026-12-12",
+          "note": "既存の施設名・提供紹介文を基にした編集上の参考分類。体感や安全性の評価ではありません。"
+        }
+      ],
+      "features": {
+        "darkness": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "sound": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "height": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "speed": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "fear": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "wetness": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        }
+      },
+      "intensity": {
+        "value": null,
+        "status": "unverified",
+        "basis": "official",
+        "sources": [],
+        "checkedAt": null
+      }
+    },
     "reading": "みにおんはちゃめちゃあいす",
     "searchKeywords": ["みにおん", "Minion", "アイス"],
     "isSample": false,
@@ -530,6 +997,87 @@ window.UNIVA_DATA = {
   },
   {
     "id": "hippogriff",
+    "officialLinks": {
+      "introduction": {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/flight-of-the-hippogriff",
+        "status": "verified",
+        "checkedAt": "2026-12-12"
+      },
+      "requirements": {
+        "url": "https://www.usj.co.jp/web/ja/jp/service-guide/safe/flight-of-the-hippogriff",
+        "kind": "safety",
+        "status": "verified",
+        "checkedAt": "2026-12-12"
+      }
+    },
+    "preferenceProfile": {
+      "tags": [
+        {
+          "id": "magic",
+          "basis": "editorial",
+          "status": "reference",
+          "sources": [
+            {
+              "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+              "title": "公式 身長制限一覧"
+            }
+          ],
+          "checkedAt": "2026-12-12",
+          "note": "既存の施設名・提供紹介文を基にした編集上の参考分類。体感や安全性の評価ではありません。"
+        }
+      ],
+      "features": {
+        "darkness": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "sound": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "height": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "speed": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "fear": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "wetness": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        }
+      },
+      "intensity": {
+        "value": null,
+        "status": "unverified",
+        "basis": "official",
+        "sources": [],
+        "checkedAt": null
+      }
+    },
     "reading": "ふらいとおぶざひっぽぐりふ",
     "searchKeywords": ["まほう", "ハリーポッター", "コースター"],
     "isSample": false,
@@ -651,6 +1199,96 @@ window.UNIVA_DATA = {
   },
   {
     "id": "jurassic-park",
+    "officialLinks": {
+      "introduction": null,
+      "requirements": {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+        "kind": "height",
+        "status": "verified",
+        "checkedAt": "2026-12-12"
+      }
+    },
+    "preferenceProfile": {
+      "tags": [
+        {
+          "id": "adventure",
+          "basis": "editorial",
+          "status": "reference",
+          "sources": [
+            {
+              "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+              "title": "公式 身長制限一覧"
+            }
+          ],
+          "checkedAt": "2026-12-12",
+          "note": "既存の施設名・提供紹介文を基にした編集上の参考分類。体感や安全性の評価ではありません。"
+        },
+        {
+          "id": "dinosaurs",
+          "basis": "editorial",
+          "status": "reference",
+          "sources": [
+            {
+              "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+              "title": "公式 身長制限一覧"
+            }
+          ],
+          "checkedAt": "2026-12-12",
+          "note": "既存の施設名・提供紹介文を基にした編集上の参考分類。体感や安全性の評価ではありません。"
+        }
+      ],
+      "features": {
+        "darkness": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "sound": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "height": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "speed": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "fear": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "wetness": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        }
+      },
+      "intensity": {
+        "value": null,
+        "status": "unverified",
+        "basis": "official",
+        "sources": [],
+        "checkedAt": null
+      }
+    },
     "reading": "じゅらしっくぱーくざらいど",
     "searchKeywords": ["きょうりゅう", "恐竜", "Jurassic"],
     "isSample": false,
@@ -748,6 +1386,83 @@ window.UNIVA_DATA = {
   },
   {
     "id": "jaws",
+    "officialLinks": {
+      "introduction": null,
+      "requirements": {
+        "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+        "kind": "height",
+        "status": "verified",
+        "checkedAt": "2026-12-12"
+      }
+    },
+    "preferenceProfile": {
+      "tags": [
+        {
+          "id": "adventure",
+          "basis": "editorial",
+          "status": "reference",
+          "sources": [
+            {
+              "url": "https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction",
+              "title": "公式 身長制限一覧"
+            }
+          ],
+          "checkedAt": "2026-12-12",
+          "note": "既存の施設名・提供紹介文を基にした編集上の参考分類。体感や安全性の評価ではありません。"
+        }
+      ],
+      "features": {
+        "darkness": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "sound": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "height": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "speed": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "fear": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        },
+        "wetness": {
+          "value": null,
+          "status": "unverified",
+          "basis": "official",
+          "sources": [],
+          "checkedAt": null
+        }
+      },
+      "intensity": {
+        "value": null,
+        "status": "unverified",
+        "basis": "official",
+        "sources": [],
+        "checkedAt": null
+      }
+    },
     "reading": "じょーず",
     "searchKeywords": ["さめ", "サメ", "JAWS", "ふね"],
     "isSample": false,

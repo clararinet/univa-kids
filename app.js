@@ -10,16 +10,26 @@
   let favoriteWarning = favoriteLoaded.warning;
   let searchQuery = '';
   let toastTimer;
+  const preferenceApi = window.UNIVA_PREFERENCES;
+  const preferenceLoaded = preferenceApi.load(storage);
+  let preferences = preferenceLoaded.value;
+  let preferenceMessage = preferenceLoaded.warning;
+  const eligible = item => settingsApi.evaluate(item, settings).visible && preferenceApi.evaluate(item, preferences).visible;
   const loaded = settingsApi.load(storage);
   let settings = loaded.value;
   let settingMessage = loaded.warning;
-  const assessments = () => attractions.map(item => ({ item, result: settingsApi.evaluate(item, settings) }));
+  const assessments = () => attractions.map(item => {
+    const physical = settingsApi.evaluate(item, settings);
+    const taste = preferenceApi.evaluate(item, preferences);
+    return {item, result: {...physical, visible: physical.visible && taste.visible, reasons: [...physical.reasons, ...(!taste.visible ? ['好み設定の確認済み特徴・刺激の条件により非表示です。'] : [])]}};
+  });
   const main = document.getElementById('main');
   const illustration = `<svg class="adventure" viewBox="0 0 420 240" fill="none" aria-hidden="true"><path d="M30 190C90 135 280 148 396 199" stroke="#97d2df" stroke-width="2" stroke-dasharray="6 8"/><ellipse cx="234" cy="210" rx="155" ry="17" fill="#c4e6f0"/><path d="M112 200V125h38v75m120 0v-75h38v75" fill="#61b2df"/><path d="m105 125 26-42 26 42m106 0 26-42 26 42" fill="#3079c7"/><path d="M155 200v-94h110v94" fill="#fff7df"/><path d="m147 107 63-59 63 59" fill="#ffbf51"/><path d="M195 200v-36a15 15 0 0 1 30 0v36" fill="#3184bd"/><path d="M205 48V16l35 12-35 12" fill="#f17c7d"/><path d="M127 144h8v16h-8m159-16h8v16h-8M180 119h12v17h-12m36-17h12v17h-12" fill="#fff"/><path d="m61 83 5 12 13 1-10 9 3 13-11-7-12 7 3-13-10-9 14-1m276-47 4 10 12 1-9 7 3 12-10-6-9 6 2-12-9-7 12-1" fill="#ffca55"/><path d="M323 157c-31-26-16-52 7-52s33 26-7 52" fill="#fb9998"/><path d="m323 157 2 24" stroke="#6b9eaf" stroke-width="2"/><path d="M44 164c-18-22-8-41 9-39s23 23-9 39" fill="#ffce64"/><path d="m44 164 9 24" stroke="#6b9eaf" stroke-width="2"/><path d="M74 54h39m-26-9h34m216 101h30" stroke="white" stroke-width="9" stroke-linecap="round"/></svg>`;
   function home() {
     return `<section class="hero"><div class="hero-copy"><p class="eyebrow">きょうは、どんな ワクワクに であう？</p><h1>なにを <span>しらべたい？</span></h1><p>きになる ものを タップして<br>ユニバの せかいを のぞいてみよう！</p><span class="hero-label">✦ ぼうけんの はじまり！</span></div>${illustration}</section>
       <div class="explore">${searchForm()}${suggestions()}
       <section aria-labelledby="category-title"><div class="section-heading"><h2 id="category-title">どこから たんけんする？</h2><span>6つの いりぐち</span></div><div class="categories">${categories.map(c => `<a class="category ${c.color}" href="#category/${c.id}"><span class="icon" aria-hidden="true">${c.icon}</span><span class="category-name">${c.name}</span><span class="hint">${c.hint}</span><span class="arrow" aria-hidden="true">↗</span></a>`).join('')}</div></section>
+      <a class="preferences-entry" href="#preferences">🧭 じぶんに ぴったりの のりものを さがす <span aria-hidden="true">→</span></a>
       <a class="favorites" href="#favorites"><span class="favorite-icon" aria-hidden="true">☆</span><span><strong>ぼくの おきにいり</strong><small>すきなものを あつめよう！</small></span><span class="badge favorite-count">${favoriteIds.size}こ</span><span aria-hidden="true">→</span></a><p class="sample-note">🌱 ただいま せいさくちゅう。いっしょに そだてていこう！</p></div>`;
   }
   function back() { return '<a class="back" href="#home">← トップに もどる</a>'; }
@@ -30,7 +40,7 @@
     })[ch]);
   }
   function imageLabel(image) {
-    return ({ 'facility-photo': 'しゃしん', 'area-photo': 'エリアの しゃしん', placeholder: 'かりの がぞう' })[image.kind] || 'かりの がぞう';
+    return ({ 'facility-photo': 'しゃしん', 'area-photo': 'エリアの しゃしん', placeholder: 'イメージ イラスト' })[image.kind] || 'イメージ イラスト';
   }
   function imageView(item) {
     return `<div class="ride-image${item.image.kind !== 'placeholder' ? ' photo-image' : ''}">
@@ -56,7 +66,7 @@
   function creditsPage() {
     const shown = assessments().filter(row => row.result.visible);
     return `<div class="inner credits-page">${back()}<h1>がぞうの クレジット</h1><p>いま ひょうじしている がぞうの じょうほうだよ。</p>
-      <p class="notice">いまは すべて かりの がぞうです。ほんとうの しせつの しゃしんでは ありません。</p>
+      <p class="notice">がぞうは イメージ イラストです。ほんとうの しせつの しゃしんでは ありません。</p>
       ${shown.length ? shown.map(({item}) => `<article class="credit-entry"><h2>${childTitle(item.childName)}</h2>${imageView(item)}${imageCredit(item)}</article>`).join('') : '<p class="empty-state">いまの せっていでは ひょうじする がぞうは ないよ。</p>'}
     </div>`;
   }
@@ -78,9 +88,10 @@
     return `<button type="button" class="favorite-star" data-favorite="${escapeHtml(item.id)}" aria-pressed="${selected}" aria-label="${escapeHtml(item.childName)}を おきにいり${selected ? 'から はずす' : 'に いれる'}">${selected ? '★' : '☆'}</button>`;
   }
   function cards(items) {
+    items = preferenceApi.rank(items, preferences);
     return `<div class="ride-grid">${items.map(item => `<article class="ride-card">
       <a class="card-link" href="#attraction/${encodeURIComponent(item.id)}">${imageView(item)}
-      <div class="ride-card-body"><span class="sample-tag">のりもの</span><h2>${childTitle(item.childName)}</h2><p>${escapeHtml(item.shortDescription)}</p><span class="more-button">もっと みる <span aria-hidden="true">→</span></span></div></a>${star(item)}</article>`).join('')}</div>`;
+      <div class="ride-card-body"><span class="sample-tag">のりもの</span><h2>${childTitle(item.childName)}</h2><p>${escapeHtml(item.shortDescription)}</p>${preferenceInfo(item)}<span class="more-button">もっと みる <span aria-hidden="true">→</span></span></div></a>${star(item)}</article>`).join('')}</div>`;
   }
   function searchForm() {
     return `<form id="search-form" class="search"><label class="sr-only" for="query">しらべたい ことば</label><span aria-hidden="true">⌕</span><input id="query" type="search" value="${escapeHtml(searchQuery)}" placeholder="しらべたい ことばを いれてね" autocomplete="off"><button type="submit">さがす <span aria-hidden="true">→</span></button></form>`;
@@ -92,12 +103,12 @@
     return `<p class="filter-note">${settings.height === null ? 'しんちょうの しぼりこみは みせっていです。' : 'おうちの ひとの せっていで ひょうじしています。'} のれるかどうかは おうちの ひとと かくにんしてね。</p>`;
   }
   function searchPage() {
-    const found = discovery.search(attractions, searchQuery).filter(item => settingsApi.evaluate(item, settings).visible);
+    const found = discovery.search(attractions, searchQuery).filter(item => eligible(item));
     return `<div class="inner search-page">${back()}<h1>ことばで さがす</h1>${searchForm()}${suggestions()}
       ${!discovery.normalize(searchQuery) ? '<p class="empty-state">しらべたい ことばを いれてね！</p>' : `<p class="result-count">「${escapeHtml(searchQuery)}」で ${found.length}けん みつかったよ</p>${filterNote()}${found.length ? cards(found) : '<p class="empty-state">みつからなかったよ。べつの ことばで さがしてね！</p>'}`}</div>`;
   }
   function favoritesPage() {
-    const shown = attractions.filter(item => favoriteIds.has(item.id) && settingsApi.evaluate(item, settings).visible);
+    const shown = attractions.filter(item => favoriteIds.has(item.id) && eligible(item));
     return `<div class="inner favorites-page">${back()}<h1>ぼくの おきにいり</h1><p>あつめた ほし：${favoriteIds.size}こ ／ いま みられるもの：${shown.length}こ</p>
       <p class="favorite-warning">${escapeHtml(favoriteWarning)}</p>${filterNote()}
       ${shown.length ? cards(shown) : `<p class="empty-state">${favoriteIds.size ? 'いま みられるものは ないよ。おうちの ひとと せっていを かくにんしてね。ほしは のこしてあるよ。' : 'すきなものを みつけて、ほしを おしてね！'}</p>`}</div>`;
@@ -136,7 +147,7 @@
     return 'まだ かくにんできていないよ';
   }
   function detail(item) {
-    if (!settingsApi.evaluate(item, settings).visible) return hiddenDetail();
+    if (!eligible(item)) return hiddenDetail();
     const linkLabels = {
       introduction: 'こうしき のりものの しょうかい',
       safety: 'こうしき りようの きまり',
@@ -147,7 +158,7 @@
       ${imageView(item)}<div class="detail-star">${star(item)}</div><div class="ride-card-body">
         <p class="ride-area">${escapeHtml(item.area)}</p>
         <h1>${childTitle(item.childName)}</h1><p class="official-name">せいしきな なまえ：${escapeHtml(item.officialName)}</p><p>${escapeHtml(item.shortDescription)}</p>
-        <dl class="ride-facts">
+        ${preferenceInfo(item)}<dl class="ride-facts">
           <div><dt>しんちょう</dt><dd>${heightText(item)}${item.maximumHeightCm !== null ? `<br>${item.maximumHeightCm}cm いか` : ''}</dd></div>
           <div><dt>つきそい</dt><dd>${accompaniment?.requiredBelowHeightCm != null ? `${accompaniment.requiredBelowHeightCm}cmより ちいさい ひとは、おとなと いっしょに のってね。` : 'まだ かくにんできていないよ'}${item.unaccompaniedHeightCm !== null ? `<br>${item.unaccompaniedHeightCm}cm いじょうは、しんちょうの きまりでは ひとりで のれるよ。` : ''}</dd></div>
           ${item.otherConditions ? `<div><dt>そのほかの じょうけん</dt><dd>${escapeHtml(item.otherConditionsChild || item.otherConditions)}</dd></div>` : ''}
@@ -155,11 +166,31 @@
           ${item.motionFeatures ? `<div><dt>うごきの とくちょう</dt><dd>${(item.motionFeaturesChild || item.motionFeatures).map(escapeHtml).join('・')}</dd></div>` : ''}
         </dl>
         <aside class="notice"><strong>おうちの ひとと かくにんしてね</strong><p>しんちょうだけで のれるとは かぎりません。<br>ほかの りようじょうけんも こうしきサイトで かくにんしてね。</p></aside>
-        <a class="official-link" href="${escapeHtml(item.officialUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(linkLabels[item.officialLinkType])} ↗<small>あたらしい タブで ひらく</small></a>
+        <p>しゃしんや どうがを さがすときは、こうしきサイトを みてね。</p><div class="official-actions"><a class="official-link" href="${escapeHtml(item.officialLinks.introduction?.url || item.officialLinks.requirements.url)}" target="_blank" rel="noopener noreferrer">こうしきサイトで もっと みる ↗<small>${item.officialLinks.introduction ? linkLabels.introduction : 'しょうかいページは みかくにんです。' + linkLabels[item.officialLinks.requirements.kind] + 'を ひらきます。'}</small><small>あたらしい タブで ひらく</small></a>
+        <a class="requirements-link" href="${escapeHtml(item.officialLinks.requirements.url)}" target="_blank" rel="noopener noreferrer">おうちの ひとと りようじょうけんを かくにんする ↗<small>${linkLabels[item.officialLinks.requirements.kind]}・あたらしい タブで ひらく</small></a></div>
         <p class="checked-date">じょうほうを かくにんした ひ：${escapeHtml(item.informationCheckedAt)}（こうしきサイトの かくにんじょうほう）</p>
         ${imageCredit(item)}<p><a class="back" href="#credits">がぞうの クレジットいちらん →</a></p>
         <a class="more-button" href="#category/rides">← のりものの いちらんへ</a>
       </div></article></div>`;
+  }
+  function preferenceInfo(item) {
+    const result = preferenceApi.evaluate(item, preferences);
+    const matched = result.matched.map(tag => preferenceApi.likes.find(([id]) => id === tag.id)?.[1]).filter(Boolean);
+    return `<div class="preference-info">${matched.length ? `<p class="match-reason">${matched.map(escapeHtml).join('・')}が すきな きみに！<small>さんこうの ぶんるいだよ</small></p>` : ''}
+      ${result.warnings.map(text => `<p class="preference-warning">${escapeHtml(text)}</p>`).join('')}
+      ${result.unknown.length ? '<p class="feature-unknown">とくちょうは まだ かくにんちゅう。にがてなものが ないとは かぎらないよ。</p>' : ''}</div>`;
+  }
+  function preferencesPage() {
+    const choices = (name, options, selected) => options.map(([id,label]) => `<label class="preference-choice"><input type="checkbox" name="${name}" value="${id}"${selected.includes(id) ? ' checked' : ''}>${label}</label>`).join('');
+    return `<div class="inner">${back()}<section class="preferences-panel"><h1>じぶんに ぴったりの のりものを さがす</h1>
+      <p>すきなことを えらんでね。いくつでも いいよ！</p><p id="preference-message" role="status">${escapeHtml(preferenceMessage)}</p>
+      <form id="preferences-form"><fieldset><legend>🌟 すきなこと</legend><div class="preference-choices">${choices('likes',preferenceApi.likes,preferences.likes)}</div></fieldset>
+      <fieldset><legend>💭 にがてなこと</legend><div class="preference-choices">${choices('dislikes',preferenceApi.dislikes,preferences.dislikes)}</div></fieldset>
+      <fieldset><legend>にがてな とくちょうが わかっている とき</legend>${[['warn','ちゅういを つけて みる'],['hide','ひょうじしない']].map(([id,label])=>`<label class="preference-choice"><input type="radio" name="dislikeAction" value="${id}"${preferences.dislikeAction===id?' checked':''}>${label}</label>`).join('')}</fieldset>
+      <fieldset><legend>💛 どのくらい ドキドキしたい？</legend>${preferenceApi.levels.map(([id,label])=>`<label class="preference-choice"><input type="radio" name="intensity" value="${id}"${preferences.intensity===id?' checked':''}>${label}</label>`).join('')}</fieldset>
+      <p class="notice">すきなことの ぶんるいは さんこうだよ。くらさ・おと・たかさ・はやさ・こわさ・みずぬれ・ドキドキの つよさは まだ かくにんちゅう。わからないものは のこして、しらせるよ。あんぜんの やくそくでは ないよ。</p>
+      <div class="settings-actions"><button class="more-button" type="submit">このみを ほぞんする</button><button id="reset-preferences" type="button">このみだけ リセットする</button></div></form>
+      <a class="back" href="#category/rides">のりものを みる →</a><p>このみは この ブラウザだけに ほぞんするよ。</p></section></div>`;
   }
   function hiddenDetail() {
     return `<div class="inner">${back()}<section class="empty-state"><h1>この ページは いま ひょうじしていないよ</h1><p>おうちの ひとと せっていを かくにんしてね。</p><a class="back" href="#category/rides">← のりものの いちらんへ</a></section></div>`;
@@ -211,6 +242,7 @@
     if (c) { main.innerHTML = category(c); title = c.name; }
     else if (item) { main.innerHTML = detail(item); title = item.childName; }
     else if (route.startsWith('attraction/')) { main.innerHTML = missingDetail(); title = 'ページが みつからないよ'; }
+    else if (route === 'preferences') { main.innerHTML = preferencesPage(); title = 'じぶんに ぴったり'; }
     else if (route === 'credits') { main.innerHTML = creditsPage(); title = 'がぞうの クレジット'; }
     else if (route === 'favorites') { main.innerHTML = favoritesPage(); title = 'ぼくの おきにいり'; }
     else if (route === 'parents') { main.innerHTML = parentsPage(); title = 'おうちの ひとへ'; }
@@ -227,6 +259,18 @@
     }
   }, true);
   main.addEventListener('submit', event => {
+    if (event.target.id === 'preferences-form') {
+      event.preventDefault();
+      const form = event.target;
+      const selected = name => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(input => input.value);
+      const next = preferenceApi.validate({ likes: selected('likes'), dislikes: selected('dislikes'), intensity: selected('intensity')[0], dislikeAction: selected('dislikeAction')[0] });
+      if (!next) { notify('このみを もういちど えらんでね。'); return; }
+      preferences = next;
+      preferenceMessage = preferenceApi.save(storage, preferences) ? 'このみを ほぞんしたよ！' : 'このみを ほぞんできないよ。この ページを ひらいている あいだだけ おぼえるよ。';
+      main.innerHTML = preferencesPage();
+      notify(preferenceMessage);
+      return;
+    }
     if (event.target.id === 'settings-form') {
       event.preventDefault();
       const form = event.target;
@@ -254,6 +298,12 @@
     else location.hash = 'search';
   });
   main.addEventListener('click', event => {
+    if (event.target.id === 'reset-preferences') {
+      preferences = preferenceApi.defaults();
+      preferenceMessage = preferenceApi.reset(storage) ? 'このみを リセットしたよ！' : 'この ページでは リセットしたよ。ほぞんした このみは けせなかったよ。';
+      main.innerHTML = preferencesPage();
+      return;
+    }
     const keyword = event.target.closest('[data-keyword]');
     if (keyword) {
       searchQuery = keyword.dataset.keyword;
@@ -264,7 +314,7 @@
     if (button) {
       const id = button.dataset.favorite;
       const item = attractions.find(item => item.id === id);
-      if (!item || !settingsApi.evaluate(item, settings).visible) return;
+      if (!item || !eligible(item)) return;
       const removing = favoriteIds.has(id);
       if (removing) favoriteIds.delete(id); else favoriteIds.add(id);
       const saved = discovery.save(storage, [...favoriteIds]);
@@ -281,6 +331,12 @@
     main.innerHTML = parentsPage();
   });
   window.addEventListener('storage', event => {
+    if (event.key === preferenceApi.KEY || event.key === null) {
+      const latest = preferenceApi.load(storage);
+      preferences = latest.value;
+      preferenceMessage = latest.warning;
+      render(false);
+    }
     if (event.key === discovery.KEY || event.key === null) {
       const latest = discovery.load(storage, validIds);
       favoriteIds = new Set(latest.ids);

@@ -819,3 +819,22 @@ main:focus{
 .credit-entry > h2 { font-size: 23px; margin-bottom: 18px; }
 .credit-entry .ride-image { max-width: 640px; margin-inline: auto; }
 footer a { color: #176ba9; display: inline-block; padding: 10px; text-decoration: underline; }
+
+.preferences-entry { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px; margin: 28px 0 0; border: 1px solid #bdd7ea; border-radius: 18px; background: #e9f4ff; color: #176ba9; font-weight: bold; min-height: 64px; }
+.preferences-panel { padding: 28px; background: white; border: 1px solid #dce8ef; border-radius: 22px; }
+.preferences-panel h1 { font-size: 26px; }
+.preferences-panel fieldset { min-width: 0; margin: 24px 0; padding: 18px; border: 1px solid #dce8ef; border-radius: 16px; }
+.preferences-panel legend { font-size: 19px; font-weight: bold; }
+.preference-choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.preference-choice { display: flex; align-items: center; gap: 12px; padding: 12px; min-height: 52px; border-radius: 12px; background: #f3f8fb; margin: 6px 0; }
+.preference-choice input { width: 24px; height: 24px; flex-shrink: 0; }
+.preference-info { font-size: 13px; margin-bottom: 18px; }
+.preference-info p { margin: 8px 0; }
+.match-reason { color: #176ba9; background: #e9f4ff; padding: 10px; border-radius: 12px; }
+.match-reason small { display: block; }
+.preference-warning { background: #fff5dd; color: #72592f; padding: 10px; border-radius: 12px; }
+.feature-unknown { color: #60778b; }
+.official-actions { display: grid; gap: 16px; }
+.requirements-link { display: inline-block; padding: 12px 18px; border: 2px solid #167ac9; border-radius: 12px; color: #176ba9; font-weight: bold; min-height: 48px; }
+.requirements-link small { display: block; font-size: 12px; }
+@media (max-width:600px) { .preferences-panel { padding: 18px; } .preferences-panel h1 { font-size: 22px; } .preference-choices { grid-template-columns: minmax(0,1fr); } }
