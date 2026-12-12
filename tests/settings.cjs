@@ -1,0 +1,32 @@
+const assert = require('node:assert/strict');
+const api = require('../settings.js');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const context = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../data.js'), 'utf8'), context);
+const rides = context.window.UNIVA_DATA.attractions;
+const options = (height, accompanied = true) => ({ ...api.defaults(), height, accompanied });
+const visible = s => rides.filter(r => api.evaluate(r, s).visible).map(r => r.id);
+assert.equal(visible(options(null)).length, 8);
+for (const [height, count] of [[100,4],[107,8],[111.1,8],[122,8],[196,7]]) {
+  assert.equal(visible(options(height)).length, count);
+  assert.equal(visible(options(height, false)).length, height < 122 ? 0 : count);
+}
+assert.equal(api.evaluate(rides[0], options(null)).heightStatus, 'unset');
+const unknown = { ...rides[0], minimumHeightStatus: 'unverified', minimumHeightCm: null };
+assert.equal(api.evaluate(unknown, options(122)).heightStatus, 'unknown');
+assert.equal(api.evaluate(unknown, options(122)).visible, false);
+assert.equal(api.evaluate(unknown, { ...options(122), hideHeightMismatch: false }).visible, true);
+assert.equal(api.evaluate(rides[7], options(100)).heightStatus, 'matches-known');
+assert.equal(visible({ ...options(122), includeUnknownOperations: false }).length, 0);
+for (const height of ['',null,undefined]) assert.equal(api.validate({ ...api.defaults(), height }).value.height, null);
+for (const height of ['bad', '100.12', -1, 0, Infinity, '1e2', 301]) assert.ok(api.validate({ ...api.defaults(), height }).errors.length);
+for (const age of [-1,1.1,'x',121]) assert.ok(api.validate({ ...api.defaults(), age }).errors.length);
+assert.ok(api.validate({ ...api.defaults(), visitDate: '2026-02-30' }).errors.length);
+assert.equal(api.validate({ ...api.defaults(), height:'111.1',age:'6',visitDate:'2026-12-12' }).errors.length,0);
+assert.equal(api.load(() => {throw Error()}).value.height, null);
+assert.equal(api.save(() => {throw Error()}, options(122)), false);
+assert.equal(api.reset(() => {throw Error()}), false);
+assert.equal(api.load(() => ({getItem:()=>'{bad'})).value.height, null);
+console.log('PASS: unset / 100,107,111.1,122,196cm / accompaniment / unknown conditions+operations / validation / blocked+corrupt storage');

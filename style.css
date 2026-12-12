@@ -758,3 +758,31 @@ main:focus{
 @media (max-width: 600px) {
   .ride-facts > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 }
+
+/* Ver.0.4 */
+.ride-card { display: flex; flex-direction: column; }
+.ride-card .ride-image { flex: 0 0 auto; }
+.ride-card .ride-card-body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+.ride-card .more-button { margin-top: auto; }
+.ride-card-body h2, .ride-card-body h1 { word-break: normal; line-break: strict; overflow-wrap: break-word; }
+.name-part { display: inline-block; max-width: 100%; }
+.official-name { font-size: 13px !important; color: #60778b; }
+.filter-note { margin: 18px 0; font-size: 14px; }
+.empty-state, .settings-panel { background: white; border: 1px solid #dce8ef; border-radius: 22px; padding: 28px; overflow-wrap: anywhere; }
+.empty-state h1, .empty-state h2 { font-size: 22px; }
+.settings-panel h1 { font-size: 28px; margin-bottom: 16px; }
+.settings-panel p { margin: 12px 0; }
+.settings-panel fieldset { border: 1px solid #dce8ef; border-radius: 14px; margin: 20px 0; padding: 20px; min-width: 0; }
+.settings-panel legend { font-weight: bold; padding: 0 8px; }
+.settings-panel label { display: block; margin: 12px 0; }
+.settings-panel input:not([type=checkbox]) { display: block; width: 100%; max-width: 360px; min-width: 0; min-height: 48px; border: 1px solid #8caabc; border-radius: 8px; padding: 8px; font-size: 16px; background: #fff; color: #23445e; }
+.settings-panel .check-label { display: flex; gap: 12px; align-items: flex-start; min-height: 48px; }
+.check-label input { width: 24px; height: 24px; flex-shrink: 0; margin: 3px 0; }
+.settings-actions { display: flex; flex-wrap: wrap; gap: 16px; }
+.settings-actions button { border: 1px solid #167ac9; border-radius: 12px; min-height: 48px; padding: 10px 18px; }
+.settings-review { margin-top: 30px; border-top: 1px solid #dce8ef; padding-top: 20px; }
+.settings-review h2 { font-size: 20px; margin: 18px 0; }
+.settings-review ul { padding-left: 24px; }
+.settings-review > ul > li { margin: 14px 0; }
+#settings-message { font-weight: bold; color: #176ba9; }
+@media (max-width: 600px) { .settings-panel { padding: 18px; } .settings-panel fieldset { padding: 12px; } .ride-card-body h2 { font-size: 21px; } }

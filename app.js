@@ -1,6 +1,12 @@
 (() => {
   'use strict';
   const { categories, samples, attractions } = window.UNIVA_DATA;
+  const settingsApi = window.UNIVA_SETTINGS;
+  const storage = () => window.localStorage;
+  const loaded = settingsApi.load(storage);
+  let settings = loaded.value;
+  let settingMessage = loaded.warning;
+  const assessments = () => attractions.map(item => ({ item, result: settingsApi.evaluate(item, settings) }));
   const main = document.getElementById('main');
   const illustration = `<svg class="adventure" viewBox="0 0 420 240" fill="none" aria-hidden="true"><path d="M30 190C90 135 280 148 396 199" stroke="#97d2df" stroke-width="2" stroke-dasharray="6 8"/><ellipse cx="234" cy="210" rx="155" ry="17" fill="#c4e6f0"/><path d="M112 200V125h38v75m120 0v-75h38v75" fill="#61b2df"/><path d="m105 125 26-42 26 42m106 0 26-42 26 42" fill="#3079c7"/><path d="M155 200v-94h110v94" fill="#fff7df"/><path d="m147 107 63-59 63 59" fill="#ffbf51"/><path d="M195 200v-36a15 15 0 0 1 30 0v36" fill="#3184bd"/><path d="M205 48V16l35 12-35 12" fill="#f17c7d"/><path d="M127 144h8v16h-8m159-16h8v16h-8M180 119h12v17h-12m36-17h12v17h-12" fill="#fff"/><path d="m61 83 5 12 13 1-10 9 3 13-11-7-12 7 3-13-10-9 14-1m276-47 4 10 12 1-9 7 3 12-10-6-9 6 2-12-9-7 12-1" fill="#ffca55"/><path d="M323 157c-31-26-16-52 7-52s33 26-7 52" fill="#fb9998"/><path d="m323 157 2 24" stroke="#6b9eaf" stroke-width="2"/><path d="M44 164c-18-22-8-41 9-39s23 23-9 39" fill="#ffce64"/><path d="m44 164 9 24" stroke="#6b9eaf" stroke-width="2"/><path d="M74 54h39m-26-9h34m216 101h30" stroke="white" stroke-width="9" stroke-linecap="round"/></svg>`;
   function home() {
@@ -23,49 +29,89 @@
       ${item.image.isPlaceholder ? '<span class="image-label">かりの がぞう</span>' : ''}
     </div>`;
   }
+  function childTitle(name) {
+    return name.split(' ').map(part => `<span class="name-part">${escapeHtml(part)}</span>`).join(' ');
+  }
   function ridesList() {
+    const shown = assessments().filter(row => row.result.visible);
+
     return `<div class="inner">${back()}
       <section class="list-header blue"><span class="icon" aria-hidden="true">🎢</span><p class="eyebrow">たんけんして みよう</p><h1>のりもの</h1><p>きになる ものを もっと みよう！</p></section>
       <aside class="notice"><strong>どんな のりものが あるかな？</strong><p>がぞうは イメージです。ほんとうの しゃしんでは ありません。</p></aside>
-      <div class="ride-grid">${attractions.filter(item => item.category === 'rides').map(item => `
+      <p class="filter-note">${settings.height === null ? 'しんちょうの しぼりこみは みせっていです。' : 'おうちの ひとの せっていで ひょうじしています。'} のれるかどうかは おうちの ひとと かくにんしてね。</p>
+      ${shown.length === 0 ? '<section class="empty-state"><h2>いまの せっていでは みつからなかったよ</h2><p>おうちの ひとと せっていを かくにんしてね。</p><a class="back" href="#parents">おうちの ひとへ →</a></section>' : ''}
+      <div class="ride-grid">${shown.map(({ item }) => `
         <a class="ride-card" href="#attraction/${encodeURIComponent(item.id)}">
           ${imageView(item)}
           <div class="ride-card-body"><span class="sample-tag">${item.isSample ? 'サンプル・つくりばなし' : 'のりもの'}</span>
-            <h2>${escapeHtml(item.childName)}</h2><p>${escapeHtml(item.shortDescription)}</p>
+            <h2>${childTitle(item.childName)}</h2><p>${escapeHtml(item.shortDescription)}</p>
             <span class="more-button">もっと みる <span aria-hidden="true">→</span></span>
           </div>
         </a>`).join('')}</div></div>`;
   }
   function heightText(item) {
-    if (item.minimumHeightStatus === 'none') return '最低身長の制限なし';
+    if (item.minimumHeightStatus === 'none') return 'しんちょうの いちばん ちいさい きまりは ないよ';
     if (item.minimumHeightStatus === 'restricted' && item.minimumHeightCm !== null) {
       return `${item.minimumHeightCm}cm いじょう`;
     }
-    return '未確認';
+    return 'まだ かくにんできていないよ';
   }
   function detail(item) {
+    if (!settingsApi.evaluate(item, settings).visible) return hiddenDetail();
     const linkLabels = {
-      introduction: '公式 アトラクション紹介',
-      safety: '公式 利用基準',
-      height: '公式 身長制限一覧'
+      introduction: 'こうしき のりものの しょうかい',
+      safety: 'こうしき りようの きまり',
+      height: 'こうしき しんちょうの きまり'
     };
     const accompaniment = item.accompanimentConditions;
     return `<div class="inner">${back()}<article class="ride-detail">
       ${imageView(item)}<div class="ride-card-body">
         <p class="ride-area">${escapeHtml(item.area)}</p>
-        <h1>${escapeHtml(item.officialName)}</h1><p>${escapeHtml(item.shortDescription)}</p>
+        <h1>${childTitle(item.childName)}</h1><p class="official-name">せいしきな なまえ：${escapeHtml(item.officialName)}</p><p>${escapeHtml(item.shortDescription)}</p>
         <dl class="ride-facts">
           <div><dt>しんちょう</dt><dd>${heightText(item)}${item.maximumHeightCm !== null ? `<br>${item.maximumHeightCm}cm いか` : ''}</dd></div>
-          <div><dt>つきそい</dt><dd>${accompaniment?.requiredBelowHeightCm != null ? `${accompaniment.requiredBelowHeightCm}cm みまんは つきそいが ひつようです。` : '未確認'}${item.unaccompaniedHeightCm !== null ? `<br>${item.unaccompaniedHeightCm}cm いじょうは つきそい不要の 身長基準です。` : ''}</dd></div>
-          ${item.otherConditions ? `<div><dt>そのほかの じょうけん</dt><dd>${escapeHtml(item.otherConditions)}</dd></div>` : ''}
+          <div><dt>つきそい</dt><dd>${accompaniment?.requiredBelowHeightCm != null ? `${accompaniment.requiredBelowHeightCm}cmより ちいさい ひとは、おとなと いっしょに のってね。` : 'まだ かくにんできていないよ'}${item.unaccompaniedHeightCm !== null ? `<br>${item.unaccompaniedHeightCm}cm いじょうは、しんちょうの きまりでは ひとりで のれるよ。` : ''}</dd></div>
+          ${item.otherConditions ? `<div><dt>そのほかの じょうけん</dt><dd>${escapeHtml(item.otherConditionsChild || item.otherConditions)}</dd></div>` : ''}
           ${item.durationMinutes !== null ? `<div><dt>かかる じかん</dt><dd>${item.durationIsApproximate ? 'やく ' : ''}${item.durationMinutes}ふん</dd></div>` : ''}
-          ${item.motionFeatures ? `<div><dt>うごきの とくちょう</dt><dd>${item.motionFeatures.map(escapeHtml).join('・')}</dd></div>` : ''}
+          ${item.motionFeatures ? `<div><dt>うごきの とくちょう</dt><dd>${(item.motionFeaturesChild || item.motionFeatures).map(escapeHtml).join('・')}</dd></div>` : ''}
         </dl>
         <aside class="notice"><strong>おうちの ひとと かくにんしてね</strong><p>しんちょうだけで のれるとは かぎりません。<br>ほかの りようじょうけんも こうしきサイトで かくにんしてね。</p></aside>
         <a class="official-link" href="${escapeHtml(item.officialUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(linkLabels[item.officialLinkType])} ↗<small>あたらしい タブで ひらく</small></a>
-        <p class="checked-date">情報確認日：${escapeHtml(item.informationCheckedAt)}（提供された公式確認情報）</p>
+        <p class="checked-date">じょうほうを かくにんした ひ：${escapeHtml(item.informationCheckedAt)}（こうしきサイトの かくにんじょうほう）</p>
         <a class="more-button" href="#category/rides">← のりものの いちらんへ</a>
       </div></article></div>`;
+  }
+  function hiddenDetail() {
+    return `<div class="inner">${back()}<section class="empty-state"><h1>この ページは いま ひょうじしていないよ</h1><p>おうちの ひとと せっていを かくにんしてね。</p><a class="back" href="#category/rides">← のりものの いちらんへ</a></section></div>`;
+  }
+  function parentsPage() {
+    const rows = assessments();
+    const hidden = rows.filter(row => !row.result.visible);
+    const checked = key => settings[key] ? ' checked' : '';
+    return `<div class="inner">${back()}<section class="settings-panel"><h1>おうちの ひとへ</h1>
+      <p>設定はこのブラウザ内にだけ保存します。外部へ送信せず、URLにも含めません。</p>
+      <p class="notice">身長条件だけで利用できるとは限りません。訪問日の営業は保証しません。年齢・来園予定日は保存できますが、公式データが未登録のため自動判定には使いません。</p>
+      <p id="settings-message" role="status">${escapeHtml(settingMessage)}</p>
+      <form id="settings-form" novalidate>
+        <fieldset><legend>基本情報</legend>
+          <label>年齢（整数・任意）<input id="age" type="number" min="0" max="120" step="1" inputmode="numeric" value="${settings.age ?? ''}"></label>
+          <label>身長（cm・小数第1位まで・任意）<input id="height" type="number" min="0.1" max="300" step="0.1" inputmode="decimal" value="${settings.height ?? ''}"></label>
+          <label>来園予定日（任意）<input id="visitDate" type="date" value="${escapeHtml(settings.visitDate)}"></label>
+          <label class="check-label"><input id="accompanied" type="checkbox"${checked('accompanied')}>付き添い条件を満たす大人と一緒に利用する</label>
+        </fieldset>
+        <fieldset><legend>表示設定</legend>
+          <label class="check-label"><input id="hideHeightMismatch" type="checkbox"${checked('hideHeightMismatch')}>身長・付き添い条件を満たさない施設を非表示にする（判定に必要な身長条件が未確認の施設も除外）</label>
+          <label class="check-label"><input id="includeUnknownOperations" type="checkbox"${checked('includeUnknownOperations')}>営業状況が未確認の施設も候補に含める</label>
+        </fieldset>
+        <div class="settings-actions"><button type="submit" class="more-button">設定を保存・変更する</button><button type="button" id="reset-settings">設定をリセットする</button></div>
+      </form>
+      <section class="settings-review"><h2>保存済み設定での表示対象</h2><p>登録施設数：${rows.length} ／ 表示対象施設数：${rows.length - hidden.length} ／ 非表示施設数：${hidden.length}</p>
+      <p>${settings.height === null ? '身長は未設定です。身長による絞り込みは行わず、利用可能とは判定しません。' : '登録済みの身長・付き添い条件で候補を選びます。条件を満たしても利用を保証しません。'}</p>
+      ${hidden.length ? '<ul>' + hidden.map(({item, result}) => `<li><strong>${escapeHtml(item.officialName)}</strong><ul>${result.reasons.map(reason => `<li>${escapeHtml(reason)}</li>`).join('')}</ul></li>`).join('') + '</ul>' : '<p>非表示の施設はありません。</p>'}
+      <h2>利用条件・営業状況が未確認の施設</h2>
+      <ul>${rows.map(({item, result}) => `<li><strong>${escapeHtml(item.officialName)}</strong><p>${result.unknown.map(escapeHtml).join(' ')}</p></li>`).join('')}</ul>
+      <p>情報確認日：2026-12-12。提供された公式確認情報を使用しています。年齢条件・付き添い者の追加条件・暗さ・音・刺激・営業状況などは未確認です。最新の利用条件は各詳細の公式リンクで確認してください。</p>
+      </section><a class="back" href="#category/rides">のりものの いちらんへ →</a></section></div>`;
   }
   function missingDetail() {
     return `<div class="inner">${back()}<section class="pending"><h1>ページが みつからないよ</h1><p>いちらんから えらんでね。</p><a class="back" href="#category/rides">← のりものの いちらんへ</a></section></div>`;
@@ -74,8 +120,8 @@
     if (c.id === 'rides') return ridesList();
     return `<div class="inner">${back()}<section class="list-header ${c.color}"><span class="icon" aria-hidden="true">${c.icon}</span><p class="eyebrow">たんけんして みよう</p><h1>${c.name}</h1><p>${c.hint}</p></section><aside class="notice"><strong>おためしの サンプルだよ</strong><p>ここに あるのは、つくりばなしです。<br>ほんとうの USJの しせつでは ありません。</p></aside><div class="sample-grid">${samples.filter(s => s.category === c.id).map(s => `<article class="sample-card"><span class="sample-tag">サンプル・つくりばなし</span><h2>${s.name}</h2><p>${s.description}</p><span class="badge">くわしい ページは じゅんびちゅう</span></article>`).join('')}</div></div>`;
   }
-  function pending(title, icon, parents) {
-    return `<div class="inner">${back()}<section class="pending"><span class="pending-icon" aria-hidden="true">${icon}</span><h1>${title}</h1><span class="badge">じゅんびちゅう</span><p>もうすこし まっていてね。</p>${parents ? '<div class="parent-info"><h2>保護者の方へ</h2><p>6歳程度のお子さまが楽しく調べるための、非公式ポータルの試作版です。のりもの8施設は、2026年12月12日に公式サイトを確認したものとして提供された情報を掲載しています。他カテゴリーは架空のサンプルです。身長条件だけで利用可能とは断定できません。訪問日の営業を保証するものではありません。最新の営業状況とすべての利用条件を公式サイトで確認してください。</p><p>設定・絞り込み・保存機能は未実装です。今後の個人設定は端末内に保存する設計とし、個人情報や旅行情報を公開リポジトリに保存しません。掲載情報は本開発環境では再確認していません。暗さ・音・刺激の強さ、営業状況・休止期間などは未確認です。</p></div>' : ''}</section></div>`;
+  function pending(title, icon) {
+    return `<div class="inner">${back()}<section class="pending"><span class="pending-icon" aria-hidden="true">${icon}</span><h1>${title}</h1><span class="badge">じゅんびちゅう</span><p>もうすこし まっていてね。</p></section></div>`;
   }
   function render(focus = true) {
     const route = location.hash.slice(1) || 'home';
@@ -86,7 +132,7 @@
     else if (item) { main.innerHTML = detail(item); title = item.childName; }
     else if (route.startsWith('attraction/')) { main.innerHTML = missingDetail(); title = 'ページが みつからないよ'; }
     else if (route === 'favorites') { main.innerHTML = pending('ぼくの おきにいり', '☆'); title = 'ぼくの おきにいり'; }
-    else if (route === 'parents') { main.innerHTML = pending('おうちの ひとへ', '☺', true); title = 'おうちの ひとへ'; }
+    else if (route === 'parents') { main.innerHTML = parentsPage(); title = 'おうちの ひとへ'; }
     else if (route === 'search') { main.innerHTML = pending('ことばで さがす', '⌕'); title = 'ことばで さがす'; }
     else { main.innerHTML = home(); }
     document.title = title === 'ユニバきっず' ? title : `${title} | ユニバきっず`;
@@ -100,10 +146,36 @@
     }
   }, true);
   main.addEventListener('submit', event => {
+    if (event.target.id === 'settings-form') {
+      event.preventDefault();
+      const form = event.target;
+      const raw = {};
+      for (const key of ['age', 'height', 'visitDate']) raw[key] = form.querySelector('#' + key).value;
+      for (const key of ['accompanied', 'hideHeightMismatch', 'includeUnknownOperations']) raw[key] = form.querySelector('#' + key).checked;
+      const result = settingsApi.validate(raw);
+      // number入力の不完全な文字列は空文字になることがあるためbadInputも検査する。
+      if (result.errors.length || !form.checkValidity()) {
+        const message = document.getElementById('settings-message');
+        message.textContent = result.errors.join(' ') || '入力値が正しくありません。年齢・身長・日付を確認してください。';
+        form.reportValidity();
+        return;
+      }
+      settings = result.value;
+      settingMessage = settingsApi.save(storage, settings) ? '設定を保存しました。下の確認欄も更新しました。' : 'このブラウザに保存できません。このページを開いている間だけ設定を使います。';
+      main.innerHTML = parentsPage();
+      document.getElementById('settings-message').scrollIntoView({ block: 'center' });
+      return;
+    }
     if (event.target.id !== 'search-form') return;
     event.preventDefault();
     // 検索語はURLやストレージに残さない。検索機能は次期実装。
     location.hash = 'search';
+  });
+  main.addEventListener('click', event => {
+    if (event.target.id !== 'reset-settings') return;
+    settings = settingsApi.defaults();
+    settingMessage = settingsApi.reset(storage) ? '設定をリセットしました。' : 'この画面の設定はリセットしましたが、保存データを削除できません。再読み込みすると以前の設定に戻る場合があります。';
+    main.innerHTML = parentsPage();
   });
   window.addEventListener('hashchange', () => render());
   render(false);

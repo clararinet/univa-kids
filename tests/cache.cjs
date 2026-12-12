@@ -6,8 +6,8 @@ const path = require('node:path');
 const http = require('node:http');
 const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
-const oldFile = file => execFileSync('git', ['show', `feat/univa-kids-v0.2:${file}`], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
-const originalHtml = execFileSync('git', ['show', '0dcb67b:index.html'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+const oldFile = file => execFileSync('git', ['show', `e584481:${file}`], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+const originalHtml = execFileSync('git', ['show', 'e584481:index.html'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
 let phase = 'seed';
 const requests = [];
 const server = http.createServer((req, res) => {
@@ -36,25 +36,29 @@ const server = http.createServer((req, res) => {
     await page.goto(base + '#category/rides');
     await page.locator('.ride-card').first().waitFor();
     assert.ok((await page.locator('footer').innerText()).includes('Ver.0.3'));
-    assert.equal(await page.locator('.ride-card').count(), 2);
-    assert.ok((await page.locator('.ride-grid').innerText()).includes('くもの コースター'));
-    assert.ok((await page.locator('.notice').innerText()).includes('つくりもの'));
-    console.log('Reproduced: Ver.0.3 HTML + cached Ver.0.2 JS -> 2 fictional cards');
+    assert.equal(await page.locator('.ride-card').count(), 8);
+    assert.ok((await page.locator('.ride-grid').innerText()).includes('クッパの挑戦状'));
+    console.log('Seeded: Ver.0.3.1 CSS+JS cached before Ver.0.4 update');
     phase = 'fixed';
     // キャッシュを消さずに、版付きURLを含む修正版HTMLへ移動する。
-    await page.goto(base + '?release=0.3.1#category/rides');
+    await page.goto(base + '?release=0.4#category/rides');
     await page.locator('.ride-card').first().waitFor();
-    assert.ok((await page.locator('footer').innerText()).includes('Ver.0.3.1'));
+    assert.ok((await page.locator('footer').innerText()).includes('Ver.0.4'));
     assert.equal(await page.locator('.ride-card').count(), 8);
     assert.ok(!(await page.locator('main').innerText()).includes('くもの コースター'));
     for (const file of ['style.css', 'data.js', 'app.js']) {
-      assert.ok(requests.includes('/' + file + '?v=0.3.1'));
-      assert.equal(requests.filter(r => r === '/' + file).length, 1);
+      assert.ok(requests.includes('/' + file + '?v=0.4'));
+      assert.equal(requests.filter(r => r === '/' + file + '?v=0.3.1').length, 1);
     }
+    assert.ok(requests.includes('/settings.js?v=0.4'));
+    await page.locator('.parent-link').click();
+    await page.locator('#settings-form').waitFor();
+    await page.locator('.back[href="#home"]').click();
+    await page.goto(base + '?release=0.4#category/rides');
     // 旧URLがまだキャッシュされていることも、キャッシュ消去なしで検証。
-    const cachedOldData = await page.evaluate(() => fetch('./data.js').then(r => r.text()));
-    assert.ok(cachedOldData.includes('sample-cloud-coaster'));
-    assert.equal(requests.filter(r => r === '/data.js').length, 1);
+    const cachedOldData = await page.evaluate(() => fetch('./data.js?v=0.3.1').then(r => r.text()));
+    assert.ok(cachedOldData.includes('クッパの挑戦状'));
+    assert.equal(requests.filter(r => r === '/data.js?v=0.3.1').length, 1);
     await page.waitForFunction(() => [...document.querySelectorAll('.ride-image img')].every(i => i.complete && i.naturalWidth > 0));
     await page.locator('a[href="#attraction/mario-kart"]').click();
     await page.locator('.ride-facts').waitFor();

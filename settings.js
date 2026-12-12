@@ -1,0 +1,92 @@
+/* 判定・入力検証・保存を描画から分離。個人設定はこの端末以外へ送信しない。 */
+(function (root) {
+  'use strict';
+  const KEY = 'univa-kids.settings.v1';
+  const defaults = () => ({ age: null, height: null, visitDate: '', accompanied: false, hideHeightMismatch: true, includeUnknownOperations: true });
+  function validate(raw) {
+    const value = defaults();
+    const errors = [];
+    function number(key, label, min, max, decimals) {
+      const text = raw[key] == null ? '' : String(raw[key]).trim();
+      if (!text) return;
+      const pattern = decimals ? /^\d+(\.\d)?$/ : /^\d+$/;
+      const n = Number(text);
+      if (!pattern.test(text) || !Number.isFinite(n) || n < min || n > max) {
+        errors.push(`${label}は${min}〜${max}の${decimals ? '数値（小数第1位まで）' : '整数'}で入力してください。`);
+      } else value[key] = n;
+    }
+    number('age', '年齢', 0, 120, false);
+    number('height', '身長', 0.1, 300, true);
+    const date = raw.visitDate == null ? '' : String(raw.visitDate);
+    if (date) {
+      const d = new Date(date + 'T00:00:00Z');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(d.getTime()) || d.toISOString().slice(0, 10) !== date) errors.push('来園予定日を正しい日付で入力してください。');
+      else value.visitDate = date;
+    }
+    for (const key of ['accompanied', 'hideHeightMismatch', 'includeUnknownOperations']) {
+      if (typeof raw[key] !== 'boolean') errors.push('表示設定の値が正しくありません。');
+      else value[key] = raw[key];
+    }
+    return { value, errors };
+  }
+  function load(storage) {
+    try {
+      const text = storage().getItem(KEY);
+      if (text === null) return { value: defaults(), warning: '' };
+      const raw = JSON.parse(text);
+      if (!raw || raw.version !== 1 || !raw.settings) throw new Error('invalid');
+      const result = validate(raw.settings);
+      if (result.errors.length) throw new Error('invalid');
+      return { value: result.value, warning: '' };
+    } catch {
+      return { value: defaults(), warning: '保存した設定を読み込めませんでした。未設定で表示します。この画面で設定し直せます。' };
+    }
+  }
+  function save(storage, value) {
+    try { storage().setItem(KEY, JSON.stringify({ version: 1, settings: value })); return true; } catch { return false; }
+  }
+  function reset(storage) {
+    try { storage().removeItem(KEY); return true; } catch { return false; }
+  }
+  function evaluate(item, settings) {
+    const reasons = [];
+    const unknown = [];
+    let heightStatus = settings.height === null ? 'unset' : 'matches-known';
+    if (settings.height !== null) {
+      const h = settings.height;
+      const failures = [];
+      if (item.minimumHeightStatus === 'restricted' && Number.isFinite(item.minimumHeightCm)) {
+        if (h < item.minimumHeightCm) failures.push(`最低身長${item.minimumHeightCm}cmに達していません。`);
+      } else if (item.minimumHeightStatus !== 'none') {
+        unknown.push('最低身長条件が未確認です。');
+        heightStatus = 'unknown';
+      }
+      if (Number.isFinite(item.maximumHeightCm) && h > item.maximumHeightCm) failures.push(`最大身長${item.maximumHeightCm}cmを超えています。`);
+      if (Number.isFinite(item.unaccompaniedHeightCm)) {
+        if (h < item.unaccompaniedHeightCm && !settings.accompanied) failures.push(`${item.unaccompaniedHeightCm}cm未満では条件を満たす大人の付き添いが必要です。`);
+      } else if (!settings.accompanied) {
+        unknown.push('単独利用可能身長が未確認です。');
+        heightStatus = 'unknown';
+      }
+      // 単独利用可能身長とは別に付き添い境界が登録された場合も尊重する。
+      const boundary = item.accompanimentConditions?.requiredBelowHeightCm;
+      if (Number.isFinite(boundary) && h < boundary && !settings.accompanied && !failures.some(r => r.includes('付き添い'))) failures.push(`${boundary}cm未満では大人の付き添いが必要です。`);
+      if (failures.length) heightStatus = 'fails';
+      if (settings.hideHeightMismatch) reasons.push(...failures, ...(heightStatus === 'unknown' ? unknown : []));
+    } else unknown.push('身長未設定のため身長条件を判定していません。');
+    if (item.maximumHeightCm == null) unknown.push('最大身長条件が未確認です。');
+    if (item.ageConditions == null) unknown.push('年齢条件が未確認です。');
+    if (item.accompanimentConditions?.additionalConditions == null) unknown.push('付き添い者の追加条件が未確認です。');
+    unknown.push('身長以外の利用条件は公式サイトで確認してください。');
+    // 営業データが未登録の間は、日付や休止情報から営業中と推測しない。
+    const operationsUnknown = !item.operatingPeriod?.start || item.suspension?.status === 'unverified';
+    if (operationsUnknown) {
+      unknown.push('来園日の営業状況が未確認です。');
+      if (!settings.includeUnknownOperations) reasons.push('営業状況が未確認の施設を含めない設定です。');
+    }
+    return { visible: reasons.length === 0, reasons, unknown, heightStatus, operationsUnknown };
+  }
+  const api = { KEY, defaults, validate, load, save, reset, evaluate };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.UNIVA_SETTINGS = api;
+})(typeof window !== 'undefined' ? window : globalThis);

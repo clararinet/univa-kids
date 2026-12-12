@@ -14,7 +14,7 @@ window.UNIVA_DATA = {
     "id": "mario-kart",
     "isSample": false,
     "officialName": "マリオカート ～クッパの挑戦状～",
-    "childName": "マリオカート ～クッパの挑戦状～",
+    "childName": "マリオカート ～クッパの ちょうせんじょう～",
     "searchAliases": [
       "マリオカート ～クッパの挑戦状～"
     ],
@@ -108,7 +108,7 @@ window.UNIVA_DATA = {
     "id": "donkey-kong",
     "isSample": false,
     "officialName": "ドンキーコングのクレイジー・トロッコ",
-    "childName": "ドンキーコングのクレイジー・トロッコ",
+    "childName": "ドンキーコングの トロッコ",
     "searchAliases": [
       "ドンキーコングのクレイジー・トロッコ"
     ],
@@ -296,7 +296,7 @@ window.UNIVA_DATA = {
     "id": "minion-ride",
     "isSample": false,
     "officialName": "ミニオン・ハチャメチャ・ライド",
-    "childName": "ミニオン・ハチャメチャ・ライド",
+    "childName": "ミニオンの ハチャメチャ・ライド",
     "searchAliases": [
       "ミニオン・ハチャメチャ・ライド"
     ],
@@ -390,7 +390,7 @@ window.UNIVA_DATA = {
     "id": "minion-ice",
     "isSample": false,
     "officialName": "ミニオン・ハチャメチャ・アイス",
-    "childName": "ミニオン・ハチャメチャ・アイス",
+    "childName": "ミニオンの ハチャメチャ・アイス",
     "searchAliases": [
       "ミニオン・ハチャメチャ・アイス"
     ],
@@ -476,7 +476,7 @@ window.UNIVA_DATA = {
     "id": "hippogriff",
     "isSample": false,
     "officialName": "フライト・オブ・ザ・ヒッポグリフ",
-    "childName": "フライト・オブ・ザ・ヒッポグリフ",
+    "childName": "ヒッポグリフの コースター",
     "searchAliases": [
       "フライト・オブ・ザ・ヒッポグリフ"
     ],
@@ -505,6 +505,7 @@ window.UNIVA_DATA = {
     "ageConditions": null,
     "durationMinutes": 2,
     "durationIsApproximate": true,
+    "motionFeaturesChild": ["きゅうに はやくなる", "かたむく", "のぼる", "おちる"],
     "motionFeatures": [
       "急な加速",
       "傾き",
@@ -585,7 +586,7 @@ window.UNIVA_DATA = {
     "id": "jurassic-park",
     "isSample": false,
     "officialName": "ジュラシック・パーク・ザ・ライド",
-    "childName": "ジュラシック・パーク・ザ・ライド",
+    "childName": "ジュラシック・パークの ライド",
     "searchAliases": [
       "ジュラシック・パーク・ザ・ライド"
     ],
@@ -697,6 +698,7 @@ window.UNIVA_DATA = {
       "additionalConditions": null
     },
     "otherConditions": "一人で座り、安定した姿勢を保てること",
+    "otherConditionsChild": "ひとりで すわって、からだを しっかり ささえられること",
     "ageConditions": null,
     "durationMinutes": null,
     "durationIsApproximate": null,

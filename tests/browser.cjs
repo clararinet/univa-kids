@@ -19,28 +19,28 @@ const assert=require('node:assert/strict');
      const [rideId,minimum]=expected[i];
      assert.equal(new URL(page.url()).hash,'#attraction/'+rideId);
      const facts=await page.locator('.ride-facts').innerText();
-     assert.ok(facts.includes(minimum===null?'最低身長の制限なし':minimum+'cm いじょう'));
-     assert.ok(facts.includes('122cm みまんは つきそいが ひつよう'));
-     assert.ok(facts.includes('122cm いじょうは つきそい不要'));
+     assert.ok(facts.includes(minimum===null?'しんちょうの いちばん ちいさい きまりは ないよ':minimum+'cm いじょう'));
+     assert.ok(facts.includes('122cmより ちいさい ひとは、おとなと いっしょに'));
+     assert.ok(facts.includes('122cm いじょうは、しんちょうの きまりでは ひとりで'));
      if(rideId==='hippogriff'){assert.ok(facts.includes('195cm いか'));assert.ok(facts.includes('やく 2ふん'));}
      if(rideId==='yoshi')assert.ok(facts.includes('やく 5ふん'));
      if(!['hippogriff','yoshi'].includes(rideId))assert.ok(!facts.includes('かかる じかん'));
-     if(rideId==='jaws')assert.ok(facts.includes('一人で座り、安定した姿勢を保てること'));
+     if(rideId==='jaws')assert.ok(facts.includes('ひとりで すわって、からだを しっかり'));
      const official=page.locator('.official-link');
      assert.equal(await official.getAttribute('target'),'_blank');
      assert.ok((await official.getAttribute('rel')).includes('noopener'));
      const url=await official.getAttribute('href');
      assert.ok(url.startsWith('https://www.usj.co.jp/web/ja/jp/'));
-     const kind=['yoshi','hippogriff'].includes(rideId)?'アトラクション紹介':['mario-kart','minion-ride'].includes(rideId)?'利用基準':'身長制限一覧';
+     const kind=['yoshi','hippogriff'].includes(rideId)?'のりものの しょうかい':['mario-kart','minion-ride'].includes(rideId)?'りようの きまり':'しんちょうの きまり';
      assert.ok((await official.innerText()).includes(kind));
      await page.getByRole('link',{name:'← のりものの いちらんへ'}).click();await page.locator('.ride-grid').waitFor();
     }
     if(width===1024||width===390)await page.screenshot({path:`${process.env.TMPDIR || "/tmp"}/univa-v03-${width}.png`,fullPage:true});
    }else assert.equal(await page.locator('.sample-card').count(),1);
-   await page.locator('.back').click();await page.locator('.categories').waitFor();
+   await page.locator('.back[href="#home"]').click();await page.locator('.categories').waitFor();
   }
   for(const [selector,hash] of [['.favorites','favorites'],['.parent-link','parents']]){
-   await page.locator(selector).click();await page.waitForURL('**/#'+hash);await page.locator('.pending').waitFor();await page.locator('.back').click();await page.locator('.categories').waitFor();
+   await page.locator(selector).click();await page.waitForURL('**/#'+hash);await page.locator(hash==='parents'?'.settings-panel':'.pending').waitFor();await page.locator('.back[href="#home"]').click();await page.locator('.categories').waitFor();
   }
   await page.locator('.search button').click();await page.waitForURL('**/#search');await page.locator('.pending').waitFor();
   console.log(`${width}x${height}: layout / all categories / all 8 details / existing entrances PASS`);
