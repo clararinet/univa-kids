@@ -898,3 +898,21 @@ summary:focus-visible { outline: 3px solid #174d91; outline-offset: 3px; }
 .card-heading .image-fallback small, .detail-heading .image-fallback small { display: none; }
 .ride-card .image-label { white-space: nowrap; letter-spacing: -1px; }
 footer a { min-height: 44px; }
+
+/* Ver.0.6.4: カテゴリー共通 */
+.emoji-image { display: grid; place-items: center; font-size: 48px; }
+.category-mark { font-size: 18px; }
+.ride-card .card-heading { padding-top: 12px; min-height: 96px; }
+.category-filter { margin: 20px 0; border: 1px solid #cddfe9; border-radius: 14px; background: white; }
+.category-filter summary { cursor: pointer; min-height: 48px; padding: 14px; font-weight: bold; font-size: 18px; }
+.category-filter form { padding: 18px; }
+.category-filter fieldset { min-width: 0; border: 1px solid #dce8ef; border-radius: 12px; margin-bottom: 16px; }
+.filter-choice { display: inline-flex; gap: 10px; align-items: center; padding: 12px; min-height: 48px; font-size: 16px; }
+.filter-choice input { width: 22px; height: 22px; }
+.category-filter select, .category-filter button { min-height: 48px; font: inherit; padding: 10px; border-radius: 10px; margin: 8px; border: 1px solid #8cacc4; }
+.subheading { font-size: 22px; margin: 26px 0 16px; }
+.category-note, .store-brief { font-size: 16px; margin: 16px 0; }
+.ticket-alert { font-size: 18px; font-weight: bold; color: #71501a; background: #fff4d9; border-radius: 10px; padding: 10px; }
+.portal-detail .ride-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.portal-detail .ride-card .card-heading { padding-right: 66px; }
+@media(max-width:800px) { .portal-detail .ride-grid { grid-template-columns: minmax(0,1fr); } }

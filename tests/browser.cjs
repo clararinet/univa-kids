@@ -10,7 +10,7 @@ const assert=require('node:assert/strict');
  for(const [width,height] of [[768,1024],[1024,768],[820,1180],[1180,820],[390,844],[320,568]]){
   await page.setViewportSize({width,height});await page.goto(base);assert.equal(await page.locator('.category').count(),6);await noOverflow();
   for(const id of ['rides','shows','events','food','shops','areas']){
-   await page.locator(`a[href="#category/${id}"]`).click();await page.waitForURL('**/#category/'+id);await page.locator(id==='rides'?'.ride-grid':'.sample-card').waitFor();await noOverflow();
+   await page.locator(`a[href="#category/${id}"]`).click();await page.waitForURL('**/#category/'+id);await page.locator('.ride-grid').first().waitFor();await noOverflow();
    if(id==='rides'){
     assert.equal(await page.locator('.ride-card').count(),17);
     await page.waitForFunction(()=>[...document.querySelectorAll('.ride-image img')].every(i=>i.complete&&i.naturalWidth>0));
@@ -38,10 +38,10 @@ const assert=require('node:assert/strict');
        assert.equal(await link.getAttribute('target'),'_blank');
        assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
      }
-     await page.getByRole('link',{name:'← のりものの いちらんへ'}).click();await page.locator('.ride-grid').waitFor();
+     await page.getByRole('link',{name:'← のりものの いちらんへ'}).click();await page.locator('.ride-grid').first().waitFor();
     }
     if(width===1024||width===390)await page.screenshot({path:`${process.env.TMPDIR || "/tmp"}/univa-v03-${width}.png`,fullPage:true});
-   }else assert.equal(await page.locator('.sample-card').count(),1);
+   }else assert.equal(await page.locator('.ride-card').count(),({shows:3,events:8,food:13,shops:7,areas:10})[id]);
    await page.locator('.back[href="#home"]').click();await page.locator('.categories').waitFor();
   }
   for(const [selector,hash] of [['.favorites','favorites'],['.parent-link','parents']]){
@@ -51,7 +51,7 @@ const assert=require('node:assert/strict');
   console.log(`${width}x${height}: layout / all categories / all 17 details / existing entrances PASS`);
  }
  await page.goto(base+'#attraction/mario-kart');await page.locator('.ride-detail').waitFor();await page.reload();await page.locator('.ride-detail').waitFor();
- await page.getByRole('link',{name:'← のりものの いちらんへ'}).click();await page.locator('.ride-grid').waitFor();await page.goBack();await page.locator('.ride-detail').waitFor();await page.goForward();await page.locator('.ride-grid').waitFor();
+ await page.getByRole('link',{name:'← のりものの いちらんへ'}).click();await page.locator('.ride-grid').first().waitFor();await page.goBack();await page.locator('.ride-detail').waitFor();await page.goForward();await page.locator('.ride-grid').first().waitFor();
  await page.goto(base+'#attraction/not-found');await page.getByRole('heading',{name:'ページが みつからないよ'}).waitFor();
  await page.route('**/assets/*.svg',r=>r.abort());
  for(const hash of ['category/rides','attraction/mario-kart']){

@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const KEY = 'univa-kids.settings.v1';
-  const defaults = () => ({ age: null, height: null, visitDate: '', accompanied: false, hideHeightMismatch: true, includeUnknownOperations: true });
+  const defaults = () => ({ age: null, height: null, visitDate: '', accompanied: false, hideHeightMismatch: true, includeUnknownOperations: true, maxPrice: null, includePaidEvents: true, includeUndatedEvents: true });
   function validate(raw) {
     const value = defaults();
     const errors = [];
@@ -26,6 +26,16 @@
     for (const key of ['accompanied', 'hideHeightMismatch', 'includeUnknownOperations']) {
       if (typeof raw[key] !== 'boolean') errors.push('表示設定の値が正しくありません。');
       else value[key] = raw[key];
+    }
+    if (raw.maxPrice != null && String(raw.maxPrice).trim() !== '') {
+      const text=String(raw.maxPrice).trim();
+      if (!/^\d+$/.test(text) || !Number.isSafeInteger(Number(text))) errors.push('価格上限は0以上の整数で入力してください。');
+      else value.maxPrice=Number(text);
+    }
+    for (const key of ['includePaidEvents','includeUndatedEvents']) {
+      if (raw[key]===undefined) continue; // 旧版の保存データを移行なしで読む。
+      if (typeof raw[key]!=='boolean') errors.push('追加設定の値が正しくありません。');
+      else value[key]=raw[key];
     }
     return { value, errors };
   }

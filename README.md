@@ -1,331 +1,218 @@
-# ユニバきっず Ver.0.6.3.1
+# ユニバきっず Ver.0.6.4
 
-子どもの身体条件や好みに応じて施設を探せる、非公式の子ども専用ポータルです。公式サイトの再現や旅行日程・巡回順の管理を目的としません。写真を収集・転載せず、公式紹介ページへの直接リンクを使います。
+6歳程度の子どもが、身体条件や好みに合わせてUSJで楽しみたいことを探す非公式ポータルです。旅程・巡回順の管理やUSJ公式サイトの再現を目的としません。写真・動画・ロゴを取得/転載せず、公式情報へ案内します。
 
-## Ver.0.6.3から維持する基本仕様
+`feat/univa-kids-v0.6.3.1`（`31f8cff`）から `feat/univa-kids-v0.6.4` で開発。main、既存ブランチ、GitHub Pages設定は変更しません。
 
-- 修正済み `feat/univa-kids-v0.6.3`（`8e069c4`）を起点に `feat/univa-kids-v0.6.3.1` で開発。
-- ユーザー提供の公式身長制限一覧の登録範囲を基準に、既存8件＋新規9件の17施設を登録。
-- 既存8施設のID・実機確認済み公式紹介URLを維持。検索・お気に入り・好み・保護者設定の保存キーと保存形式も維持。
-- 他5カテゴリーのデータと図鑑機能は変更しない。mainとGitHub Pages設定も変更しない。
-- 新規9施設は共通の自作SVGを使用。「イメージ イラスト」と表示し、画像失敗時の代替表示とクレジットを維持。
+## 登録範囲
 
-## Ver.0.6.3時点の出典（今回の補完は後述）
+| カテゴリー | 件数 | 内容 |
+| --- | --- | --- |
+| のりもの | 17 | 既存レコード・ID・公式紹介URLをそのまま維持 |
+| ショー | 3 | 上演時間は長さ。開始時刻は登録しない |
+| イベント | 8 | 既知の開催期間6件、日付未確定2件 |
+| たべもの | 9メニュー＋4飲食店舗 | 基本一覧はメニュー。店舗案内を別に表示 |
+| おみせ | 7 | 商品・在庫・個別エリアは未確認 |
+| エリア | 10 | エリアIDで登録データを参照 |
 
-今回の根拠はユーザーから提供された公式調査情報です。**提供調査日：2026-12-13**。作業環境の現在日付2026-12-12より後であるため、本環境で実際に確認した日とは扱いません。各レコードにも提供情報であることを記録しています。既存情報の出典と確認日は残しています。
+合計58レコード。これはユニバきっずの登録件数で、USJの全施設数ではありません。架空の旧サンプル5件は画面から除き、新規一覧に置き換えました。旧サンプルデータ自体は互換・履歴のため元ファイルに残すものの、検索・お気に入り・画面には使いません。
 
-- [公式身長制限一覧](https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction)：17施設の身長条件・付き添い定義。エリアの対応はユーザー提供表に従う。
-- [ヨッシー利用基準](https://www.usj.co.jp/web/en/us/service-guide/safe/yoshis-adventure)：約5分、ゆっくり移動、緩やかな上り下り・カーブ。
-- [ジュラシック利用基準](https://www.usj.co.jp/web/ja/jp/service-guide/safe/jurassic-park-the-ride)：約7分、急降下・急停止、フォグ/スモーク・ストロボ・水の特殊効果。
-- [フォービドゥン公式紹介](https://www.usj.co.jp/web/en/us/attractions/harry-potter-and-the-forbidden-journey)：約5分、映像連動の動き、熱風・冷気。
+## 出典・確認範囲
 
-上記4URLへの接続は、環境のプロキシ制限 `Tunnel connection failed: 403 Forbidden` で取得できませんでした。ページ本体の再確認・現地営業確認は行えていません。写真取得は行っていません。
+調査日：**2026-12-13のユーザー提供情報**。環境の日付2026-12-12より後の提供日付であり、Codex自身の取得確認日ではありません。`verification.method`、出典と日付で区別します。既存ライドの根拠と確認状態は変更していません。
 
-## 登録施設と身長条件
+公式のエリア一覧、キッズメニュー、ショッピング、クールジャパン2027の4ページへHEAD接続を試行しましたが、すべて環境のCONNECT 403でした。追加の独立取得・施設追加は行わず、提供された最低限の範囲を実装しました。外部サイトの実表示確認と、ローカルでのURL設定/別タブ検証は区別しています。
 
-数値はcm。「なし」は確認済み制限なしを意味し、未確認とは区別します。
+主な出典：
 
-| 固定ID | 正式名称 | 最低 | 付き添い不要 | 上限 |
+- [公式トップ](https://www.usj.co.jp/web/ja/jp/)
+- [クールジャパン2027](https://www.usj.co.jp/web/ja/jp/events/universal-cool-japan-2027)
+- [コナン関連公式発表](https://www.usj.co.jp/company/news/2026/1020/)
+- [レストラン一覧](https://www.usj.co.jp/web/ja/jp/restaurants/)、[キッズメニュー](https://www.usj.co.jp/web/ja/jp/restaurants/kids-menu)
+- [ショップ一覧](https://www.usj.co.jp/web/ja/jp/shopping)、[ニューヨーク・エリア](https://www.usj.co.jp/web/ja/jp/areas/new-york)
+- [エリア一覧](https://www.usj.co.jp/web/ja/jp/areas/)
+
+### ショー
+
+| ID | 名称 | エリア | 所要時間 | 公式紹介 |
 | --- | --- | --- | --- | --- |
-| mario-kart | マリオカート ～クッパの挑戦状～ | 107 | 122 | なし |
-| donkey-kong | ドンキーコングのクレイジー・トロッコ | 107 | 122 | なし |
-| yoshi | ヨッシー・アドベンチャー | 92 | 122 | なし |
-| minion-ride | ミニオン・ハチャメチャ・ライド | 102 | 122 | なし |
-| minion-ice | ミニオン・ハチャメチャ・アイス | 92 | 122 | なし |
-| hippogriff | フライト・オブ・ザ・ヒッポグリフ | 92 | 122 | 195 |
-| jurassic-park | ジュラシック・パーク・ザ・ライド | 107 | 122 | なし |
-| jaws | ジョーズ | なし | 122 | なし |
-| minion-mission | ミニオン・ハチャメチャ・ミッション ～大悪党への道～ | なし | 122 | なし |
-| forbidden-journey | ハリー・ポッター・アンド・ザ・フォービドゥン・ジャーニー | 122 | 122 | なし |
-| flying-dinosaur | ザ・フライング・ダイナソー | 132 | 132 | 198 |
-| snoopy-ace | スヌーピーのフライング・エース・アドベンチャー | 92 | 122 | なし |
-| flying-snoopy | フライング・スヌーピー | 92 | 122 | なし |
-| cupcake-dream | ハローキティのカップケーキ・ドリーム | なし | 122 | なし |
-| space-fantasy | スペース・ファンタジー・ザ・ライド | 102 | 122 | なし |
-| hollywood-dream | ハリウッド・ドリーム・ザ・ライド | 132 | 132 | なし |
-| backdrop | ハリウッド・ドリーム・ザ・ライド ～バックドロップ～ | 132 | 132 | なし |
+| show-waterworld | ウォーターワールド | area-waterworld | 約20分 | https://www.usj.co.jp/web/ja/jp/attractions/waterworld |
+| show-sing | シング・オン・ツアー | area-hollywood | 約20分 | https://www.usj.co.jp/web/ja/jp/attractions/sing-on-tour/ |
+| show-monsters | ユニバーサル・モンスター・ライブ・ロックンロール・ショー | area-hollywood | 約30分 | https://www.usj.co.jp/web/ja/jp/attractions/universal-monster-live-rock-and-roll-show |
 
-付き添い者は「精神的・身体的に健康な中学生以上で、対象施設の利用基準を満たす者」。従来の `accompanied` の保存値を維持し、表示を「条件を満たす人」に改めました。付き添い者を単に成人年齢で判定しません。
+身長制限なしは提供情報に基づく記録で、他の利用条件なしを意味しません。ウォーターワールドの水濡れ可能性・火炎・大音量・スタント、シングのフォグ・ストロボ・大音量・暗闇、モンスターの音楽・登場を登録。モンスターの特殊効果や主観的な怖さは未確認です。シングの個別利用基準は登録し、他2件は未確認として公式情報へ案内します。当日の上演開始時刻・開催状況は公式サイト/公式アプリで確認する方針です。
 
-ジョーズとカップケーキは、自力で座り安定した姿勢を保つことなどの条件を `otherConditions` と子ども向け文に分けて管理し、詳細に注意を表示します。身長だけで利用可能とは断定しません。
+### イベント
 
-## エリア・参考分類
+| ID | 名称 | 開催期間 | 個別紹介URL |
+| --- | --- | --- | --- |
+| event-sailor-moon | 美少女戦士セーラームーン・ザ・ミラクル 4-D ～ムーン・パレス編 デラックス～ | 2026-12-02〜2027-04-05 | 未確認（まとめ/一覧への代替） |
+| event-conan-escape | 名探偵コナン・ザ・エスケープ ～名探偵への序章～ | 2027-02-10〜2027-06-30 | https://www.usj.co.jp/web/ja/jp/events/universal-cool-japan-2027/conan/escape |
+| event-conan-restaurant | 名探偵コナン・ライブ・レストラン | 2027-02-10〜2027-06-30 | https://www.usj.co.jp/web/ja/jp/events/universal-cool-japan-2027/conan/restaurant |
+| event-conan-ride | 名探偵コナン×ストーリー・ライド | 2027-02-10〜2027-06-30 | 未確認（まとめ/一覧への代替） |
+| event-kusuriya | 薬屋のひとりごと ミステリー・レストラン ～水上食楼の謎～ | 2027-02-10〜2027-05-31 | 未確認（まとめ/一覧への代替） |
+| event-alchemist | 鋼の錬金術師 FULLMETAL ALCHEMIST | 2027年春予定・日付未確定 | 未確認（まとめ/一覧への代替） |
+| event-yomi | 黄泉のツガイ | 2027年春予定・日付未確定 | 未確認（まとめ/一覧への代替） |
+| event-unispring | ユニ春2027 | 2027-01-29〜2027-04-04 | 未確認（まとめ/一覧への代替） |
 
-| エリア | 施設 |
-| --- | --- |
-| スーパー・ニンテンドー・ワールド | マリオカート ～クッパの ちょうせんじょう～、ドンキーコングの トロッコ、ヨッシー・アドベンチャー |
-| ミニオン・パーク | ミニオンの ハチャメチャ・ライド、ミニオンの ハチャメチャ・アイス、ミニオンの ミッション |
-| ウィザーディング・ワールド・オブ・ハリー・ポッター | ヒッポグリフの コースター、ハリー・ポッターの フォービドゥン・ジャーニー |
-| ジュラシック・パーク | ジュラシック・パークの ライド、フライング・ダイナソー |
-| アミティ・ビレッジ | ジョーズ |
-| ユニバーサル・ワンダーランド | スヌーピーの フライング・エース、フライング・スヌーピー、ハローキティの カップケーキ・ドリーム |
-| ハリウッド・エリア | スペース・ファンタジー、ハリウッド・ドリーム、ハリウッド・ドリーム バックドロップ |
+- 期間は日本時間の暦日文字列で比較し、開始日と終了日の両端を含む。UTC変換しない。来園日未設定では期間による除外をしない。期間外は一覧・検索・お気に入り・詳細・エリア経由でも除外する。
+- 開始/終了日未確定を期間内と断定しない。既存の営業未確認表示設定と、任意の開催日未確定設定に従う。
+- 期間内でも当日の開催・空席・購入・営業を保証しない。ライブ・レストランの非上演日は個別日未確認のため、当日開催を自動判定しない。
+- エスケープはステージ18、ライブ・レストランはピーコック・シアター。両方に専用有料チケット表示を付ける。
+- ライブ・レストランの発表時税込価格は12歳以上7,000〜8,400円、4〜11歳2,600〜3,200円。これは価格区分で、参加可能年齢の断定に使用しない。4歳未満の条件は未確認。
+- ストーリー・ライドは `baseRideId: hollywood-dream` で参照し、既存ライドの身体条件を最低限適用。イベント独自の追加条件は未確認。
+- ユニ春は対象条件を未確認とし、子どもの通常画面にも確認案内を表示。6歳が利用できる体験とは判定しない。
 
-好きなタグはユーザー指定の**独自参考分類**です。公式の刺激評価や安全性の判定ではありません。レコードの `basis: editorial`, `status: reference` とカードの「さんこう」で区別します。
+### 飲食店舗とメニュー
 
-| 施設ID | 参考タグ |
-| --- | --- |
-| mario-kart | キャラクター、ぼうけん |
-| donkey-kong | キャラクター、ぼうけん、スピード |
-| yoshi | キャラクター、のんびり |
-| minion-ride | キャラクター、おもしろい |
-| minion-ice | キャラクター、おもしろい |
-| hippogriff | まほう、ぼうけん、スピード |
-| jurassic-park | きょうりゅう、ぼうけん |
-| jaws | ぼうけん |
-| minion-mission | キャラクター、ぼうけん |
-| forbidden-journey | まほう、ぼうけん |
-| flying-dinosaur | きょうりゅう、スピード |
-| snoopy-ace | キャラクター、ぼうけん |
-| flying-snoopy | キャラクター |
-| cupcake-dream | キャラクター、おもしろい |
-| space-fantasy | ぼうけん、スピード |
-| hollywood-dream | スピード、おんがく |
-| backdrop | スピード、おんがく |
-
-一致タグ1件につき1点で並べ替え、同点は登録順を維持します。身体条件で非表示の施設は、好みに一致しても戻しません。お気に入りは非表示時もIDを保持し、条件が戻れば再表示します。
-
-## Ver.0.6.3時点のスキーマと確認範囲（今回の補完は後述）
-
-既存フィールドを維持し、以下を追加・拡張しました。
-
-- `maximumHeightStatus`: `restricted` / `none` / `unverified`。最低身長の同様の状態と併せ、数値がnullでも制限なしと未確認を区別。
-- `characteristics` / `specialEffects`: 特徴ID・値・公式/参考区分・確認状態・出典・確認日を持つ配列。空配列は「特徴なし」ではなく「確認済み情報の登録なし」。
-- `operations`: `type` は `permanent` / `seasonal` / `suspended` / `closed` / `unverified`、`status` は確認状態。出典と確認日も管理。
-- `operatingPeriod`: 既存の開始日/終了日に確認状態・出典・確認日を追加。
-- `ageConditions`: 現在は全件null。将来の確認済みレコードは `minimumAge` / `maximumAge` / `status` / `sources` / `checkedAt` で管理。
-- 画像・公式紹介/利用条件リンク・正式/子ども向け名称・読み/検索別名・所要時間・確認情報は既存構造を維持。
-
-### 特徴の表示と好み判定
-
-ヨッシー・ジュラシック・フォービドゥンの上記確認済み情報を、短い文と絵文字で表示。ヒッポグリフの既存の急加速・傾き・上昇・落下と約2分も維持しています。正式名称と出典一覧は詳細の保護者向け欄に表示。
-
-**暗さ・音の大きさ・高さ・全体の速さ・怖さ・実際に濡れるか・刺激の強さは全17件で未確認です。** 急加速の記述を全体の速さの評価へ変換せず、水の特殊効果を「必ず濡れる」と判定しません。数値強度を推測で補完しません。その他の施設の所要時間・未登録の動き/特殊効果も未確認です。
-
-これらは `preferenceProfile.features` と `intensity` にnull/未確認として管理。「まだ わからないよ」と案内し、未確認の特徴を理由に安全と判断・強制除外しません。苦手特徴が根拠付き確認済みになった場合は従来の注意/非表示設定を適用します。参考の好きタグだけで苦手判定や刺激の強制非表示は行いません。
-
-### 施設別の確認済み特徴と未確認事項
-
-下表の記載以外の特徴・効果は、存在しないという意味ではなく未確認です。全17件の暗さ・音・高さ・全体速度・怖さ・水濡れ・刺激評価・年齢条件・営業状態・開催日は未確認です。
-
-| 施設ID | 所要時間 | 確認済みの動き/特殊効果 |
+| 店舗ID | 名称 | 個別紹介URL |
 | --- | --- | --- |
-| mario-kart | 未確認 | 未確認 |
-| donkey-kong | 未確認 | 未確認 |
-| yoshi | 約5分 | ゆっくり、緩やかな上り下り、カーブ |
-| minion-ride | 未確認 | 未確認 |
-| minion-ice | 未確認 | 未確認 |
-| hippogriff | 約2分 | 急加速、傾き、上昇、落下（既存情報） |
-| jurassic-park | 約7分 | 急降下、急停止、フォグ/スモーク、ストロボ、水の特殊効果 |
-| jaws | 未確認 | 未確認 |
-| minion-mission | 未確認 | 未確認 |
-| forbidden-journey | 約5分 | 映像連動の動き、熱風、冷気 |
-| flying-dinosaur | 未確認 | 未確認 |
-| snoopy-ace | 未確認 | 未確認 |
-| flying-snoopy | 未確認 | 未確認 |
-| cupcake-dream | 未確認 | 未確認 |
-| space-fantasy | 未確認 | 未確認 |
-| hollywood-dream | 未確認 | 未確認 |
-| backdrop | 未確認 | 未確認 |
+| restaurant-kinopio | キノピオ・カフェ | https://www.usj.co.jp/web/ja/jp/restaurants/kinopios-cafe |
+| restaurant-broomsticks | 三本の箒 | https://www.usj.co.jp/web/ja/jp/restaurants/three-broomsticks |
+| restaurant-discovery | ディスカバリー・レストラン | https://www.usj.co.jp/web/ja/jp/restaurants/discovery-restaurant |
+| restaurant-stars | スタジオ・スターズ・レストラン | 未確認・キッズメニュー特集へ案内 |
 
-### 身体条件・営業状態
+キノピオ・カフェは提供された洋食/パスタ/麺/ご飯/ハンバーガー/キッズの分類だけを店舗データに記録。個別メニューと価格は未確認なので創作しません。
 
-身長値は丸めず比較。最低未満・最大超過・付き添い不成立は既存の非表示設定に従って除外します。身長未設定では判定せず候補として表示。年齢は根拠・出典・確認日がある確認済みレコードだけで判定します。その他の条件は注意として表示し、姿勢などを設定から推測しません。
+| メニューID | 名称 | 店舗ID | 税込価格 | 年齢の参考表記 |
+| --- | --- | --- | --- | --- |
+| menu-curry | カレー・キッズプレート | restaurant-broomsticks | 1400円 | 6歳まで向け |
+| menu-sandwich | サンドウィッチ・キッズプレート | restaurant-broomsticks | 1800円 | 11歳まで向け |
+| menu-butterbeer | バタービール | restaurant-broomsticks | 900円 | 未確認 |
+| menu-pudding | バタービール・プディング | restaurant-broomsticks | 800円 | 未確認 |
+| menu-fish-chips | フィッシュ＆チップス | restaurant-broomsticks | 2600円 | 未確認 |
+| menu-triceratops | トリケラトプス・キッズバーガーセット | restaurant-discovery | 1000円 | 6歳まで向け |
+| menu-mosasaurus | モササウルス・フィッシュバーガーセット | restaurant-discovery | 2200円 | 未確認 |
+| menu-dinosaur-cake | フライングダイナソー・カップケーキ | restaurant-discovery | 900円 | 未確認 |
+| menu-holiday | ホリデー・キッズセット | restaurant-stars | 1200円 | 未確認 |
 
-全17件の営業状態・開催開始/終了日は未確認です。来園日の営業を保証しません。未確認の営業施設を含める/除外する保護者設定を維持。今後の恒常/期間限定/休止/終了は、根拠付き確認済みデータだけを判定に使い、確認済み開催期間がある場合にだけ来園日との範囲比較を行います。未確認を恒常営業と扱いません。
+価格は調査時点で、現在の価格・販売を保証しません。年齢「向け」は参考で、厳密な販売/利用制限として除外しません。バタービールはノンアルコール。ホリデー・キッズセットは季節商品の可能性があり、来園日の販売を保証しません。
 
-## Ver.0.6.3時点のURL（現在の未確認一覧は後述）
+メニューは `restaurantId` で店舗を参照し、同じ店舗の複数メニューを独立登録できます。店舗名・エリア・参考タグは参照で利用し、店舗をメニューとして複製しません。個別メニューURLは全9件で未確認。既知の店舗紹介または公式特集へ、個別メニューへの直接リンクではないことを明示して案内します。
 
-既存8施設の紹介URLは変更していません（Ver.0.6.2.1はユーザーによるSafari実機確認済み）。新規9施設の状態は次のとおりです。
+アレルギーは全メニューで未確認。店舗の低アレルゲン対応と個別メニューの対応を混同せず、自動安全判定は実装しません。保護者欄から既知の公式レストラン情報へ確認を促します。未確認の専用アレルギーURLは推測していません。
 
-| 新規施設ID | 個別紹介URL | 個別利用基準URL |
+### お店
+
+| ID | 名称 | 独自参考タグ |
 | --- | --- | --- |
-| minion-mission | 未確認（null） | 未確認（null） |
-| forbidden-journey | https://www.usj.co.jp/web/en/us/attractions/harry-potter-and-the-forbidden-journey | 未確認（null） |
-| flying-dinosaur | 未確認（null） | 未確認（null） |
-| snoopy-ace | 未確認（null） | 未確認（null） |
-| flying-snoopy | 未確認（null） | 未確認（null） |
-| cupcake-dream | 未確認（null） | 未確認（null） |
-| space-fantasy | 未確認（null） | 未確認（null） |
-| hollywood-dream | 未確認（null） | 未確認（null） |
-| backdrop | 未確認（null） | 未確認（null） |
+| shop-universal-store | ユニバーサル・スタジオ・ストア | 🎁 おみやげ |
+| shop-snoopy | スヌーピー・スタジオ・ストア | 🐶 スヌーピー |
+| shop-kitty | ハローキティ・デザインスタジオ | 🎀 キティ |
+| shop-beverly | ビバリーヒルズ・ギフト | 🎁 おみやげ |
+| shop-cinema | シネマ 4-D ストア | 🎉 イベント |
+| shop-style | スタジオスタイル | 🛍️ グッズ |
+| shop-souvenir | ユニバーサル・スタジオ・スーベニア | 🎁 おみやげ |
 
-新規の紹介URL未確認8件、個別利用基準URL未確認9件は推測して登録していません。紹介未確認時は「USJの こうしきサイトで さがす」と明示して `https://www.usj.co.jp/web/ja/jp/` へ、利用基準未確認時は `https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction` へ案内します。紹介と条件を別管理し、従来の青いカメラボタン/枠線ボタン・別タブ・noopener noreferrerを維持。
+全7件の個別紹介URL・エリア・具体的な商品種類と在庫は未確認です。タグは取扱いを保証しない参考分類。ぬいぐるみ/帽子/服/おもちゃ/菓子/文房具など、裏付けのない商品種類のフィルターは表示しません。ニューヨークの公式情報から、特定店舗のエリアを推測して紐付けていません。
 
-ジュラシックの利用基準リンクは、今回提供された個別利用基準ページへ更新。紹介URLは従来どおりです。外部ページの表示確認と、ローカルでのURL完全一致/別タブ動作の検証は区別しています。
+### エリア
 
-## 保存・起動
+| ID | 正式名称 | 子ども向け名称 | 個別紹介URL |
+| --- | --- | --- | --- |
+| area-nintendo | スーパー・ニンテンドー・ワールド | 🍄 マリオの せかい | 未確認・公式エリア一覧へ案内 |
+| area-wizarding | ウィザーディング・ワールド・オブ・ハリー・ポッター | 🏰 まほうの せかい | 未確認・公式エリア一覧へ案内 |
+| area-minion | ミニオン・パーク | 🍌 ミニオンの せかい | 未確認・公式エリア一覧へ案内 |
+| area-wonderland | ユニバーサル・ワンダーランド | 🎈 かわいい なかまたち | 未確認・公式エリア一覧へ案内 |
+| area-hollywood | ハリウッド・エリア | 🎬 えいがの まち | 未確認・公式エリア一覧へ案内 |
+| area-new-york | ニューヨーク・エリア | 🏙️ おおきな まち | https://www.usj.co.jp/web/ja/jp/areas/new-york |
+| area-san-francisco | サンフランシスコ・エリア | ⚓ みなとの まち | 未確認・公式エリア一覧へ案内 |
+| area-jurassic | ジュラシック・パーク | 🦖 きょうりゅうの せかい | 未確認・公式エリア一覧へ案内 |
+| area-amity | アミティ・ビレッジ | 🦈 サメが いる みなと | 未確認・公式エリア一覧へ案内 |
+| area-waterworld | ウォーターワールド | 🌊 うみの うえの まち | 未確認・公式エリア一覧へ案内 |
 
-HTML/CSS/JavaScriptの静的サイトで、実行時の外部API・フレームワーク依存なし。`index.html`を開くか以下を使用します。
+エリア詳細は、エリアID・店舗ID・関連ライドIDから同じ登録レコードを参照し、カテゴリー別に表示。関連情報をコピー登録しません。子ども画面の表示件数は「登録分」と明記し、身長・日付・好みで非表示の項目は数えません。エリア自体は情報の入口なので営業未確認設定で消さず、配下の候補にすべての判定を適用します。整理券・入場確約券の条件は未確認で、入場可能とは断定しません。
+
+## 共通UI・絞り込み
+
+全6カテゴリーで、小さな自作イラスト/絵文字、短い名称、固有の数字、最大3特徴、独立した星、詳細リンクを使用。詳細は最大6特徴、公式リンク、初期閉状態の保護者欄。苦手注意・別チケット・重要な対象未確認は折りたたみの外に表示します。
+
+- ショー：根拠のある音楽・歌・動物・アクション等のタグ、エリア、所要時間。
+- イベント：参考ジャンル・キャラクター、日付、別チケット/未確認。年齢の厳密な条件は未確認のため判定しません。
+- 食べ物：実登録メニューの分類、キャラクター、エリア。価格上限は保護者の任意設定。未知価格を0円とせず、上限指定時の未知メニューは除外。
+- お店：参考タグ・キャラクター。未確認の商品種類・エリアの選択肢を出しません。
+- 同一グループの複数選択はOR、キャラクター/種類/エリア/時間/チケット等のグループ間はAND。該当データがないタグは出さない。カテゴリーの一時フィルターはメモリ内で、保護者の保存条件とは別です。
+- 好きタグは独自参考分類の一致数で安定ソート。メニューは店舗の参考タグもID参照で使います。
+- 検索・お気に入りは全58件を共通管理し、カテゴリーアイコンを併記。正規化（かな/全半角/英字大小/空白）を維持。検索語・個人設定はURLや外部へ送信しません。
+
+90秒は共通関数で「1ぷん30びょう」。登録身長に応じて「👫 おとなと いっしょ」「📏 しんちょうの きまりは OK」を表示し、条件不一致では確認を促します。他条件を満たすとは判定しません。「しんちょうの せいげんなし」と明記し、水演出＋水濡れや緩やかな上下＋ゆっくりの表示を整理。内部特徴は削除せず、急な動きや苦手の具体的根拠を隠しません。
+
+## 保存互換性
+
+保存キーは従来どおり。
+
+- `univa-kids.settings.v1`：従来の年齢/身長/来園日/付き添い/表示設定に、任意の `maxPrice:null`, `includePaidEvents:true`, `includeUndatedEvents:true` を追加。旧保存データに項目がなくても、この既定値で読み込む。
+- `univa-kids.preferences.v1`：既存の好み形式を維持。
+- `univa-kids.favorites.v1`：既存17IDを含め安定IDで保存。条件で隠れても削除せず、条件を満たすと復帰する。
+
+初期値に特定の家族の年齢・身長・来園日は保存していません。保存拒否・破損時も通知して継続。設定別リセットは他のキーを削除しません。
+
+## 公式URLと未確認事項
+
+個別URLと代替URLを分離。紹介URL未確認なら「こうしきサイトで さがす」、小さな補足で一覧/まとめ/店舗ページと明示します。すべて別タブ＋noopener noreferrer。紹介と利用基準は別ボタンです。
+
+- 既存ライド：データ・URL・条件は `data.js` のまま変更なし。個別紹介未確認はミニオン・ミッション、スペース・ファンタジー、ハリウッド・ドリームの3件。
+- ショー：紹介3件は登録。利用基準はシングのみ個別URLが提供済みで、他2件は未確認。
+- イベント：個別紹介はコナン・エスケープ/ライブ・レストランの2件。セーラームーン、ストーリー・ライド、薬屋、鋼、黄泉、ユニ春はまとめページ等を代替とし、個別紹介と偽らない。
+- 飲食：スタジオ・スターズ個別紹介と、全9メニューの個別URLは未確認。キノピオの具体的メニュー/価格は未確認。
+- お店：全7件の個別紹介/商品/在庫/エリアは未確認。
+- エリア：ニューヨーク以外9件の個別紹介は未確認。全エリアの入場整理券等は未確認。
+- 全体：当日の営業・上演・販売・在庫・空席、未提供の年齢/健康条件・アレルギー条件、未記載の刺激/特殊効果は未確認です。不明をfalseや安全と扱いません。
+
+## ファイル・起動
+
+| ファイル | 役割 |
+| --- | --- |
+| index.html / style.css | 共通構造とレスポンシブUI |
+| data.js | 既存17ライドのデータ（変更なし） |
+| portal-data.js | 追加41レコード、店舗/エリア/メニューの参照情報 |
+| portal.js | 統合カタログ、日付・価格・関連施設・カテゴリー判定、時間/特徴整理 |
+| app.js | 描画・遷移・操作・カテゴリー固有フィルター |
+| settings.js / preferences.js / discovery.js / features.js | 保存、身体条件、好み、検索、公式特徴 |
+| docs/screenshots/v064-*.png | 各カテゴリーの画面例 |
+
+静的HTML/CSS/JavaScriptのみで、実行時の外部API・フレームワーク不要。
 
 ```sh
 python3 -m http.server 3000
 ```
 
-`http://localhost:3000/`、`#category/rides`、`#attraction/minion-mission` などで確認できます。
+`http://localhost:3000/`、`#category/events`、`#attraction/event-conan-escape`、`#attraction/area-hollywood` 等で確認できます。
 
-保存キーと形式は変更していません。
-
-- `univa-kids.settings.v1`: 年齢・小数身長・来園予定日・付き添い・表示設定。
-- `univa-kids.preferences.v1`: 好き/苦手・刺激希望・注意/非表示設定。
-- `univa-kids.favorites.v1`: 重複しない施設ID。旧8施設の登録を保持。
-
-個人設定・検索語をURLや外部サーバーへ送信しません。保存不能でもページ内で継続し通知します。設定別リセットは他の保存キーを削除しません。公開コードの初期値は個人情報未設定です。
-
-## Ver.0.6.3の件数回帰基準
-
-`tests/rides063.cjs` は営業・好み・検索・その他条件を適用しない、身長と付き添いの単独検査です。
-
-| 身長 | 付き添い | 実測件数 |
-| --- | --- | --- |
-| 111.1cm | あり | 13 |
-| 111.1cm | なし | 0 |
-| 92cm | あり | **8** |
-| 107cm | あり | 13 |
-| 122cm | なし | 14 |
-| 132cm | なし | 17 |
-
-**指定期待値との差：92cm・付き添いありは7件ではなく8件。** 提供表から、ヨッシー、ミニオン・アイス、ヒッポグリフ、ジョーズ、ミニオン・ミッション、スヌーピー・エース、フライング・スヌーピー、カップケーキが該当します。表の条件を変更せず8件で検証しました。他の指定件数は一致。
-
-195cm/198cmの上限を含め、195.1cmでヒッポグリフ、198.1cmでダイナソーを除外。91.99cmと106.99cmでも丸めず判定します。テスト値は利用者の初期値に使っていません。
+## テスト結果
 
 ```sh
+node tests/portal.cjs
 node tests/rides063.cjs
-node tests/data.cjs
-node tests/settings.cjs
-node tests/preferences.cjs
-node tests/discovery.cjs
-node tests/images.cjs
-CHROMIUM_PATH=/usr/bin/chromium node tests/browser.cjs
-CHROMIUM_PATH=/usr/bin/chromium node tests/official-links-browser.cjs
-CHROMIUM_PATH=/usr/bin/chromium node tests/preferences-browser.cjs
-CHROMIUM_PATH=/usr/bin/chromium node tests/discovery-browser.cjs
-CHROMIUM_PATH=/usr/bin/chromium node tests/settings-browser.cjs
-CHROMIUM_PATH=/usr/bin/chromium node tests/images-browser.cjs
-CHROMIUM_PATH=/usr/bin/chromium node tests/cache.cjs
-```
-
-開発テストのみPlaywright/Chromiumが必要です。キャッシュテストには旧コミット `4716dda` のGit履歴が必要です。
-
-- 17件・既存8ID/紹介URL・他5カテゴリーデータの維持を確認。
-- 件数・小数・最大身長・制限なし/未確認、確認済み年齢/期間の仮データ判定、未確認営業・苦手特徴を検証。
-- 検索・好み順位・お気に入り登録/解除/非表示復帰・再読込・破損/保存拒否・設定リセットを回帰検証。
-- 紹介/条件URLと代替先の完全一致、別タブ・noopenerを検証。外部応答はモックで、実ページの到達確認ではありません。
-- 768×1024、1024×768、820×1180、1180×820、390×844、320×568で17詳細・画像・戻る操作を検証。設定・クレジットはiPad縦横とスマートフォンで検証。
-- 旧キャッシュの8施設から新版へ更新し、保存済み122cm/付き添いなしの14候補、好み設定、お気に入りを維持。
-- JavaScript構文検査と差分空白検査も成功。全テスト成功、横スクロール・JavaScript例外なし。
-
-本版のSafari実機・公開後の配信確認は未実施です。公式サイトへの接続制限により新規資料の現地再確認も未実施。特徴と個別URLの根拠を増やすこと、営業情報の確認、実機検証が継続課題です。写真取得・転載、他カテゴリーの本格登録、図鑑印刷は今回実装しません。
-
-## Ver.0.6.3.1：データ補完と数字・アイコン中心のUI
-
-### 提供情報とCodexの確認範囲
-
-調査日 **2026-12-13** の、ChatGPT側で取得した公式個別ページを整理した**ユーザー提供情報**を採用した。これは本開発環境で独立取得した情報ではない。環境の日付2026-12-12より後の提供日付であり、Codexが実際に確認した日とは区別する。
-
-[公式身長制限一覧](https://www.usj.co.jp/web/ja/jp/attractions/requirements/height-restriction)、[ライダーズガイドPDF候補](https://www.usj.co.jp/tridiondata/usj/ja/jp/files/documents/usj-pdf-riders-guide.pdf)、[ジョーズ利用基準](https://www.usj.co.jp/web/ja/jp/service-guide/safe/jaws)にHEAD接続を試みたが、すべてプロキシのCONNECT 403で取得できなかった。ライダーズガイドPDFはChatGPT側でも未取得で、本実装の根拠に使用していない。写真・動画の取得や転載も行っていない。
-
-### 公式特徴の3値管理
-
-`features.js` に共通feature IDと表示ラベルを定義。施設ごとの `officialFeatures[id]` は `{state, sourceUrls, checkedAt, provenance}` を持つ。
-
-- `present`: 根拠付きで存在を確認した提供情報。
-- `absent`: 明示的な不在の根拠がある場合のみ使用。現在の実データには使用していない。
-- `unknown`: 未記載/未確認。falseや「安全」に変換しない。
-
-確認できた16施設に特徴を登録し、マリオカートは新たな特徴を追加していない。既存の根拠付きデータは保持し、旧 `characteristics`/`specialEffects`/`preferenceProfile` も互換用に残す。子ども向け表示と苦手判定の主データは `officialFeatures` に統一した。旧根拠を保持した特徴には `retained-prior-evidence` を記録して今回の再確認と区別する。たとえばフォービドゥンの既存の映像連動・熱風・冷気は保持する。
-
-加速と急加速、通常下降と急降下、通常上昇と急上昇、水の演出と水濡れの可能性を別IDにした。高い場所と上昇は同一視しない。怖さと刺激の強さは、根拠不足のため引き続き未確認。
-
-苦手判定の対応：暗さ→`darkness`、大音量→`loudSound`、速さ→`highSpeed`/`rapidAcceleration`、水濡れ→`possibleWetness`。高い場所は `highPlace`/`largeHeightDifference` を使用し、`ascent` だけでは除外しない。`scaryCharacters` は主観で埋めない。確認済みの苦手特徴は注意または非表示にし、注意はカードの3特徴・詳細の6特徴とは別に常時表示する。
-
-`waterEffect`だけのジュラシック等を水濡れ確定として除外しない。水濡れが苦手な場合は確認を促す注意を出して候補に残す。ジョーズとミニオン・アイスは `possibleWetness` が確認済みのため設定に応じて注意/非表示となる。好きなタグの独自参考分類と、公式特徴・刺激評価は分離したまま。
-
-### 所要時間と今回の個別出典
-
-`durationSeconds` を内部の標準値にし、90秒は「90びょう」、整数分は「7ふん」等と表示。待ち時間ではない。既存 `durationMinutes` は互換用に維持する。
-
-マリオカートの現行データには所要時間が未登録だったため、今回の「約5分・既存値」は `durationLegacyCandidateSeconds:300` として保留し、確認済みに格上げしていない。子ども画面は「⏱️ ？」、保護者欄に既存候補値と未再確認の説明を表示する。最低/単独/上限身長は今回すべて既存の数値を維持し、「既存値維持」を新規確認済みへ格上げしていない。
-
-| ID | 表示時間 | 今回の利用基準出典 |
-| --- | --- | --- |
-| mario-kart | 未確認（既存候補5分） | 再取得なし・既存URL維持 |
-| donkey-kong | 約2分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/donkey-kong-country-ride |
-| yoshi | 約5分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/yoshis-adventure |
-| minion-ride | 約25分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/despicable-me-minion-mayhem |
-| minion-ice | 約90秒 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/freeze-ray-sliders |
-| hippogriff | 約2分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/flight-of-the-hippogriff |
-| jurassic-park | 約7分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/jurassic-park-the-ride |
-| jaws | 約7分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/jaws |
-| minion-mission | 約7分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/illuminations-villain-con-minion-blast |
-| forbidden-journey | 約5分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/harry-potter-and-the-forbidden-journey |
-| flying-dinosaur | 約3分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-dinosaur/ |
-| snoopy-ace | 約1分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/snoopys-flying-ace-adventure |
-| flying-snoopy | 約2分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/the-flying-snoopy |
-| cupcake-dream | 約2分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/hello-kittys-cupcake-dream |
-| space-fantasy | 約10分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/space-fantasy-the-ride |
-| hollywood-dream | 約3分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride |
-| backdrop | 約3分 | https://www.usj.co.jp/web/ja/jp/service-guide/safe/hollywood-dream-the-ride-backdrop/ |
-
-
-### 未確認の個別紹介URL
-
-| ID | 紹介URL | 動作 |
-| --- | --- | --- |
-| minion-mission | null・今回未再確認 | 公式トップで探す |
-| space-fantasy | null・通常版の紹介/営業は未再確認 | 公式トップで探す |
-| hollywood-dream | null・今回未再確認 | 公式トップで探す |
-
-他の14施設は根拠付き紹介URLを登録。既存8施設の実機確認済みURLは末尾スラッシュや`index.html`も含め変更していない。今回提供された新規紹介URLを補完し、個別利用基準は17施設すべてに登録済み。紹介・利用基準は別項目を維持する。
-
-### コンパクトUIとアクセシビリティ
-
-- 一覧は80pxのイメージイラスト、子ども向け名、時間/身長の数字、近くに付き添い条件、最大3特徴、星、詳細リンクのみ。紹介文や未確認の長文を繰り返さない。
-- 詳細は88〜104pxのイラストと名称、短い紹介1文、数字カード、付き添い、特徴6個、青い「📷 しゃしんを みる」、保護者欄の順。紹介URL未確認なら「こうしきサイトで さがす」。
-- 特徴7個目以降は「ほかの とくちょう」のネイティブ`details/summary`で展開。苦手注意は別領域に出し、閉じた詳細や3/6個の枠内だけに隠さない。
-- 確認済み特徴0件のマリオカートは空の特徴欄を出さず、短い共通確認案内を残す。記載なしを安全と判断しない。
-- 保護者欄は初期状態で閉じ、正式名称、詳しい身長/付き添い定義、姿勢等の条件、未確認特徴、公式利用基準リンク、出典・日付、参考分類、営業未確認、クレジットを格納。
-- 同じ名前を通常画面で重複表示しない。アイコンだけに頼らず短いラベルを併記。本文は16〜18px、数字・タイトルは大きくし、文字を縮めて詰め込まない。
-- 星52px、選択/要約/ボタンは44px以上を目安とし、キーボード・フォーカス表示に対応。ネイティブ折りたたみが開閉状態を支援技術に伝える。
-- 122cm未満の付き添いと122cmちょうどの単独基準を区別。最低身長と単独身長が同じ施設は、その最低身長からを表示。どの場合も他の利用基準の確認導線を残す。
-
-### 比較スクリーンショット
-
-| 画面 | Ver.0.6.3 | Ver.0.6.3.1 |
-| --- | --- | --- |
-| iPhone相当390×844・ジョーズ | [変更前](docs/screenshots/before-jaws.png) | [変更後](docs/screenshots/after-jaws.png) |
-| iPad横相当1024×768・一覧 | [変更前](docs/screenshots/before-list.png) | [変更後](docs/screenshots/after-list.png) |
-
-スクリーンショットはテスト用の未設定状態で撮影し、実利用者の情報を含まない。実写真は取得・転載していない。
-
-### Ver.0.6.3.1の検証結果
-
-```sh
 node tests/compact.cjs
-node tests/rides063.cjs
 node tests/data.cjs
 node tests/settings.cjs
 node tests/preferences.cjs
 node tests/discovery.cjs
 node tests/images.cjs
-CHROMIUM_PATH=/usr/bin/chromium node tests/compact-browser.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/portal-browser.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/portal-links-browser.cjs
 CHROMIUM_PATH=/usr/bin/chromium node tests/browser.cjs
-CHROMIUM_PATH=/usr/bin/chromium node tests/preferences-browser.cjs
 CHROMIUM_PATH=/usr/bin/chromium node tests/discovery-browser.cjs
-CHROMIUM_PATH=/usr/bin/chromium node tests/official-links-browser.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/preferences-browser.cjs
 CHROMIUM_PATH=/usr/bin/chromium node tests/settings-browser.cjs
-CHROMIUM_PATH=/usr/bin/chromium node tests/images-browser.cjs
+CHROMIUM_PATH=/usr/bin/chromium node tests/compact-browser.cjs
 CHROMIUM_PATH=/usr/bin/chromium node tests/cache.cjs
 ```
 
-すべて成功。17ID、既存8紹介URL、身長数値、他5カテゴリーのデータ不変を照合。16施設の根拠付き特徴、マリオカートの未確認維持、ジョーズ/ミニオンの暗さ・音・水濡れ、演出と濡れの区別、unknownの保持を検査した。
+開発テストにのみPlaywright/Chromiumが必要。キャッシュテストには旧コミット `31f8cff` の履歴が必要です。すべて成功し、構文/差分空白検査も成功。
 
-身長単独の件数は92cm+付き添い8件、111.1cm+付き添い13件、111.1cm単独0件、122cm単独14件、132cm単独17件。195/198cmの上限と小数境界も維持。これらは既存表の回帰確認であり、公式条件の独立検証ではない。
+- ライド17件・全レコード58件、ID重複なし、既存ライドと紹介URLの不変を確認。
+- 身長単独で111.1cm+付き添い13件、92cm+付き添い8件、111.1cm単独0件、122cm単独14件、132cm単独17件。195/198cm境界と小数も維持。公式条件の独立検証ではなく既存表の回帰テスト。
+- コナンの2/9期間外、2/10・6/30期間内、7/1期間外を確認。来園日条件・関連ライドを検索/お気に入り/エリア/直接詳細からすり抜けないこと、未確定日・別料金設定・チケット表示を確認。
+- 異なるTZ（Asia/TokyoとAmerica/Los_Angeles）でも暦日の結果が同じことを検査。
+- カレー検索・OR/ANDフィルター・価格上限・未知価格を0円扱いしないこと、年齢参考条件を強制制限にしないことを確認。
+- 全6カテゴリーの一覧/詳細と空状態、エリア内リンク、食品と店舗の分離、星の独立操作・再表示・別タブ同期・再読込・保存拒否を確認。
+- 追加41レコードの全詳細と、個別/代替リンクのURL・表記・別タブ属性を検査（外部ページへの移動はしていません）。
+- 90秒表記、登録身長に連動した付き添い、特徴重複削減、折りたたみと注意を確認。
+- 768×1024、1024×768、820×1180、1180×820、390×844、320×568で横スクロールなし、JavaScript例外なし。
+- Ver.0.6.3.1のHTTPキャッシュと、旧形式の保護者設定・好み・お気に入りを残した更新を確認。
 
-確認済み特徴の増加により、暗所・大音量が苦手で「非表示」の場合は未設定身長の17候補から10候補になる。水濡れの非表示はジョーズ/ミニオン・アイスが対象で、水演出だけのジュラシックは注意を付けて残る。好きタグの安定順位、検索・お気に入り・直接詳細にも同じ判定を適用する。
+[カテゴリー別スクリーンショット](docs/screenshots/)に `v064-rides`, `shows`, `events`, `food`, `shops`, `areas` の6画面を保存。テスト用の未設定状態で、個人情報は含みません。
 
-768×1024、1024×768、820×1180、1180×820、390×844、320×568で17詳細を検証。コンパクト画像の寸法、カード3/詳細6特徴、保護者閉状態、キーボード開閉、枠外の苦手注意、画像失敗時代替、横スクロールなし・JavaScript例外なしを確認した。実クリックの別タブ検証は外部応答をモックしており、外部ページの表示確認ではない。
-
-Ver.0.6.3のHTTPキャッシュを残した更新でも、身長設定・好み・お気に入りを維持。保存キーと保存形式は変更していない。フッターと全CSS/JavaScriptのURLはVer.0.6.3.1へ更新。キャッシュ検証には旧コミット`8e069c4`の履歴が必要。
-
-構文/差分空白検査も成功。本版のSafari実機、外部ページ本体の再取得、通常版スペース・ファンタジー等の営業確認は未実施。通常版の特徴を期間限定XRライド等へ自動流用しない。main・既存ブランチ・GitHub Pages設定は変更していない。
+本版のSafari実機・公開後の配信確認は未実施です。公式情報の再取得、営業/在庫/食事対応/対象条件の更新確認は継続課題。図鑑・印刷は今回は実装していません。

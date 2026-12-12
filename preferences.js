@@ -38,7 +38,8 @@
       const uncertain = canonical ? !hit && !states.every(state=>state==='absent') : !confirmed(field);
       if (uncertain) unknown.push(id);
       if (preferences.dislikes.includes(id) && hit) {
-        warnings.push(`${features.dislikeLabels[id]}：ちゅうい`);
+        const evidence = canonical ? (features.dislikeMap[id]||[]).filter(key=>features.get(item,key).state==='present').map(key=>features.labels[key]) : [features.dislikeLabels[id]];
+        warnings.push(...evidence);
         if (preferences.dislikeAction === 'hide') visible = false;
       }
       if (id==='wetness' && preferences.dislikes.includes(id) && uncertain && features.get(item,'waterEffect').state==='present') warnings.push('💧 みずの えんしゅつ：ぬれるかは かくにん');
@@ -46,7 +47,7 @@
     const strength = profile.intensity;
     if (!confirmed(strength)) unknown.push('intensity');
     else if (preferences.intensity !== 'any' && strength.value > ({calm:1,some:2,lots:3})[preferences.intensity]) visible = false;
-    return { visible, score: matched.length, matched, warnings, unknown };
+    return { visible, score: matched.length, matched, warnings: [...new Set(warnings)], unknown };
   }
   function rank(items, preferences) {
     return items.map((item,index)=>({item,index,result:evaluate(item,preferences)})).filter(row=>row.result.visible).sort((a,b)=>b.result.score-a.result.score || a.index-b.index).map(row=>row.item);
